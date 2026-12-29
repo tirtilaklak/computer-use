@@ -1,0 +1,35 @@
+--- a/android_world/task_evals/single/calendar/calendar.py
++++ b/android_world/task_evals/single/calendar/calendar.py
+@@ -1,4 +1,5 @@
+ # Copyright 2026 The android_world Authors.
++# Modified to compare the series end in the repeating-event task.
+ #
+ # Licensed under the Apache License, Version 2.0 (the "License");
+ # you may not use this file except in compliance with the License.
+@@ -90,6 +91,7 @@
+   Uses the absolute date in the template.
+   """
+ 
++  _repeat_fields: tuple[str, ...] = ("repeat_rule", "repeat_interval")
+   n_rows = 1  # Unused, but required by base class.
+   complexity = 3.4
+   template = (
+@@ -116,7 +118,7 @@
+         before,
+         after,
+         reference_rows,
+-        extras_compare=["repeat_rule", "repeat_interval"],
++        extras_compare=list(self._repeat_fields),
+     )
+ 
+   @classmethod
+@@ -221,6 +223,9 @@
+ class SimpleCalendarAddRepeatingEvent(SimpleCalendarAddOneEvent):
+   """Task for creating a repeating calendar event in Simple Calendar Pro."""
+ 
++  # The prompt asks for an unbounded series. Simple Calendar uses zero.
++  _repeat_fields = (*SimpleCalendarAddOneEvent._repeat_fields, "repeat_limit")
++
+   complexity = 3.4
+   template = (
+       "In Simple Calendar Pro, create a recurring calendar event titled"

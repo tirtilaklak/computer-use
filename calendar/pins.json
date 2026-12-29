@@ -1,0 +1,23 @@
+{
+  "patch_sha256": "d39842810f9531f8f4ea2e655d17af0f4f043d34e5dd2e9089dce34d1ed939d2",
+  "patched_calendar_sha256": "55baea1ce82bcc33a929ddd28794e45edb90b2fc552b5920f4fc9d53a10411e1",
+  "repository": "google-research/android_world",
+  "revision": "55ddaf5edc6f6c25673aed343907d5b9dca66f84",
+  "sha256": {
+    "android_world/env/device_constants.py": "259b41e545a2887e734991c389b0c85db8ff4824149a9e2458e93ec7741a731c",
+    "android_world/task_evals/common_validators/sqlite_validators.py": "7b932acd2e19f1d4f43cea1badf26ace2ed3363258ae26850d1b09889bfa9d78",
+    "android_world/task_evals/common_validators/sqlite_validators_test.py": "4266d0de6a3064fa0109309119e67078edeb630ababa0629c71ce4e2988ff623",
+    "android_world/task_evals/single/calendar/calendar.py": "c72796407981f8236a2fb71da1cd68e9888ca45cf5c15ca379f34f4d651bd64f",
+    "android_world/task_evals/single/calendar/calendar_evaluators.py": "ad25b8064ee5d5341f97a902ff222342456e9932a431ee06945f5f8992d53273",
+    "android_world/task_evals/single/calendar/calendar_test.py": "afa047c7d03cb009408716cb2855a2c09049203bdaa1bd40a03933ad40cee9fa",
+    "android_world/task_evals/single/calendar/calendar_utils.py": "14ff8d7db0d1ffaf7c45307f79ed7b6bc200c62143d5892833f7fe88706fc315",
+    "android_world/task_evals/single/calendar/events_generator.py": "0b894783493407dfffff4b7e02b68e778f7d2667358965e5bb4f9a78a7fb5963",
+    "android_world/task_evals/task_eval.py": "096d6f4e0a58343c472e58d68dc4effc4589976bc3c2a8853e745c9b7b3cbb96",
+    "android_world/task_evals/utils/sqlite_schema_utils.py": "d3b1d796b1faadbdedc78e7f9197f0ee27e3eebf0edd4597cd59f3d0f6e3095b",
+    "android_world/task_evals/utils/sqlite_test_utils.py": "bca88bcf53237b97629d1f1e320afd6d0013b9bcf5a8125309dbbbd8754d872d",
+    "android_world/task_evals/utils/sqlite_utils.py": "56280b32e6aaf7d561bf2e4681a2cc1a6ad930d911105593d17d093678bf1cd0",
+    "android_world/utils/datetime_utils.py": "32594fcd09e038467166678c7894b649f32c3a815f054b5d85c0fdb69b9d6e81",
+    "android_world/utils/file_utils.py": "5bd04ccdafba65f4b909c8bb9fca166e5eba92dc2e64c83f80729941dfab2d1d",
+    "android_world/utils/fuzzy_match_lib.py": "e7376554fd9a413ff00d71656e09609c9070d0b384028b89fd931e32fcfb2969"
+  }
+}

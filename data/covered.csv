@@ -1,0 +1,155 @@
+task,domain,episode_unique,published_unique,published_labels,newly_covered,models_by_episode
+2,Design,8,8,8,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+3,Design,2,2,2,0,claude-opus-4.7 | gemini-3.1-pro-preview-omni
+4,Design,1,1,1,0,gemini-3.1-pro-preview-omni
+12,Design,4,4,4,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-31b-it
+17,Design,3,3,3,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview-omni | qwen3.6-27b
+18,Design,4,4,4,0,claude-opus-4.7 | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-31b-it
+19,Design,2,2,2,0,gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni
+20,Design,3,3,3,0,gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-31b-it
+23,Design,1,1,1,0,gemini-3.1-pro-preview
+27,Design,1,1,1,0,gemma-4-31b-it
+38,BusOps,5,5,6,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-31b-it | qwen3.8-27b
+39,BusOps,3,3,4,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it
+40,BusOps,3,3,3,0,gemini-3.1-flash-lite-preview | gemma-4-26b-a4b-it | qwen3.8-27b
+41,BusOps,0,3,3,1,gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.8-27b
+44,BusOps,7,7,7,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.8-27b
+47,BusOps,3,5,5,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.8-27b
+51,BusOps,4,4,5,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it
+52,BusOps,4,4,5,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-31b-it
+53,BusOps,4,4,4,0,claude-opus-4.7 | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+54,BusOps,6,6,7,0,claude-opus-4.7 | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+55,BusOps,3,3,3,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemma-4-31b-it
+57,BusOps,3,3,4,0,claude-opus-4.7 | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it
+58,BusOps,2,2,3,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni
+59,BusOps,2,2,2,0,gemini-3.1-flash-lite-preview | gemma-4-26b-a4b-it
+60,BusOps,5,5,5,0,claude-opus-4.7 | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+62,BusOps,2,2,3,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni
+64,Travel,0,7,8,1,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+65,Travel,0,1,1,1,qwen3.8-27b
+68,Travel,0,1,1,1,gemini-3.1-flash-lite-preview
+71,Travel,3,3,4,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | qwen3.5-9b
+73,Travel,6,7,8,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+74,Travel,3,3,3,0,claude-opus-4.7 | gemini-3.1-pro-preview | qwen3.8-27b
+75,Travel,6,6,6,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | qwen3.6-27b | qwen3.8-27b
+76,Travel,2,2,3,0,claude-opus-4.7 | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni
+77,Travel,0,7,8,1,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+81,Design,4,4,5,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it
+84,Design,3,2,3,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni
+86,Design,2,3,4,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | qwen3.6-27b
+89,Design,1,2,3,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it
+90,Design,1,1,2,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni
+94,BusOps,0,1,1,1,gemini-3.1-flash-lite-preview
+95,BusOps,0,1,1,1,gemma-4-26b-a4b-it
+101,Comm.,2,2,3,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni
+102,Comm.,1,1,1,0,claude-opus-4.7
+103,Comm.,3,3,3,0,claude-opus-4.7 | gemma-4-31b-it | qwen3.6-27b
+104,Comm.,1,1,1,0,gemma-4-26b-a4b-it
+105,Comm.,2,2,2,0,gemini-3.1-flash-lite-preview | qwen3.6-27b
+106,Comm.,6,6,7,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.8-27b
+107,Comm.,5,5,6,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it
+108,Comm.,2,2,2,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview
+110,Comm.,1,1,1,0,gemma-4-31b-it
+117,Comm.,1,1,1,0,gemma-4-31b-it
+118,Comm.,1,1,1,0,gemma-4-31b-it
+119,Comm.,3,3,3,0,claude-opus-4.7 | gemma-4-26b-a4b-it | gemma-4-31b-it
+123,Anlt.,1,2,3,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-31b-it
+126,Anlt.,3,3,4,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni
+127,Anlt.,3,3,4,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it
+128,Anlt.,6,8,9,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.5-9b | qwen3.6-27b | qwen3.8-27b
+131,Anlt.,1,1,2,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni
+132,BusOps,4,4,5,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it
+133,BusOps,7,7,8,0,claude-opus-4.7 | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.5-9b | qwen3.6-27b | qwen3.8-27b
+136,BusOps,3,3,4,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-31b-it
+148,Prod.,1,1,1,0,gemma-4-31b-it
+149,Prod.,2,2,3,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it
+150,Prod.,3,3,4,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it
+152,Prod.,1,1,2,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni
+154,Prod.,2,2,2,0,claude-opus-4.7 | gemma-4-31b-it
+155,Prod.,3,3,4,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it
+159,Prod.,4,4,4,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni
+162,Prod.,1,1,1,0,claude-opus-4.7
+164,Prod.,1,1,1,0,qwen3.5-9b
+165,Prod.,4,4,4,0,claude-opus-4.7 | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it
+167,Prod.,7,7,8,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+168,Prod.,3,3,3,0,claude-opus-4.7 | gemma-4-26b-a4b-it | gemma-4-31b-it
+169,Prod.,0,4,5,1,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | qwen3.8-27b
+171,Prod.,1,1,1,0,qwen3.8-27b
+176,Prod.,3,3,3,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni
+177,Prod.,1,1,1,0,gemma-4-26b-a4b-it
+178,Prod.,3,4,5,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-31b-it
+180,Prod.,2,2,3,0,claude-opus-4.7 | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni
+181,Prod.,5,5,6,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-31b-it | qwen3.6-27b
+183,Prod.,5,5,5,0,claude-opus-4.7 | gemma-4-31b-it | qwen3.5-9b | qwen3.6-27b | qwen3.8-27b
+190,Prod.,1,1,1,0,gemini-3.1-pro-preview
+194,Prod.,3,5,6,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it
+197,Prod.,2,2,3,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it
+198,Prod.,1,1,1,0,gemini-3.1-flash-lite-preview
+202,Design,1,1,1,0,gemini-3.1-flash-lite-preview
+206,Design,3,3,3,0,claude-opus-4.7 | gemma-4-26b-a4b-it | gemma-4-31b-it
+207,Design,2,2,3,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-31b-it
+208,Design,3,3,3,0,gemini-3.1-flash-lite-preview | gemma-4-31b-it | qwen3.8-27b
+212,Design,1,1,1,0,gemma-4-31b-it
+213,BusOps,1,1,1,0,gemma-4-31b-it
+214,BusOps,0,2,2,1,gemma-4-26b-a4b-it | gemma-4-31b-it
+221,BusOps,4,4,4,0,gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.5-9b | qwen3.6-27b
+226,BusOps,1,1,1,0,gemma-4-31b-it
+228,Anlt.,1,1,2,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni
+229,Anlt.,3,5,5,0,claude-opus-4.7 | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.5-9b | qwen3.8-27b
+230,Anlt.,5,5,6,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it
+231,Anlt.,3,5,5,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.6-27b
+232,Anlt.,1,1,1,0,gemma-4-26b-a4b-it
+234,Comm.,4,4,5,0,claude-opus-4.7 | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-31b-it | qwen3.8-27b
+235,Comm.,1,1,2,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni
+236,Comm.,5,5,6,0,claude-opus-4.7 | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+237,Comm.,6,6,7,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.6-27b
+238,Comm.,6,6,6,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemma-4-31b-it | qwen3.5-9b | qwen3.6-27b | qwen3.8-27b
+239,Comm.,7,7,7,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.5-9b | qwen3.6-27b | qwen3.8-27b
+240,Comm.,1,1,2,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni
+241,Comm.,8,8,9,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.5-9b | qwen3.6-27b | qwen3.8-27b
+242,Comm.,7,7,8,0,claude-opus-4.7 | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.5-9b | qwen3.6-27b | qwen3.8-27b
+243,Comm.,4,4,4,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemma-4-31b-it | qwen3.6-27b
+248,Travel,1,1,1,0,gemma-4-31b-it
+249,Travel,2,2,2,0,gemini-3.1-flash-lite-preview | gemma-4-31b-it
+250,Travel,5,5,6,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it
+251,Travel,4,4,4,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemma-4-26b-a4b-it | gemma-4-31b-it
+252,Travel,4,4,4,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemma-4-26b-a4b-it | gemma-4-31b-it
+257,Comm.,1,1,2,0,gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni
+260,Comm.,3,3,3,0,claude-opus-4.7 | gemma-4-31b-it | qwen3.6-27b
+262,Comm.,4,4,5,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it
+266,Design,3,3,3,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni
+268,Design,7,7,7,0,claude-opus-4.7 | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+269,Design,4,4,4,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview-omni | gemma-4-31b-it
+271,Design,7,7,7,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.8-27b
+272,Design,1,1,1,0,gemini-3.1-pro-preview-omni
+274,Design,4,4,4,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni
+277,Design,7,7,7,0,claude-opus-4.7 | gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.5-9b | qwen3.6-27b | qwen3.8-27b
+278,Design,6,6,6,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | qwen3.8-27b
+279,Design,7,7,7,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.8-27b
+280,Design,7,7,7,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+281,Design,8,8,8,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+282,Design,6,6,6,0,claude-opus-4.7 | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | qwen3.6-27b | qwen3.8-27b
+284,Design,7,7,7,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+285,Design,6,6,6,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+286,Design,9,9,9,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.5-9b | qwen3.6-27b | qwen3.8-27b
+287,Design,6,6,6,0,claude-opus-4.7 | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+288,Design,5,5,5,0,gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.8-27b
+292,Design,8,8,8,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-31b-it | qwen3.5-9b | qwen3.6-27b | qwen3.8-27b
+299,Design,4,4,4,0,gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it
+300,Design,8,8,8,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.6-27b | qwen3.8-27b
+302,Design,1,1,1,0,claude-opus-4.7
+304,Design,1,1,1,0,gemini-3.1-pro-preview
+309,Design,2,2,2,0,gemini-3.1-flash-lite-preview | qwen3.8-27b
+310,Design,1,1,1,0,gemma-4-26b-a4b-it
+312,Design,1,1,1,0,gemma-4-31b-it
+313,Design,6,6,6,0,gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni | gemma-4-31b-it | qwen3.5-9b | qwen3.6-27b
+314,Design,4,4,4,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview | gemma-4-31b-it
+315,Design,2,2,2,0,gemini-3.1-pro-preview | gemini-3.1-pro-preview-omni
+316,Design,1,1,1,0,gemma-4-31b-it
+319,Design,6,6,6,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemini-3.1-pro-preview-omni | gemma-4-26b-a4b-it | gemma-4-31b-it | qwen3.8-27b
+321,Design,2,2,2,0,claude-opus-4.7 | gemini-3.1-pro-preview-omni
+338,Travel,2,2,2,0,gemma-4-26b-a4b-it | gemma-4-31b-it
+343,BusOps,3,3,4,0,claude-opus-4.7 | gemini-3.1-pro-preview + gemini-3.1-pro-preview-omni | gemma-4-31b-it
+345,Comm.,3,3,3,0,claude-opus-4.7 | gemini-3.1-flash-lite-preview | gemma-4-26b-a4b-it
+407,Comm.,1,1,1,0,gemma-4-26b-a4b-it
+408,Design,1,1,1,0,claude-opus-4.7

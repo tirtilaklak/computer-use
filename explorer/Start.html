@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta name="referrer" content="no-referrer">
+  <meta name="author" content="Musa Emin Ozdem">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Choosing browser recordings for review · Musa Emin Ozdem</title>
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #152c41;
+  --muted: #475e70;
+  --teal: #075f59;
+  --amber: #8d470e;
+  --orange: #dc6226;
+  --mist: #edf3f4;
+  --line: #cbd6d9;
+  --green-wash: #e7f5ef;
+  --cream: #fff4de;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font: 100%/1.4 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: #fff;
+}
+* { box-sizing: border-box }
+body { margin: 0 auto; width: min(91%, 77rem) }
+[hidden] { display: none !important }
+h1, h2, h3, p, ul, fieldset, legend { margin: 0; padding: 0 }
+h1, h2, .brand { font-family: var(--serif); font-weight: 400; letter-spacing: -.025em; line-height: 1.13 }
+h1 { font-size: clamp(2rem, 3.25vw, 3.1rem) }
+h2 { font-size: clamp(1.48rem, 2vw, 1.95rem) }
+h3 { font-size: 1.05rem }
+fieldset { border: 0; min-width: 0 }
+table { width: 100%; border-collapse: collapse; line-height: 1.28 }
+th { text-align: left; font-weight: 600 }
+a { color: var(--teal); text-underline-offset: .18em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+code { white-space: nowrap; font: .88em ui-monospace, Menlo, Consolas, monospace; padding: .1em .25em; background: var(--mist); color: var(--ink) }
+button, input { margin: 0; color: inherit; font: inherit; text-align: inherit }
+button { border: 0; padding: 0; background: none }
+button, input[type="radio"], input[type="checkbox"], label:has(input) { cursor: pointer }
+button:disabled { opacity: .55; cursor: default }
+input { accent-color: var(--teal) }
+button, input, .preset, #picks a, #inspect-presets a { border-radius: 3px }
+:focus-visible, #minimum input:focus-visible + span { outline: 3px solid #be4208; outline-offset: 3px }
+[tabindex="-1"]:focus { outline: none }
+.sr, .skip:not(:focus), #minimum input {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0
+}
+.skip:focus { display: inline-block; margin: 1rem 0 }
+
+.mast, nav, footer, .head, .rulehead, .toolbar, .threshold, #minimum, #presets, .browse,
+#find, .arrows, #picks, #inspect-presets, .full, #choice label {
+  display: flex; align-items: center
+}
+.mast, .head, .rulehead, .toolbar, footer { justify-content: space-between; gap: 1rem }
+.mast { min-height: 4.1rem; border-bottom: 1px solid var(--ink) }
+.brand { font-size: 1.55rem }
+.brand > span:first-child { color: var(--orange); font-weight: 700 }
+.series, .revision, #progress { font: 600 .77rem/1.2 var(--sans); letter-spacing: .07em; color: var(--muted) }
+.series { padding-left: 1.1rem; border-left: 1px solid var(--line); margin-left: .8rem; text-transform: uppercase; vertical-align: .18em }
+nav { align-self: stretch; gap: clamp(1.1rem, 3.5vw, 3.5rem) }
+nav a { display: flex; align-items: center; align-self: stretch; color: var(--muted); font-size: .97rem; font-weight: 600; text-decoration: none; border-block: 3px solid transparent }
+nav a[aria-current], nav a:hover { color: var(--ink); border-bottom-color: var(--orange) }
+.head { margin-block: clamp(1.1rem, 3.5vh, 2.25rem) 1.15rem }
+.intro { font-size: clamp(1.03rem, 1.32vw, 1.3rem); margin-top: .35rem; line-height: 1.4 }
+.toolbar { margin: .8rem 0 1.45rem; flex-wrap: wrap }
+#presets { gap: .6rem; flex-wrap: wrap }
+.preset { font-weight: 600; color: var(--ink); border: 1px solid #82939c; text-decoration: none; padding: .49rem 1.05rem }
+.preset[aria-current] { color: white; background: var(--ink); border-color: var(--ink) }
+.preset:not([aria-current]):hover, #minimum label:hover span, .arrows button:not(:disabled):hover,
+#picks a:not([aria-current]):hover, #inspect-presets a:not([aria-current]):hover { background: var(--mist) }
+.preset:not([aria-current]) { border-color: #b55219; color: var(--amber) }
+.threshold legend { float: left; margin-right: .85rem; font-size: .96rem; font-weight: 500 }
+#minimum { gap: .24rem }
+#minimum span { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 1px solid var(--line); border-radius: 3px }
+#minimum input:checked + span { background: var(--ink); color: white; border-color: var(--ink); font-weight: 600 }
+
+.spread { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.8rem) }
+.panel { border-top: 2px solid var(--ink); padding-top: .86rem; min-width: 0 }
+.rulehead { align-items: baseline }
+.aside { font-size: 1rem; color: var(--muted); white-space: nowrap }
+.guide { font-size: .96rem; color: var(--muted); line-height: 1.47 }
+.changes .guide { margin-top: .45rem }
+.matrix { margin: .85rem -.22rem .75rem; width: calc(100% + .44rem); border-collapse: separate; border-spacing: .22rem; table-layout: fixed }
+.matrix th { font-weight: 550 }
+.matrix tr > :first-child { width: 29% }
+.matrix thead th { padding: .35rem .1rem; text-align: center }
+.matrix td { padding: 0 }
+.matrix button, .matrix .target {
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  width: 100%; min-height: clamp(6.25rem, 13.1vh, 8rem);
+  border: 1px solid var(--line); border-radius: 2px; gap: .23rem
+}
+.matrix button:not([aria-pressed="true"]) { background: #f4f7f8 }
+.matrix button:not([aria-pressed="true"]):hover { background: #e4ecee; border-color: var(--ink) }
+.matrix button[aria-pressed="true"], .baseline { background: var(--ink); color: white; border-color: var(--ink) }
+.matrix .target, .target { background: var(--teal); color: white; border-color: var(--teal) }
+.matrix b { font: 400 clamp(2.65rem, 3.8vw, 3.65rem)/1 var(--serif); letter-spacing: -.025em }
+.matrix span { font-size: .89rem; font-weight: 500 }
+.matrix button[aria-pressed="false"] span { text-decoration: underline; text-underline-offset: .18em; color: var(--teal) }
+.twolists { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: .95rem }
+.twolists h3 { padding-bottom: .3rem; border-bottom: 1px solid currentColor }
+#enter-title, #enter a, .keep { color: var(--teal) }
+#leave-title, #leave a, .out, #find-error { color: var(--amber) }
+.twolists ul { list-style: none }
+.twolists li { border-bottom: 1px solid #dee5e6 }
+.twolists a { min-height: 1.98rem; display: flex; align-items: center; justify-content: space-between; gap: .4rem; text-decoration: none; padding-inline: .18rem }
+.twolists a span:first-child { text-underline-offset: .18em; text-decoration: underline; text-decoration-thickness: 1px; font-weight: 500 }
+.transition { font-weight: 550; color: var(--ink); white-space: nowrap }
+.transition i { font-style: normal; color: var(--muted); padding: 0 .68rem }
+#enter a:hover { background: var(--green-wash) }
+#leave a:hover { background: var(--cream) }
+.empty { padding: .6rem 0; color: var(--muted); font-size: .96rem }
+#overlap { margin-top: .68rem }
+.method { display: grid; grid-template-columns: 15rem 1fr; gap: 1.65rem; margin-top: 1.4rem; border-top: 1px solid var(--line); padding-top: .95rem; font-size: .95rem; color: var(--muted) }
+.method strong { color: var(--ink); font-size: 1.02rem; line-height: 1.35 }
+footer { border-top: 1px solid var(--line); margin-top: 1.4rem; padding: .95rem 0 1.2rem; color: var(--muted); font-size: .87rem }
+footer strong { font-weight: 550; color: var(--ink) }
+.revision { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; padding-left: .25rem }
+
+.inspect-head { margin-bottom: 1.7rem; flex-wrap: wrap }
+.browse, #find, #picks { gap: .65rem }
+.browse { flex-wrap: wrap }
+#task-id { width: 5.6rem; min-height: 2.45rem; padding: .35rem .55rem; border: 1px solid #788b94 }
+#find-error { margin-bottom: .8rem }
+.action { background: var(--teal); color: white; font-weight: 550; padding: .48rem 1.1rem; text-align: center; min-height: 2.45rem }
+.action:enabled:hover { background: #064740 }
+.arrows { gap: .25rem }
+.arrows button, #picks a, #inspect-presets a {
+  display: grid; place-items: center; min-width: 2.38rem; min-height: 2.4rem;
+  text-decoration: none; color: var(--ink); border: 1px solid var(--line)
+}
+.arrows button { font-size: 1.22rem }
+#picks { gap: .32rem; color: var(--muted); margin-left: 1rem; font-size: .93rem }
+#picks a { padding-inline: .5rem }
+#picks a:first-child { margin-left: .25rem }
+#picks [aria-current], #inspect-presets [aria-current] { background: var(--ink); color: white; border-color: var(--ink) }
+#inspect-presets { gap: .45rem; margin: -.2rem 0 1rem }
+#inspect-presets a { min-height: 2rem; padding-inline: .8rem; font-size: .93rem }
+.record-spread { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.8rem) }
+.full { gap: .43rem; font-size: .93rem }
+.full input, #choice input { width: 1.07rem; height: 1.07rem; flex-shrink: 0 }
+.rows { margin: 1rem 0 .83rem; font-size: .98rem }
+.rows tr { border-bottom: 1px solid var(--line) }
+.rows thead tr { border-bottom: 1px solid var(--ink); font-size: .91rem }
+.rows td, .rows th { padding: .4rem .35rem; height: clamp(2.35rem, 5vh, 2.95rem) }
+.rows tbody th { font-weight: 500; overflow-wrap: anywhere }
+.rows tr > :first-child { width: 33% }
+.rows tr > :nth-child(2), .rows tr > :nth-child(3) { text-align: center; width: 18% }
+.rows tr > :nth-child(4) { width: 17%; text-align: left; padding-left: .8rem }
+.rows tr > :last-child { text-align: right; font-size: .9rem; padding-right: .25rem }
+.rows td:last-child { white-space: nowrap }
+.rows td:last-child a { display: inline-block; min-height: 1.5rem; padding-block: .12rem }
+.rows.expanded tbody th { font: .85rem/1.25 ui-monospace, Menlo, Consolas, monospace }
+.credit { display: inline-block; min-width: 4rem; border-radius: 3px; padding: .13rem .3rem; font-size: .93rem }
+.F { color: #00524c; background: #dcefe8; font-weight: 650 }
+.Z { color: #536575 }
+.P { color: var(--ink) }
+.shared { background: #fff8ea }
+.same { font-size: .86rem; color: var(--amber) }
+.rows td b { font-weight: 600 }
+.back { font-size: .93rem; white-space: nowrap }
+.decision p, .exercise p { margin: 1rem 0; line-height: 1.52 }
+.decision p:not(.guide), .exercise p:not(.guide), #choice legend { font-size: 1.08rem }
+p.verdict-line { margin-top: 1.4rem }
+.small-matrix { margin-bottom: 1.35rem }
+.small-matrix thead th { font-size: .89rem }
+.small-matrix th { font-weight: 500; padding-block: .45rem }
+.small-matrix tr { border-bottom: 1px solid var(--line) }
+.small-matrix td { text-align: center; font-size: 1.38rem; padding-block: .42rem }
+.small-matrix tr > :not(:first-child) { width: 23%; text-align: center }
+#progress { font-size: .92rem; text-transform: uppercase; white-space: nowrap }
+#choice { margin: 1.35rem 0 }
+#choice legend { margin-bottom: .8rem }
+#choice label { gap: .7rem; padding: .8rem; border: 1px solid #97aab2; margin-bottom: .55rem; border-radius: 3px }
+#choice label:has(input:checked) { background: var(--mist); border-color: var(--ink) }
+#commit { margin-top: .8rem; width: 100% }
+.choice-result, .score { font-weight: 600 }
+
+@media (min-width: 62rem) and (max-height: 830px) {
+  .mast { min-height: 3.65rem }
+  .head { margin-block: 1.2rem .98rem }
+  .inspect-head { margin-block: 1.6rem }
+  .toolbar { margin-block: .8rem 1.1rem }
+  .panel { padding-top: .65rem }
+  .twolists { margin-top: .6rem }
+  .twolists a { min-height: 1.82rem }
+  .method { margin-top: 1rem; padding-top: .7rem }
+  footer { margin-top: 1rem; padding: .8rem 0 }
+  .rows { margin-block: .65rem }
+  .rows td, .rows th { padding-block: .28rem }
+}
+@media (max-width: 70rem) {
+  body { width: 94% }
+  .spread { gap: 2rem }
+  .twolists { gap: 1.25rem }
+  .rows { font-size: .91rem }
+  .rows thead tr, .rows tr > :last-child { font-size: .83rem }
+  .rows tr > :nth-child(4) { padding-left: .3rem }
+  #picks { margin-left: .3rem }
+}
+@media (max-width: 61.99rem) {
+  body { width: min(91%, 47rem) }
+  .spread { grid-template-columns: minmax(0, 1fr); gap: 1.65rem }
+  .series { display: none }
+  .toolbar { gap: .85rem }
+  .matrix button, .matrix .target { min-height: 6.2rem }
+  .method { grid-template-columns: 1fr; gap: .45rem }
+  .browse { row-gap: 1rem }
+  #picks { margin: 0 }
+  .head { flex-wrap: wrap }
+  footer { align-items: flex-start; flex-direction: column; gap: .5rem }
+  .twolists a { min-height: 2.45rem }
+}
+@media (max-width: 42rem) {
+  body { width: 92% }
+  .mast { align-items: flex-start; flex-direction: column; gap: .45rem; padding-top: .9rem }
+  nav { justify-content: space-between; gap: .35rem }
+  nav a { padding-block: .45rem; font-size: .92rem }
+  .series { display: inline }
+  .head { margin-top: 1.3rem }
+  .threshold { width: 100%; display: block }
+  .threshold legend { float: none; margin-bottom: .4rem }
+  #minimum { display: grid; grid-template-columns: repeat(9, 1fr); gap: .2rem }
+  #minimum span { width: 100% }
+  .preset { padding-inline: .8rem }
+  .matrix tr > :first-child { width: 28% }
+  .matrix th { font-size: .88rem; overflow-wrap: anywhere }
+  .matrix span { font-size: .8rem }
+  .matrix b { font-size: 2.25rem }
+  .matrix button, .matrix .target { min-height: 5.4rem }
+  .rulehead { gap: .5rem; flex-wrap: wrap }
+  .aside { font-size: .93rem }
+  .twolists { gap: .85rem; font-size: .93rem }
+  .transition i { padding: 0 .35rem }
+  .rows { table-layout: fixed; font-size: .86rem }
+  .rows tr > :first-child { width: 28% }
+  .rows tr > :nth-child(2), .rows tr > :nth-child(3) { width: 19% }
+  .rows tr > :nth-child(4) { width: 17%; text-align: center; padding-left: .1rem }
+  .rows tr > :last-child { width: 17%; font-size: .8rem; padding-right: 0 }
+  .rows td, .rows th { padding-inline: .08rem; overflow-wrap: anywhere }
+  .rows thead tr { font-size: .76rem }
+  .rows.expanded tbody th { font-size: .75rem }
+  .rows td:last-child { white-space: normal }
+  .credit { min-width: 0; font-size: .82rem }
+  .same { font-size: .75rem; display: block }
+  #picks { flex-wrap: wrap; gap: .23rem }
+  #picks a { padding-inline: .39rem }
+  #picks a:first-child { margin: 0 }
+  .browse { gap: .55rem }
+  .action { padding-inline: .75rem }
+  #find { gap: .38rem }
+}
+@media (max-width: 23rem) {
+  .rows tr > :first-child { width: 24% }
+  .rows tr > :nth-child(3) { width: 23% }
+  .twolists { grid-template-columns: 1fr }
+  .series { display: none }
+  .matrix b { font-size: 1.95rem }
+  .matrix span { font-size: .75rem }
+  h1 { font-size: 1.82rem }
+  nav a, .preset { font-size: .86rem }
+}
+
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip" id="skip">Skip to the review</a>
+  <header class="mast">
+    <div class="brand">Computer use<span aria-hidden="true">.</span> <span class="series">WebArena-Pro</span></div>
+    <nav aria-label="Study sections">
+      <a href="#compare" data-page="compare">Compare rules</a>
+      <a href="#inspect/064" id="inspect-link" data-page="inspect">Inspect a task</a>
+      <a href="#practice" data-page="practice">Practice</a>
+    </nav>
+  </header>
+  <noscript>This review needs JavaScript. The comparison and practice exercises work offline.</noscript>
+  <main id="main" tabindex="-1">
+    <section id="compare-page" aria-labelledby="compare-title" hidden>
+      <div class="head">
+        <div>
+          <h1 tabindex="-1" id="compare-title">Choosing tasks for review</h1>
+          <p id="goal" class="intro"></p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div id="presets" role="group" aria-label="Review examples">
+          <a class="preset" href="#one" id="preset-one" title="Compare the two scores using distinct records">One recording</a>
+          <a class="preset" href="#two" id="preset-two" title="Compare model labels beside the actions with distinct published successes">Two recordings</a>
+        </div>
+        <fieldset class="threshold">
+          <legend>Minimum per task</legend>
+          <div id="minimum"></div>
+        </fieldset>
+      </div>
+      <div class="spread">
+        <section class="panel" aria-labelledby="counts-title">
+          <div class="rulehead">
+            <h2 id="counts-title">Tasks that qualify</h2>
+            <span class="aside">300 tasks in all</span>
+          </div>
+          <table class="matrix" aria-label="Number of tasks that meet the minimum under each rule">
+            <thead>
+              <tr><td></td><th scope="col">Model labels</th><th scope="col">Distinct records</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Score beside<br>the actions</th>
+                <td><button type="button" data-start="0"><b></b><span></span></button></td>
+                <td><button type="button" data-start="1"><b></b><span></span></button></td>
+              </tr>
+              <tr>
+                <th scope="row">Published<br>score</th>
+                <td><button type="button" data-start="2"><b></b><span></span></button></td>
+                <td><div class="target"><b id="review-total"></b><span>Review list</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="rule-note" class="guide"></p>
+        </section>
+        <section class="panel changes" aria-labelledby="changes-title">
+          <div class="rulehead">
+            <h2 id="changes-title"></h2>
+            <span id="net" class="aside"></span>
+          </div>
+          <p class="guide">Open a task to inspect the rows behind its two counts.</p>
+          <div class="twolists">
+            <section aria-labelledby="enter-title">
+              <h3 id="enter-title"></h3>
+              <ul id="enter"></ul>
+            </section>
+            <section aria-labelledby="leave-title">
+              <h3 id="leave-title"></h3>
+              <ul id="leave"></ul>
+            </section>
+          </div>
+          <p id="overlap" class="guide"></p>
+        </section>
+      </div>
+      <div id="announcement" class="sr" aria-live="polite" aria-atomic="true"></div>
+      <div class="method">
+        <strong>What counts as a different recording?</strong>
+        <span>Two model labels can point to the same browser episode. Here, two records count as one when the file hashes match across the entire episode. Different records can still show the same approach.</span>
+      </div>
+    </section>
+
+    <section id="inspect-page" aria-labelledby="inspect-title" hidden>
+      <div class="head inspect-head">
+        <h1 tabindex="-1" id="inspect-title">Inspect a task</h1>
+        <div class="browse">
+          <form id="find" autocomplete="off">
+            <label for="task-id">Task ID</label>
+            <input id="task-id" type="text" inputmode="numeric" list="available" spellcheck="false" aria-describedby="find-error">
+            <datalist id="available"></datalist>
+            <button type="submit" class="action">Open</button>
+          </form>
+          <div class="arrows">
+            <button type="button" id="prev" aria-label="Previous task" title="Previous task">←</button>
+            <button type="button" id="next" aria-label="Next task" title="Next task">→</button>
+          </div>
+          <div id="picks" role="group" aria-label="Featured tasks"></div>
+        </div>
+      </div>
+      <p id="find-error" role="alert" hidden></p>
+      <div class="spread record-spread">
+        <section class="panel evidence" aria-labelledby="inspect-rows">
+          <div class="rulehead">
+            <h2 id="inspect-rows">Nine model labels</h2>
+            <label class="full"><input id="full" type="checkbox"> Full model names</label>
+          </div>
+          <div id="inspect-table"></div>
+          <p class="guide" id="source-note">Both scores refer to the same episode, including when the collection selects a fresh run. <span id="line-ref"></span></p>
+        </section>
+        <section class="panel decision" aria-labelledby="verdict">
+          <div class="rulehead">
+            <h2 id="verdict"></h2>
+            <a class="back" href="#compare">Compare rules</a>
+          </div>
+          <p class="verdict-line" id="ground"></p>
+          <div id="inspect-presets"></div>
+          <table class="small-matrix" aria-label="Full-credit counts for this task">
+            <thead><tr><td></td><th scope="col">Labels</th><th scope="col">Records</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Beside the actions</th><td></td><td></td></tr>
+              <tr><th scope="row">Published</th><td></td><td class="target"></td></tr>
+            </tbody>
+          </table>
+          <p id="explain"></p>
+          <p class="guide">Letters identify records within this task. A repeated letter means the file hashes match across the entire episode. Partial credit covers any score between zero and full credit.</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="practice-page" aria-labelledby="practice-title" hidden>
+      <div class="head">
+        <div>
+          <h1 tabindex="-1" id="practice-title">Practice</h1>
+          <p class="intro">Keep a task if at least two different recordings earn full credit in the published scores.</p>
+        </div>
+        <div id="progress"></div>
+      </div>
+      <div class="spread record-spread">
+        <section class="panel evidence" aria-labelledby="practice-rows">
+          <div class="rulehead">
+            <h2 id="practice-rows"></h2>
+            <label class="full"><input id="practice-full" type="checkbox"> Full model names</label>
+          </div>
+          <div id="practice-table"></div>
+          <p class="guide">Count each record letter once. Both score columns describe the same selected episode. <span id="practice-ref"></span></p>
+        </section>
+        <section class="panel exercise" id="exercise" aria-labelledby="prompt"></section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Project lead <strong>Musa Emin Ozdem</strong></span>
+    <span>Code and analysis by <strong>Codex</strong></span>
+    <span>Data from <a id="dataset" href="https://huggingface.co/datasets/WebArena-Pro/neurips_2026_traces_generic_agent/tree/4cd87da65623ce92a9bfe5de5f38a2f8b88837d7" target="_blank" rel="noopener noreferrer">WebArena-Pro · NeurIPS 2026 Generic Agent traces ↗</a> <span class="revision">4cd87da6</span></span>
+  </footer>
+  <script type="application/json" id="catalog">{"models":[{"full":"qwen3.5-9b","short":"Qwen 3.5 9B"},{"full":"qwen3.6-27b","short":"Qwen 3.6 27B"},{"full":"qwen3.8-27b","short":"Qwen 3.8 27B"},{"full":"gemma-4-26b-a4b-it","short":"Gemma 4 26B"},{"full":"gemma-4-31b-it","short":"Gemma 4 31B"},{"full":"gemini-3.1-flash-lite-preview","short":"Gemini 3.1 Flash Lite"},{"full":"gemini-3.1-pro-preview","short":"Gemini 3.1 Pro"},{"full":"gemini-3.1-pro-preview-omni","short":"Gemini 3.1 Pro Omni"},{"full":"claude-opus-4.7","short":"Claude Opus 4.7"}],"tasks":[{"id":1,"line":1,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":2,"line":2,"records":"ABCDEFGHI","beside":"ZFFFFFFFF","published":"ZFFFFFFFF"},{"id":3,"line":3,"records":"ABCDEFGHI","beside":"ZZZZZZZFF","published":"ZZZZZZZFF"},{"id":4,"line":4,"records":"ABCDEFGHI","beside":"ZZZZZZZFZ","published":"ZZZZZZZFZ"},{"id":12,"line":5,"records":"ABCDEFGHI","beside":"PPPPFFFFP","published":"PPPPFFFFP"},{"id":15,"line":6,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":17,"line":7,"records":"ABCDEFGHI","beside":"ZFZZZFZFZ","published":"ZFZZZFZFZ"},{"id":18,"line":8,"records":"ABCDEFGHI","beside":"ZZPPFPFFF","published":"ZZPPFPFFF"},{"id":19,"line":9,"records":"ABCDEFGHI","beside":"ZPZPPZFFZ","published":"ZPZPPZFFZ"},{"id":20,"line":10,"records":"ABCDEFGHI","beside":"ZZPZFZFFZ","published":"ZZPZFZFFZ"},{"id":22,"line":11,"records":"ABCDEFGHI","beside":"PPPPPPPPP","published":"PPPPPPPPP"},{"id":23,"line":12,"records":"ABCDEFGHI","beside":"ZPPPPPFPZ","published":"ZPPPPPFPZ"},{"id":24,"line":13,"records":"ABCDEFGHI","beside":"ZPPPPZPPZ","published":"ZPPPPZPPZ"},{"id":25,"line":14,"records":"ABCDEFGHI","beside":"PPPPPPPZZ","published":"PPPPPPPZZ"},{"id":26,"line":15,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":27,"line":16,"records":"ABCDEFGHI","beside":"PZZZFPPZP","published":"PZZZFPPZP"},{"id":28,"line":17,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":35,"line":18,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":37,"line":19,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":38,"line":20,"records":"ABCDEFGGH","beside":"ZZFPFFFFF","published":"ZZFPFFFFF"},{"id":39,"line":21,"records":"ABCDEFGGH","beside":"ZZZFFZFFZ","published":"ZZZFFZFFZ"},{"id":40,"line":22,"records":"ABCDEFGGH","beside":"ZZFFZFZZZ","published":"ZZFFZFZZZ"},{"id":41,"line":23,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZFFFZPPZ"},{"id":42,"line":24,"records":"ABCDEFGGH","beside":"ZZZPPZPPZ","published":"ZZZPPZPPZ"},{"id":43,"line":25,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":44,"line":26,"records":"ABCDEFGHI","beside":"PZFFFFFFF","published":"PZFFFFFFF"},{"id":45,"line":27,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":46,"line":28,"records":"ABCDEFGGH","beside":"ZZZZZPZZP","published":"ZZZZZPZZP"},{"id":47,"line":29,"records":"ABCDEFGGH","beside":"ZZFZZFZZF","published":"ZZFFFFZZF"},{"id":49,"line":30,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":50,"line":31,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":51,"line":32,"records":"ABCDEFGGH","beside":"ZPPFFFFFP","published":"ZPPFFFFFP"},{"id":52,"line":33,"records":"ABCDEFGGH","beside":"PPPPFFFFF","published":"PPPPFFFFF"},{"id":53,"line":34,"records":"ABCDEFGGH","beside":"ZFFZFZZZF","published":"ZFFZFZZZF"},{"id":54,"line":35,"records":"ABCDEFGGH","beside":"ZFFFFPFFF","published":"ZFFFFPFFF"},{"id":55,"line":36,"records":"ABCDEFGGH","beside":"PPPZFFPPF","published":"PPPZFFPPF"},{"id":56,"line":37,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":57,"line":38,"records":"ABCDEFGGH","beside":"ZZZFZZFFF","published":"ZZZFZZFFF"},{"id":58,"line":39,"records":"ABCDEFGGH","beside":"ZPZZZFFFZ","published":"ZPZZZFFFZ"},{"id":59,"line":40,"records":"ABCDEFGGH","beside":"ZPPFPFPPZ","published":"ZPPFPFPPZ"},{"id":60,"line":41,"records":"ABCDEFGGH","beside":"PFFFFPPPF","published":"PFFFFPPPF"},{"id":61,"line":42,"records":"ABCDEFGGH","beside":"ZPPZPPPPP","published":"ZPPZPPPPP"},{"id":62,"line":43,"records":"ABCDEFGGH","beside":"ZZZPPFFFZ","published":"ZZZPPFFFZ"},{"id":64,"line":44,"records":"ABCDEFGGH","beside":"ZPPPPPPPP","published":"ZFFFFFFFF"},{"id":65,"line":45,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZPFPPPZZP"},{"id":66,"line":46,"records":"ABCDEFGGH","beside":"ZPZPPPPPP","published":"ZPZPPPPPP"},{"id":67,"line":47,"records":"ABCDEFGGH","beside":"ZZZPZPPPP","published":"ZZZPZPPPP"},{"id":68,"line":48,"records":"ABCDEFGGH","beside":"ZZZZPPPPP","published":"ZZPZPFPPP"},{"id":69,"line":49,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":70,"line":50,"records":"ABCDEFGGH","beside":"ZPPZZZPPZ","published":"ZPPPZZPPZ"},{"id":71,"line":51,"records":"ABCDEFGGH","beside":"FPPFPPFFZ","published":"FPPFPPFFZ"},{"id":72,"line":52,"records":"ABCDEFGGH","beside":"PPPPPPPPP","published":"PPPPPPPPP"},{"id":73,"line":53,"records":"ABCDEFGGH","beside":"ZFFZFFFFF","published":"ZFFFFFFFF"},{"id":74,"line":54,"records":"ABCDEFGHI","beside":"ZPFZPPFPF","published":"ZPFZPPFPF"},{"id":75,"line":55,"records":"ABCDEFGHI","beside":"PFFPPFFFF","published":"PFFPPFFFF"},{"id":76,"line":56,"records":"ABCDEFGGH","beside":"ZPPPZPFFF","published":"ZPPPZPFFF"},{"id":77,"line":57,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZFFFFFFFF"},{"id":81,"line":58,"records":"ABCDEFGGH","beside":"PZPFFFFFP","published":"PZPFFFFFP"},{"id":82,"line":59,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":83,"line":60,"records":"ABCDEFGGH","beside":"ZZZZPZPPP","published":"ZZZZPZPPP"},{"id":84,"line":61,"records":"ABCDEFGGH","beside":"ZZZZFFFFZ","published":"ZZZZZFFFZ"},{"id":85,"line":62,"records":"ABCDEFGGH","beside":"PPPZZZPPZ","published":"PPPZZZPPZ"},{"id":86,"line":63,"records":"ABCDEFGGH","beside":"PFPPPPFFP","published":"PFPPPFFFP"},{"id":87,"line":64,"records":"ABCDEFGGH","beside":"PZPZPZZZZ","published":"PZPZPZZZZ"},{"id":88,"line":65,"records":"ABCDEFGGH","beside":"PZZZZZZZZ","published":"PZZZZZZZZ"},{"id":89,"line":66,"records":"ABCDEFGGH","beside":"ZZZPZZFFZ","published":"ZZZFZZFFZ"},{"id":90,"line":67,"records":"ABCDEFGGH","beside":"ZZZZPZFFZ","published":"ZZZZPZFFZ"},{"id":91,"line":68,"records":"ABCDEFGGH","beside":"ZPZZPPPPP","published":"ZPZZPPPPP"},{"id":92,"line":69,"records":"ABCDEFGHI","beside":"PZPPPPPPP","published":"PZPPPPPPP"},{"id":94,"line":70,"records":"ABCDEFGGH","beside":"PPPPPPPPP","published":"PPPPPFPPP"},{"id":95,"line":71,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZFZZZZZ"},{"id":96,"line":72,"records":"ABCDEFGGH","beside":"ZZZZPZZZZ","published":"ZZZZPZZZZ"},{"id":98,"line":73,"records":"ABCDEFGHI","beside":"PZPPPPPPP","published":"PZPPPPPPP"},{"id":99,"line":74,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":100,"line":75,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":101,"line":76,"records":"ABCDEFGGH","beside":"ZZZZZFFFZ","published":"ZZZZZFFFZ"},{"id":102,"line":77,"records":"ABCDEFGGH","beside":"ZZZZZZZZF","published":"ZZZZZZZZF"},{"id":103,"line":78,"records":"ABCDEFGGH","beside":"PFPPFPPPF","published":"PFPPFPPPF"},{"id":104,"line":79,"records":"ABCDEFGGH","beside":"ZZPFPZPPP","published":"ZZPFPZPPP"},{"id":105,"line":80,"records":"ABCDEFGGH","beside":"PFPZZFPPZ","published":"PFPZZFPPZ"},{"id":106,"line":81,"records":"ABCDEFGGH","beside":"PZFFFFFFF","published":"PZFFFFFFF"},{"id":107,"line":82,"records":"ABCDEFGGH","beside":"PZPFFFFFF","published":"PZPFFFFFF"},{"id":108,"line":83,"records":"ABCDEFGGH","beside":"PPPPPFZZF","published":"PPPPPFZZF"},{"id":109,"line":84,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":110,"line":85,"records":"ABCDEFGGH","beside":"PPZPFPPPP","published":"PPZPFPPPP"},{"id":111,"line":86,"records":"ABCDEFGGH","beside":"ZZZZZZPPZ","published":"ZZZZZZPPZ"},{"id":112,"line":87,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":113,"line":88,"records":"ABCDEFGGH","beside":"ZZZPPPZZZ","published":"ZZZPPPZZZ"},{"id":114,"line":89,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":115,"line":90,"records":"ABCDEFGGH","beside":"ZPZPPPPPZ","published":"ZPZPPPPPZ"},{"id":116,"line":91,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":117,"line":92,"records":"ABCDEFGGH","beside":"ZZZZFZZZZ","published":"ZZZZFZZZZ"},{"id":118,"line":93,"records":"ABCDEFGGH","beside":"ZZZZFZZZZ","published":"ZZZZFZZZZ"},{"id":119,"line":94,"records":"ABCDEFGGH","beside":"ZZZFFPPPF","published":"ZZZFFPPPF"},{"id":122,"line":95,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":123,"line":96,"records":"ABCDEFGGH","beside":"ZPPZPPFFP","published":"ZPPZFPFFP"},{"id":124,"line":97,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":125,"line":98,"records":"ABCDEFGGH","beside":"ZZPZPPPPP","published":"ZZPZPPPPP"},{"id":126,"line":99,"records":"ABCDEFGGH","beside":"ZZZZZFFFF","published":"ZZZZPFFFF"},{"id":127,"line":100,"records":"ABCDEFGGH","beside":"ZZZFFZFFZ","published":"ZZZFFZFFZ"},{"id":128,"line":101,"records":"ABCDEFGGH","beside":"FFFZZFFFF","published":"FFFFFFFFF"},{"id":131,"line":102,"records":"ABCDEFGGH","beside":"PPPPPPFFP","published":"PPPPPPFFP"},{"id":132,"line":103,"records":"ABCDEFGGH","beside":"PPPFFFFFP","published":"PPPFFFFFP"},{"id":133,"line":104,"records":"ABCDEFGGH","beside":"FFFFFZFFF","published":"FFFFFZFFF"},{"id":134,"line":105,"records":"ABCDEFGGH","beside":"ZZZPPPPPZ","published":"ZZZPPPPPZ"},{"id":135,"line":106,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":136,"line":107,"records":"ABCDEFGGH","beside":"ZZZZFFFFZ","published":"ZZZZFFFFZ"},{"id":137,"line":108,"records":"ABCDEFGGH","beside":"PPPPZZZZZ","published":"PPPPZZZZZ"},{"id":138,"line":109,"records":"ABCDEFGGH","beside":"ZPPPZZPPZ","published":"ZPPPZZPPZ"},{"id":139,"line":110,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":140,"line":111,"records":"ABCDEFGGH","beside":"ZZZZZZPPZ","published":"ZZZZZZPPZ"},{"id":145,"line":112,"records":"ABCDEFGGH","beside":"PZZZZZZZZ","published":"PZZZZZZZZ"},{"id":146,"line":113,"records":"ABCDEFGGH","beside":"PPPPPPPPP","published":"PPPPPPPPP"},{"id":147,"line":114,"records":"ABCDEFGGH","beside":"ZZZPZPPPZ","published":"ZZZPZPPPZ"},{"id":148,"line":115,"records":"ABCDEFGGH","beside":"ZZZPFPPPZ","published":"ZZZPFPPPZ"},{"id":149,"line":116,"records":"ABCDEFGGH","beside":"PPZFPPFFZ","published":"PPZFPPFFZ"},{"id":150,"line":117,"records":"ABCDEFGGH","beside":"ZZZFFZFFZ","published":"ZZZFFZFFZ"},{"id":151,"line":118,"records":"ABCDEFGGH","beside":"ZZZZPZPPZ","published":"ZZZZPZPPZ"},{"id":152,"line":119,"records":"ABCDEFGGH","beside":"ZZPZZZFFZ","published":"ZZPZZZFFZ"},{"id":153,"line":120,"records":"ABCDEFGGH","beside":"PPPPPPPPZ","published":"PPPPPPPPZ"},{"id":154,"line":121,"records":"ABCDEFGGH","beside":"ZPPPFPPPF","published":"ZPPPFPPPF"},{"id":155,"line":122,"records":"ABCDEFGGH","beside":"ZZZFFZFFP","published":"ZZZFFZFFP"},{"id":156,"line":123,"records":"ABCDEFGGH","beside":"ZZZPZZPPZ","published":"ZZZPZZPPZ"},{"id":159,"line":124,"records":"ABCDEFGHI","beside":"PPPZPFFFF","published":"PPPZPFFFF"},{"id":160,"line":125,"records":"ABCDEFGHI","beside":"PZZZPZPPZ","published":"PZZZPZPPZ"},{"id":161,"line":126,"records":"ABCDEFGGH","beside":"PPPPPPPPZ","published":"PPPPPPPPZ"},{"id":162,"line":127,"records":"ABCDEFGGH","beside":"PPPPPPPPF","published":"PPPPPPPPF"},{"id":163,"line":128,"records":"ABCDEFGGH","beside":"ZPPPZZPPP","published":"ZPPPPZPPP"},{"id":164,"line":129,"records":"ABCDEFGGH","beside":"FPPPPPPPP","published":"FPPPPPPPP"},{"id":165,"line":130,"records":"ABCDEFGHI","beside":"PZPFPPFFF","published":"PZPFPPFFF"},{"id":166,"line":131,"records":"ABCDEFGGH","beside":"ZZZZPZPPZ","published":"ZZZZPZPPZ"},{"id":167,"line":132,"records":"ABCDEFGGH","beside":"PFFFFFFFF","published":"PFFFFFFFF"},{"id":168,"line":133,"records":"ABCDEFGGH","beside":"PZZFFZPPF","published":"PZZFFZPPF"},{"id":169,"line":134,"records":"ABCDEFGGH","beside":"ZZPPZPPPZ","published":"ZZFFZFFFZ"},{"id":170,"line":135,"records":"ABCDEFGHI","beside":"PPPPPPPPP","published":"PPPPPPPPP"},{"id":171,"line":136,"records":"ABCDEFGGH","beside":"ZZFZZZZZZ","published":"ZZFZZZZZZ"},{"id":176,"line":137,"records":"ABCDEFGHI","beside":"PPPPPFFFP","published":"PPPPPFFFP"},{"id":177,"line":138,"records":"ABCDEFGGH","beside":"PPPFPPPPZ","published":"PPPFPPPPZ"},{"id":178,"line":139,"records":"ABCDEFGGH","beside":"ZZZZPFFFF","published":"ZZZZFFFFF"},{"id":179,"line":140,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":180,"line":141,"records":"ABCDEFGGH","beside":"ZZZZZZFFF","published":"ZZZZZZFFF"},{"id":181,"line":142,"records":"ABCDEFGGH","beside":"ZFPPFFFFF","published":"ZFPPFFFFF"},{"id":182,"line":143,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":183,"line":144,"records":"ABCDEFGGH","beside":"FFFZFZZZF","published":"FFFZFZZZF"},{"id":184,"line":145,"records":"ABCDEFGGH","beside":"ZZZZPZZZZ","published":"ZZZZPZZZZ"},{"id":185,"line":146,"records":"ABCDEFGGH","beside":"ZZZZPZZZZ","published":"ZZZZPZZZZ"},{"id":186,"line":147,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":187,"line":148,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":188,"line":149,"records":"ABCDEFGGH","beside":"ZZZZPZPPZ","published":"ZZZZPZPPZ"},{"id":189,"line":150,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":190,"line":151,"records":"ABCDEFGHI","beside":"PPPPPPFPP","published":"PPPPPPFPP"},{"id":191,"line":152,"records":"ABCDEFGGH","beside":"PPPPPPPPP","published":"PPPPPPPPP"},{"id":194,"line":153,"records":"ABCDEFGGH","beside":"ZPZPPFFFF","published":"ZPZFFFFFF"},{"id":195,"line":154,"records":"ABCDEFGGH","beside":"PZPPPPPPZ","published":"PZPPPPPPZ"},{"id":196,"line":155,"records":"ABCDEFGGH","beside":"ZZZPPPPPP","published":"ZZZPPPPPP"},{"id":197,"line":156,"records":"ABCDEFGGH","beside":"PPZFPPFFP","published":"PPZFPPFFP"},{"id":198,"line":157,"records":"ABCDEFGGH","beside":"ZZZPPFPPP","published":"ZZZPPFPPP"},{"id":200,"line":158,"records":"ABCDEFGGH","beside":"ZZPPPPPPP","published":"ZZPPPPPPP"},{"id":201,"line":159,"records":"ABCDEFGGH","beside":"PPPPPPPPP","published":"PPPPPPPPP"},{"id":202,"line":160,"records":"ABCDEFGGH","beside":"PPPPPFPPP","published":"PPPPPFPPP"},{"id":203,"line":161,"records":"ABCDEFGGH","beside":"ZZZZPZZZZ","published":"ZZZZPZZZZ"},{"id":204,"line":162,"records":"ABCDEFGGH","beside":"ZZPPZZPPP","published":"ZZPPZZPPP"},{"id":205,"line":163,"records":"ABCDEFGGH","beside":"ZZZZPZZZZ","published":"ZZZZPZZZZ"},{"id":206,"line":164,"records":"ABCDEFGGH","beside":"PPPFFPPPF","published":"PPPFFPPPF"},{"id":207,"line":165,"records":"ABCDEFGGH","beside":"ZZZZFZFFZ","published":"ZZZZFZFFZ"},{"id":208,"line":166,"records":"ABCDEFGGH","beside":"ZZFZFFZZZ","published":"ZZFZFFZZZ"},{"id":209,"line":167,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":212,"line":168,"records":"ABCDEFGGH","beside":"ZZZZFZZZZ","published":"ZZZZFZZZZ"},{"id":213,"line":169,"records":"ABCDEFGGH","beside":"ZPPPFPPPP","published":"ZPPPFPPPP"},{"id":214,"line":170,"records":"ABCDEFGGH","beside":"PPPPPZZZZ","published":"PPPFFZZZZ"},{"id":215,"line":171,"records":"ABCDEFGGH","beside":"PPPPPPZZZ","published":"PPPPPPZZZ"},{"id":216,"line":172,"records":"ABCDEFGGH","beside":"ZPPPPPPPP","published":"ZPPPPPPPP"},{"id":217,"line":173,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":218,"line":174,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":219,"line":175,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":220,"line":176,"records":"ABCDEFGGH","beside":"ZZPZZPZZZ","published":"ZZPZPPZZZ"},{"id":221,"line":177,"records":"ABCDEFGGH","beside":"FFZFFPPPP","published":"FFZFFPPPP"},{"id":222,"line":178,"records":"ABCDEFGGH","beside":"ZZPZZPZZZ","published":"ZZPZZPZZZ"},{"id":223,"line":179,"records":"ABCDEFGGH","beside":"ZZZZPZPPZ","published":"ZZZZPZPPZ"},{"id":224,"line":180,"records":"ABCDEFGGH","beside":"ZZZZPZZZZ","published":"ZZZZPZZZZ"},{"id":225,"line":181,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":226,"line":182,"records":"ABCDEFGGH","beside":"ZZZZFZZZZ","published":"ZZZZFZZZZ"},{"id":228,"line":183,"records":"ABCDEFGGH","beside":"PPPPPPFFP","published":"PPPPPPFFP"},{"id":229,"line":184,"records":"ABCDEFGGH","beside":"FPFZZPPPF","published":"FPFFFPPPF"},{"id":230,"line":185,"records":"ABCDEFGGH","beside":"ZZZFFFFFF","published":"ZZZFFFFFF"},{"id":231,"line":186,"records":"ABCDEFGGH","beside":"PFPPPFPPF","published":"PFPFFFPPF"},{"id":232,"line":187,"records":"ABCDEFGGH","beside":"ZPPFPPPPP","published":"ZPPFPPPPP"},{"id":234,"line":188,"records":"ABCDEFGGH","beside":"PPFPFPFFF","published":"PPFPFPFFF"},{"id":235,"line":189,"records":"ABCDEFGGH","beside":"PPPPPPFFP","published":"PPPPPPFFP"},{"id":236,"line":190,"records":"ABCDEFGGH","beside":"PFFPFPFFF","published":"PFFPFPFFF"},{"id":237,"line":191,"records":"ABCDEFGGH","beside":"ZFZFFFFFF","published":"ZFZFFFFFF"},{"id":238,"line":192,"records":"ABCDEFGGH","beside":"FFFPFFPPF","published":"FFFPFFPPF"},{"id":239,"line":193,"records":"ABCDEFGGH","beside":"FFFFFFPPF","published":"FFFFFFPPF"},{"id":240,"line":194,"records":"ABCDEFGGH","beside":"ZZZPPPFFZ","published":"ZZZPPPFFZ"},{"id":241,"line":195,"records":"ABCDEFGGH","beside":"FFFFFFFFF","published":"FFFFFFFFF"},{"id":242,"line":196,"records":"ABCDEFGGH","beside":"FFFFFPFFF","published":"FFFFFPFFF"},{"id":243,"line":197,"records":"ABCDEFGGH","beside":"PFPPFFPPF","published":"PFPPFFPPF"},{"id":246,"line":198,"records":"ABCDEFGGH","beside":"ZPPPZZPPP","published":"ZPPPZZPPP"},{"id":247,"line":199,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":248,"line":200,"records":"ABCDEFGGH","beside":"PPPPFPPPP","published":"PPPPFPPPP"},{"id":249,"line":201,"records":"ABCDEFGGH","beside":"PPPPFFPPP","published":"PPPPFFPPP"},{"id":250,"line":202,"records":"ABCDEFGGH","beside":"PPPFFFFFF","published":"PPPFFFFFF"},{"id":251,"line":203,"records":"ABCDEFGGH","beside":"PPPFFFPPF","published":"PPPFFFPPF"},{"id":252,"line":204,"records":"ABCDEFGGH","beside":"ZPPFFFPPF","published":"ZPPFFFPPF"},{"id":256,"line":205,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":257,"line":206,"records":"ABCDEFGGH","beside":"PZPZPPFFP","published":"PZPZPPFFP"},{"id":258,"line":207,"records":"ABCDEFGGH","beside":"PPPZZPPPP","published":"PPPZZPPPP"},{"id":259,"line":208,"records":"ABCDEFGGH","beside":"PPPPPPPPP","published":"PPPPPPPPP"},{"id":260,"line":209,"records":"ABCDEFGGH","beside":"PFZPFZPPF","published":"PFZPFZPPF"},{"id":261,"line":210,"records":"ABCDEFGGH","beside":"PPPPPZZZP","published":"PPPPPZZZP"},{"id":262,"line":211,"records":"ABCDEFGGH","beside":"PPPFFFFFP","published":"PPPFFFFFP"},{"id":263,"line":212,"records":"ABCDEFGHI","beside":"ZPPZPPPPP","published":"ZPPZPPPPP"},{"id":265,"line":213,"records":"ABCDEFGHI","beside":"PPPPPPPPP","published":"PPPPPPPPP"},{"id":266,"line":214,"records":"ABCDEFGHI","beside":"ZZZPPFFFP","published":"ZZZPPFFFP"},{"id":268,"line":215,"records":"ABCDEFGHI","beside":"PFFFFPFFF","published":"PFFFFPFFF"},{"id":269,"line":216,"records":"ABCDEFGHI","beside":"PPPPFFPFF","published":"PPPPFFPFF"},{"id":271,"line":217,"records":"ABCDEFGHI","beside":"PZFFFFFFF","published":"PZFFFFFFF"},{"id":272,"line":218,"records":"ABCDEFGHI","beside":"ZPPZPPZFP","published":"ZPPZPPZFP"},{"id":274,"line":219,"records":"ABCDEFGHI","beside":"PPPPPFFFF","published":"PPPPPFFFF"},{"id":277,"line":220,"records":"ABCDEFGHI","beside":"FFFFFZPFF","published":"FFFFFZPFF"},{"id":278,"line":221,"records":"ABCDEFGHI","beside":"PPFFPFFFF","published":"PPFFPFFFF"},{"id":279,"line":222,"records":"ABCDEFGHI","beside":"PPFFFFFFF","published":"PPFFFFFFF"},{"id":280,"line":223,"records":"ABCDEFGHI","beside":"PFFPFFFFF","published":"PFFPFFFFF"},{"id":281,"line":224,"records":"ABCDEFGHI","beside":"PFFFFFFFF","published":"PFFFFFFFF"},{"id":282,"line":225,"records":"ABCDEFGHI","beside":"PFFFPZFFF","published":"PFFFPZFFF"},{"id":284,"line":226,"records":"ABCDEFGHI","beside":"PFFPFFFFF","published":"PFFPFFFFF"},{"id":285,"line":227,"records":"ABCDEFGHI","beside":"PFFPFFFFP","published":"PFFPFFFFP"},{"id":286,"line":228,"records":"ABCDEFGHI","beside":"FFFFFFFFF","published":"FFFFFFFFF"},{"id":287,"line":229,"records":"ABCDEFGHI","beside":"PFFZFPFFF","published":"PFFZFPFFF"},{"id":288,"line":230,"records":"ABCDEFGHI","beside":"ZZFFFPFFP","published":"ZZFFFPFFP"},{"id":289,"line":231,"records":"ABCDEFGHI","beside":"ZZPPPPPPP","published":"ZZPPPPPPP"},{"id":290,"line":232,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":291,"line":233,"records":"ABCDEFGHI","beside":"ZZPPPPPPZ","published":"ZZPPPPPPZ"},{"id":292,"line":234,"records":"ABCDEFGHI","beside":"FFFPFFFFF","published":"FFFPFFFFF"},{"id":293,"line":235,"records":"ABCDEFGHI","beside":"PZPPPPPPP","published":"PZPPPPPPP"},{"id":299,"line":236,"records":"ABCDEFGHI","beside":"PZPFFPFFP","published":"PZPFFPFFP"},{"id":300,"line":237,"records":"ABCDEFGHI","beside":"ZFFFFFFFF","published":"ZFFFFFFFF"},{"id":301,"line":238,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":302,"line":239,"records":"ABCDEFGHI","beside":"PZPZPPPPF","published":"PZPZPPPPF"},{"id":303,"line":240,"records":"ABCDEFGHI","beside":"ZZZPPPZZZ","published":"ZZZPPPZZZ"},{"id":304,"line":241,"records":"ABCDEFGHI","beside":"PPPZPZFPP","published":"PPPZPZFPP"},{"id":305,"line":242,"records":"ABCDEFGGH","beside":"ZZZZPZPPZ","published":"ZZZZPZPPZ"},{"id":306,"line":243,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":307,"line":244,"records":"ABCDEFGGH","beside":"ZZZZZZPPZ","published":"ZZZZZZPPZ"},{"id":308,"line":245,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":309,"line":246,"records":"ABCDEFGHI","beside":"ZZFZZFZZZ","published":"ZZFZZFZZZ"},{"id":310,"line":247,"records":"ABCDEFGHI","beside":"ZPPFPPPPP","published":"ZPPFPPPPP"},{"id":311,"line":248,"records":"ABCDEFGHI","beside":"ZZPPPPPPZ","published":"ZZPPPPPPZ"},{"id":312,"line":249,"records":"ABCDEFGHI","beside":"ZZZZFZZZZ","published":"ZZZZFZZZZ"},{"id":313,"line":250,"records":"ABCDEFGHI","beside":"FFZZFFFFZ","published":"FFZZFFFFZ"},{"id":314,"line":251,"records":"ABCDEFGHI","beside":"PZPZFFFPF","published":"PZPZFFFPF"},{"id":315,"line":252,"records":"ABCDEFGHI","beside":"ZZZZZZFFZ","published":"ZZZZZZFFZ"},{"id":316,"line":253,"records":"ABCDEFGHI","beside":"ZZZZFZZZZ","published":"ZZZZFZZZZ"},{"id":317,"line":254,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":318,"line":255,"records":"ABCDEFGHI","beside":"PPPPPPPPP","published":"PPPPPPPPP"},{"id":319,"line":256,"records":"ABCDEFGHI","beside":"ZZFFFFZFF","published":"ZZFFFFZFF"},{"id":320,"line":257,"records":"ABCDEFGGH","beside":"ZZZZZZPPP","published":"ZZZZZZPPP"},{"id":321,"line":258,"records":"ABCDEFGHI","beside":"ZZZPPPZFF","published":"ZZZPPPZFF"},{"id":322,"line":259,"records":"ABCDEFGGH","beside":"ZZZPPPPPP","published":"ZZZPPPPPP"},{"id":323,"line":260,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":324,"line":261,"records":"ABCDEFGGH","beside":"ZZZPPZPPZ","published":"ZZZPPZPPZ"},{"id":325,"line":262,"records":"ABCDEFGGH","beside":"ZPZZPZZZP","published":"ZPZZPZZZP"},{"id":326,"line":263,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":327,"line":264,"records":"ABCDEFGHI","beside":"ZZZZZZPPZ","published":"ZZZZZZPPZ"},{"id":328,"line":265,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":329,"line":266,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":330,"line":267,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":331,"line":268,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":332,"line":269,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":333,"line":270,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":334,"line":271,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":335,"line":272,"records":"ABCDEFGHI","beside":"PPPPPPPPZ","published":"PPPPPPPPZ"},{"id":336,"line":273,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":337,"line":274,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":338,"line":275,"records":"ABCDEFGGH","beside":"ZZZFFZPPP","published":"ZZZFFZPPP"},{"id":339,"line":276,"records":"ABCDEFGGH","beside":"ZPPZPZPPP","published":"ZPPZPZPPP"},{"id":340,"line":277,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":341,"line":278,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":342,"line":279,"records":"ABCDEFGGH","beside":"ZZZPZPPPP","published":"ZZZPZPPPP"},{"id":343,"line":280,"records":"ABCDEFGGH","beside":"ZZZZFZFFF","published":"ZZZZFZFFF"},{"id":344,"line":281,"records":"ABCDEFGHI","beside":"ZZPPPPPPP","published":"ZZPPPPPPP"},{"id":345,"line":282,"records":"ABCDEFGGH","beside":"ZZZFPFZZF","published":"ZZZFPFZZF"},{"id":403,"line":283,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":404,"line":284,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":405,"line":285,"records":"ABCDEFGGH","beside":"ZZZPPZPPZ","published":"ZZZPPZPPZ"},{"id":406,"line":286,"records":"ABCDEFGGH","beside":"ZZZPPPZZZ","published":"ZZZPPPZZZ"},{"id":407,"line":287,"records":"ABCDEFGGH","beside":"ZZZFZZPPZ","published":"ZZZFZZPPZ"},{"id":408,"line":288,"records":"ABCDEFGHI","beside":"ZZZZZZZZF","published":"ZZZZZZZZF"},{"id":409,"line":289,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":410,"line":290,"records":"ABCDEFGGH","beside":"ZZPPPPPPP","published":"ZZPPPPPPP"},{"id":411,"line":291,"records":"ABCDEFGGH","beside":"PZZZZZZZZ","published":"PZZZZZZZZ"},{"id":412,"line":292,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":413,"line":293,"records":"ABCDEFGGH","beside":"ZZPPPZZZZ","published":"ZZPPPZPPZ"},{"id":414,"line":294,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZPPZ"},{"id":415,"line":295,"records":"ABCDEFGGH","beside":"ZZZPPZZZZ","published":"ZZZPPPPPZ"},{"id":416,"line":296,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":417,"line":297,"records":"ABCDEFGGH","beside":"PPPPPZZZP","published":"PPPPPZPPP"},{"id":418,"line":298,"records":"ABCDEFGGH","beside":"ZZZPPZZZZ","published":"ZZZPPZPPZ"},{"id":419,"line":299,"records":"ABCDEFGHI","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"},{"id":420,"line":300,"records":"ABCDEFGGH","beside":"ZZZZZZZZZ","published":"ZZZZZZZZZ"}]}</script>
+  <script>
+"use strict"
+
+// Matrix order is row-major, with scores on rows and counting units on columns.
+const Review = (() => {
+  const spotlight = [64, 90, 89, 84, 169]
+  const practice = [131, 214, 123]
+  const format = id => String(id).padStart(3, "0")
+
+  function counts(task) {
+    const values = []
+    for (const scores of [task.beside, task.published]) {
+      const full = [...task.records].filter((record, i) => scores[i] === "F")
+      values.push(full.length, new Set(full).size)
+    }
+    return values
+  }
+
+  function compare(tasks, minimum, start) {
+    if (!Number.isInteger(minimum) || minimum < 1 || minimum > 9 || ![0,1,2].includes(start)) {
+      throw new RangeError("Invalid comparison")
+    }
+    const output = {totals: [0, 0, 0, 0], enter: [], leave: [], both: 0, neither: 0}
+    for (const task of tasks) {
+      const values = counts(task)
+      values.forEach((n, i) => { if (n >= minimum) output.totals[i]++ })
+      const row = {id: task.id, before: values[start], after: values[3]}
+      if (row.before >= minimum && row.after >= minimum) output.both++
+      else if (row.before < minimum && row.after < minimum) output.neither++
+      else if (row.after >= minimum) output.enter.push(row)
+      else output.leave.push(row)
+    }
+    return output
+  }
+
+  function lookup(input, tasks) {
+    const raw = input.trim()
+    if (!/^\d{1,3}$/.test(raw)) return null
+    return tasks.find(t => t.id === Number(raw)) || null
+  }
+
+  function checkPractice(task, answer) {
+    if (!practice.includes(task.id) || !["keep", "leave"].includes(answer)) {
+      throw new RangeError("Choose a practice task and a decision")
+    }
+    const keep = counts(task)[3] >= 2
+    return {keep, correct: keep === (answer === "keep"), answer}
+  }
+
+  return {spotlight, practice, format, counts, compare, lookup, checkPractice}
+})()
+
+if (typeof module !== "undefined") module.exports = Review
+
+  </script>
+  <script>
+"use strict"
+
+;(() => {
+  const $ = id => document.getElementById(id)
+  const {models, tasks} = JSON.parse($("catalog").textContent)
+  const {format, lookup, counts, compare, checkPractice, spotlight, practice} = Review
+  const source = $("dataset").href.replace("/tree/", "/raw/") + "/metadata/"
+  const bands = {Z: "Zero", P: "Partial", F: "Full"}
+  const unit = (n, singular, plural = singular + "s") => n === 1 ? singular : plural
+  const action = keep => keep ? "Keep" : "Leave out"
+  const findTask = id => lookup(String(id), tasks)
+  const list = document.querySelectorAll.bind(document)
+  const ruleNames = [
+    "model labels with full credit beside the actions",
+    "distinct records with full credit beside the actions",
+    "model labels with published full credit"
+  ]
+  let minimum = 1
+  let start = 1
+  let selected = findTask(64)
+  let question = 0
+  let answers = []
+
+  // All calculations share one set of nine source rows per task.
+  function setup() {
+    $("minimum").innerHTML = models.map((_, i) =>
+      `<label><input type="radio" name="minimum" value="${i + 1}"><span>${i + 1}</span></label>`
+    ).join("")
+    $("minimum").addEventListener("change", event => {
+      minimum = Number(event.target.value)
+      setCustom()
+    })
+    for (const button of list("[data-start]")) {
+      button.addEventListener("click", () => {
+        start = Number(button.dataset.start)
+        setCustom()
+      })
+    }
+    $("available").innerHTML = tasks.map(t => `<option value="${format(t.id)}"></option>`).join("")
+    $("picks").innerHTML = "Examples " + spotlight.map(id =>
+      `<a href="#inspect/${format(id)}" aria-label="Inspect task ${format(id)}">${format(id)}</a>`
+    ).join("")
+    $("find").addEventListener("submit", event => {
+      event.preventDefault()
+      const task = lookup($("task-id").value, tasks)
+      if (!task) {
+        findError()
+        $("task-id").focus()
+        $("task-id").select()
+        return
+      }
+      if (task.id === selected.id) inspect(task)
+      else location.hash = "inspect/" + format(task.id)
+    })
+    $("task-id").addEventListener("input", clearError)
+    for (const [id, step] of [["prev", -1], ["next", 1]]) {
+      $(id).addEventListener("click", () => {
+        const task = tasks[tasks.indexOf(selected) + step]
+        if (task) location.hash = "inspect/" + format(task.id)
+      })
+    }
+    $("full").addEventListener("change", () => showRows(selected, "inspect-table", $("full").checked))
+    $("practice-full").addEventListener("change", practiceRows)
+    $("skip").addEventListener("click", e => {
+      e.preventDefault()
+      $("main").focus()
+    })
+    window.addEventListener("hashchange", () => route(true))
+    route(false)
+  }
+
+  function route(focus) {
+    const [key, value, preset] = location.hash.slice(1).split("/")
+    const page = key === "practice" || key === "inspect" ? key : "compare"
+    for (const link of list("[data-page]")) {
+      const active = link.dataset.page === page
+      if (active) link.setAttribute("aria-current", "page")
+      else link.removeAttribute("aria-current")
+      $(link.dataset.page + "-page").hidden = !active
+    }
+    if (page === "inspect") {
+      if (preset === "two" || preset === "one") setPreset(preset)
+      const task = value ? lookup(value, tasks) : selected
+      inspect(task || selected)
+      if (!task) findError()
+    } else if (page === "practice") {
+      drawPractice()
+    } else {
+      if (key === "one" || key === "two") setPreset(key)
+      if (key === "compare" && /^[1-9]$/.test(value) && /^[012]$/.test(preset)) {
+        minimum = Number(value)
+        start = Number(preset)
+      }
+      comparison()
+    }
+    if (focus) {
+      $(page + "-title").focus({preventScroll: true})
+      window.scrollTo(0, 0)
+    }
+  }
+
+  function setPreset(which) {
+    minimum = which === "one" ? 1 : 2
+    start = which === "one" ? 1 : 0
+  }
+
+  function setCustom() {
+    // Reflect a changed rule without adding an entry for every keyboard step.
+    const fragment = "#compare/" + minimum + "/" + start
+    try {
+      history.replaceState(null, "", fragment)
+    } catch {
+      // Some browsers restrict the History API for local files.
+      location.replace(fragment)
+    }
+    comparison()
+  }
+
+  function current(element, active) {
+    if (active) element.setAttribute("aria-current", "true")
+    else element.removeAttribute("aria-current")
+  }
+
+  function comparison() {
+    const {totals, enter, leave, both, neither} = compare(tasks, minimum, start)
+    const changes = enter.length + leave.length
+    $("goal").textContent = minimum === 1
+      ? "For each task, find at least one browser recording that earned full credit."
+      : `For each task, find at least ${minimum} different browser recordings that earned full credit.`
+    current($("preset-one"), minimum === 1 && start === 1)
+    current($("preset-two"), minimum === 2 && start === 0)
+    for (const radio of list("[name=minimum]")) radio.checked = Number(radio.value) === minimum
+    for (const button of list("[data-start]")) {
+      const i = Number(button.dataset.start)
+      const isStart = i === start
+      button.setAttribute("aria-pressed", String(isStart))
+      button.setAttribute("aria-label", `${totals[i]} tasks using ${ruleNames[i]}. ${isStart ? "Starting list" : "Set as start"}`)
+      button.querySelector("b").textContent = totals[i]
+      button.querySelector("span").textContent = isStart ? "Starting list" : "Set as start"
+    }
+    $("review-total").textContent = totals[3]
+    $("rule-note").textContent = [
+      "The starting list counts full-credit model labels beside the actions. The review list counts distinct records with published full credit.",
+      "Both lists count each recording once. The starting list uses the score beside the actions. The review list uses the published score.",
+      "Both lists use the published score. The starting list counts full-credit labels. The review list counts each full-credit recording once."
+    ][start]
+    $("net").textContent = `${totals[start]} → ${totals[3]} tasks`
+    $("changes-title").textContent = changes === 0 ? "No tasks change" :
+      `${changes} ${unit(changes, "task changes", "tasks change")}`
+    drawList("enter", enter)
+    drawList("leave", leave)
+    $("overlap").textContent = `${both} ${unit(both, "task appears", "tasks appear")} on both lists. ${neither} appear on neither.`
+    $("announcement").textContent = `Minimum ${minimum}. Starting list ${totals[start]} tasks. Review list ${totals[3]} tasks. ${enter.length} added and ${leave.length} removed.`
+  }
+
+  function drawList(name, rows) {
+    const entering = name === "enter"
+    const verb = entering ? unit(rows.length, "enters", "enter") : unit(rows.length, "leaves", "leave")
+    $(name + "-title").textContent = `${rows.length} ${verb}`
+    $(name).innerHTML = rows.length ? rows.map(({id, before, after}) =>
+      `<li><a href="#inspect/${format(id)}" aria-label="Inspect task ${format(id)}. Starting count ${before}. Review count ${after}.">
+       <span>Task ${format(id)}</span><span class="transition">${before}<i aria-hidden="true">→</i>${after}</span>
+       </a></li>`
+    ).join("") : `<li class="empty">No tasks ${name} the list.</li>`
+  }
+
+  function findError() {
+    $("task-id").setAttribute("aria-invalid", "true")
+    $("find-error").textContent = "Choose an ID from the 300 tasks in this collection. Some numbers are missing."
+    $("find-error").hidden = false
+  }
+
+  function clearError() {
+    $("task-id").removeAttribute("aria-invalid")
+    $("find-error").hidden = true
+  }
+
+  function showRows(task, destination, longNames) {
+    const rows = models.map(({full, short}, i) => {
+      const record = task.records[i]
+      const shared = task.records.indexOf(record) !== task.records.lastIndexOf(record)
+      const fragment = encodeURIComponent('"task_id": ' + task.id + ',')
+      const url = source + full + ".jsonl#L" + task.line + ":~:text=" + fragment
+      const credit = band => `<td><span class="credit ${band}">${bands[band]}</span></td>`
+      const changed = task.beside[i] !== task.published[i]
+      return `<tr class="${shared ? "shared" : ""} ${changed ? "changed" : ""}">
+        <th scope="row" title="${full}">${longNames ? full : short}</th>
+        ${credit(task.beside[i])}${credit(task.published[i])}
+        <td><b>${record}</b>${shared ? ' <span class="same">shared</span>' : ""}</td>
+        <td><a href="${url}" target="_blank" rel="noopener noreferrer"
+          aria-label="Published metadata for ${full}, line ${task.line}, opens online">L${task.line} ↗</a></td>
+        </tr>`
+    }).join("")
+    $(destination).innerHTML = `<table class="rows ${longNames ? "expanded" : ""}">
+      <caption class="sr">Credit for task ${format(task.id)} by model and browser record</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Beside actions</th>
+      <th scope="col">Published</th><th scope="col">Record</th><th scope="col">Source</th></tr></thead>
+      <tbody>${rows}</tbody></table>`
+  }
+
+  // The five featured tasks illustrate different effects even when totals agree.
+  const notes = {
+    64: "Eight labels move from partial to full credit. The two Gemini Pro labels share record G, so those eight labels give you seven recordings.",
+    90: "Only the two Gemini Pro labels earn full credit. Both point to record G.",
+    89: "Gemma 4 26B moves from partial to full credit. Its record D gives you a second recording alongside the one the Gemini Pro labels share.",
+    84: "Gemma 4 31B drops from full credit to zero. The Flash Lite row and the two Pro rows still give you two distinct full-credit recordings.",
+    169: "Five labels move from partial to full credit. The Pro labels share record G, so those five labels give you four recordings."
+  }
+
+  function inspect(task) {
+    selected = task
+    clearError()
+    const id = format(task.id)
+    const url = "#inspect/" + id
+    $("inspect-link").href = url
+    $("task-id").value = id
+    $("prev").disabled = task === tasks[0]
+    $("next").disabled = task === tasks[tasks.length - 1]
+    for (const a of list("#picks a")) current(a, a.getAttribute("href") === url)
+    $("inspect-title").textContent = "Task " + id
+    showRows(task, "inspect-table", $("full").checked)
+    $("line-ref").innerHTML = sourceHint(task)
+    const values = counts(task)
+    const n = values[3]
+    const keep = n >= minimum
+    $("verdict").textContent = action(keep) + " task " + id
+    $("verdict").className = keep ? "keep" : "out"
+    $("ground").textContent = `${n} distinct ${unit(n, "record earns", "records earn")} full credit under the published score. You need ${minimum}.`
+    $("inspect-presets").innerHTML = [1, 2].map(count =>
+      `<a href="${url}/${count === 1 ? "one" : "two"}" ${count === minimum ? 'aria-current="true"' : ""}>Require ${count}</a>`
+    ).join("")
+    list(".small-matrix tbody td").forEach((cell, i) => {
+      cell.textContent = values[i]
+      cell.classList.toggle("baseline", i === start)
+    })
+    const gain = values[2] - values[0]
+    const diff = Math.abs(gain)
+    const scoreNote = gain === 0 ? "Both score columns have the same number of full-credit labels."
+      : `The published scores give ${diff} ${gain > 0 ? "more" : "fewer"} ${unit(diff, "label")} full credit.`
+    const recordNote = values[2] > n ? " Two of those labels share the same recording." : ""
+    $("explain").textContent = notes[task.id] || scoreNote + recordNote
+  }
+
+  const feedback = {
+    131: "Both Gemini Pro labels earn full credit for record G. The other seven labels earn partial credit. That leaves only one qualifying recording.",
+    214: "Gemma 4 26B and Gemma 4 31B both move from partial to full credit. They point to different recordings, D and E.",
+    123: "The two Pro labels share record G. Gemma 4 31B moves from partial to full credit on record E. That gives you two different recordings."
+  }
+
+  function sourceHint(task) {
+    return `If a source link opens at the top of the metadata file, find line ${task.line} by searching for <code>"task_id": ${task.id},</code>`
+  }
+
+  function practiceRows() {
+    const task = findTask(practice[question])
+    showRows(task, "practice-table", $("practice-full").checked)
+    $("practice-ref").innerHTML = sourceHint(task)
+  }
+
+  function drawPractice() {
+    const id = practice[question]
+    $("practice-title").textContent = "Practice with three tasks"
+    $("practice-rows").textContent = "Task " + format(id)
+    $("progress").textContent = `Task ${question + 1} of ${practice.length}`
+    practiceRows()
+    const result = answers[question]
+    if (!result) {
+      $("exercise").innerHTML = `
+        <h2 id="prompt" tabindex="-1">Your decision</h2>
+        <form id="choice" autocomplete="off">
+          <fieldset>
+            <legend>Include task ${format(id)} in the review?</legend>
+            <label><input type="radio" name="choice" value="keep" required> Keep</label>
+            <label><input type="radio" name="choice" value="leave"> Leave out</label>
+          </fieldset>
+          <button class="action" type="submit" id="commit" disabled>Check my decision</button>
+        </form>
+        <p class="guide">You can change your choice until you check it. Your answers stay in this tab and clear when you reload.</p>`
+      $("choice").addEventListener("change", () => { $("commit").disabled = false })
+      $("choice").addEventListener("submit", e => {
+        e.preventDefault()
+        if (answers[question]) return
+        const answer = new FormData(e.currentTarget).get("choice")
+        if (!answer) return
+        answers.push(checkPractice(findTask(id), answer))
+        drawPractice()
+        $("prompt").focus()
+      })
+      return
+    }
+    const last = question === practice.length - 1
+    const total = answers.filter(item => item.correct).length
+    $("exercise").innerHTML = `
+      <h2 id="prompt" tabindex="-1">${action(result.keep)} task ${format(id)}</h2>
+      <p class="choice-result ${result.correct ? "keep" : "out"}">${result.correct ? "Correct" : "You chose “" + action(!result.keep) + "”"}</p>
+      <p>${feedback[id]}</p>
+      ${last ? `<p class="score">${total} of 3 decisions matched the rule.</p>` : ""}
+      <button class="action" id="continue" type="button">${last ? "Start again" : "Next task →"}</button>`
+    $("continue").addEventListener("click", () => {
+      if (last) {
+        question = 0
+        answers = []
+      } else question++
+      drawPractice()
+      $("practice-rows").setAttribute("tabindex", "-1")
+      $("practice-rows").focus({preventScroll: true})
+      window.scrollTo(0, 0)
+    })
+  }
+
+  setup()
+})()
+
+  </script>
+</body>
+</html>

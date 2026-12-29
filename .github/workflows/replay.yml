@@ -1,0 +1,24 @@
+name: Offline replay
+"on":
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - name: Recompute the tables
+        run: python3 -IB verify.py
+      - name: Check the task list and figures
+        run: |
+          python3 -BO audit/covered.py --check
+          python3 -IB paper/check_figures.py
+      - name: Test with assertions disabled
+        run: python3 -IBO -m unittest discover -s tests -v

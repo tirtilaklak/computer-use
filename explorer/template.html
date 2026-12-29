@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta name="referrer" content="no-referrer">
+  <meta name="author" content="Musa Emin Ozdem">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Choosing browser recordings for review · Musa Emin Ozdem</title>
+  <style>
+@@STYLE@@
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip" id="skip">Skip to the review</a>
+  <header class="mast">
+    <div class="brand">Computer use<span aria-hidden="true">.</span> <span class="series">WebArena-Pro</span></div>
+    <nav aria-label="Study sections">
+      <a href="#compare" data-page="compare">Compare rules</a>
+      <a href="#inspect/064" id="inspect-link" data-page="inspect">Inspect a task</a>
+      <a href="#practice" data-page="practice">Practice</a>
+    </nav>
+  </header>
+  <noscript>This review needs JavaScript. The comparison and practice exercises work offline.</noscript>
+  <main id="main" tabindex="-1">
+    <section id="compare-page" aria-labelledby="compare-title" hidden>
+      <div class="head">
+        <div>
+          <h1 tabindex="-1" id="compare-title">Choosing tasks for review</h1>
+          <p id="goal" class="intro"></p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div id="presets" role="group" aria-label="Review examples">
+          <a class="preset" href="#one" id="preset-one" title="Compare the two scores using distinct records">One recording</a>
+          <a class="preset" href="#two" id="preset-two" title="Compare model labels beside the actions with distinct published successes">Two recordings</a>
+        </div>
+        <fieldset class="threshold">
+          <legend>Minimum per task</legend>
+          <div id="minimum"></div>
+        </fieldset>
+      </div>
+      <div class="spread">
+        <section class="panel" aria-labelledby="counts-title">
+          <div class="rulehead">
+            <h2 id="counts-title">Tasks that qualify</h2>
+            <span class="aside">300 tasks in all</span>
+          </div>
+          <table class="matrix" aria-label="Number of tasks that meet the minimum under each rule">
+            <thead>
+              <tr><td></td><th scope="col">Model labels</th><th scope="col">Distinct records</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Score beside<br>the actions</th>
+                <td><button type="button" data-start="0"><b></b><span></span></button></td>
+                <td><button type="button" data-start="1"><b></b><span></span></button></td>
+              </tr>
+              <tr>
+                <th scope="row">Published<br>score</th>
+                <td><button type="button" data-start="2"><b></b><span></span></button></td>
+                <td><div class="target"><b id="review-total"></b><span>Review list</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="rule-note" class="guide"></p>
+        </section>
+        <section class="panel changes" aria-labelledby="changes-title">
+          <div class="rulehead">
+            <h2 id="changes-title"></h2>
+            <span id="net" class="aside"></span>
+          </div>
+          <p class="guide">Open a task to inspect the rows behind its two counts.</p>
+          <div class="twolists">
+            <section aria-labelledby="enter-title">
+              <h3 id="enter-title"></h3>
+              <ul id="enter"></ul>
+            </section>
+            <section aria-labelledby="leave-title">
+              <h3 id="leave-title"></h3>
+              <ul id="leave"></ul>
+            </section>
+          </div>
+          <p id="overlap" class="guide"></p>
+        </section>
+      </div>
+      <div id="announcement" class="sr" aria-live="polite" aria-atomic="true"></div>
+      <div class="method">
+        <strong>What counts as a different recording?</strong>
+        <span>Two model labels can point to the same browser episode. Here, two records count as one when the file hashes match across the entire episode. Different records can still show the same approach.</span>
+      </div>
+    </section>
+
+    <section id="inspect-page" aria-labelledby="inspect-title" hidden>
+      <div class="head inspect-head">
+        <h1 tabindex="-1" id="inspect-title">Inspect a task</h1>
+        <div class="browse">
+          <form id="find" autocomplete="off">
+            <label for="task-id">Task ID</label>
+            <input id="task-id" type="text" inputmode="numeric" list="available" spellcheck="false" aria-describedby="find-error">
+            <datalist id="available"></datalist>
+            <button type="submit" class="action">Open</button>
+          </form>
+          <div class="arrows">
+            <button type="button" id="prev" aria-label="Previous task" title="Previous task">←</button>
+            <button type="button" id="next" aria-label="Next task" title="Next task">→</button>
+          </div>
+          <div id="picks" role="group" aria-label="Featured tasks"></div>
+        </div>
+      </div>
+      <p id="find-error" role="alert" hidden></p>
+      <div class="spread record-spread">
+        <section class="panel evidence" aria-labelledby="inspect-rows">
+          <div class="rulehead">
+            <h2 id="inspect-rows">Nine model labels</h2>
+            <label class="full"><input id="full" type="checkbox"> Full model names</label>
+          </div>
+          <div id="inspect-table"></div>
+          <p class="guide" id="source-note">Both scores refer to the same episode, including when the collection selects a fresh run. <span id="line-ref"></span></p>
+        </section>
+        <section class="panel decision" aria-labelledby="verdict">
+          <div class="rulehead">
+            <h2 id="verdict"></h2>
+            <a class="back" href="#compare">Compare rules</a>
+          </div>
+          <p class="verdict-line" id="ground"></p>
+          <div id="inspect-presets"></div>
+          <table class="small-matrix" aria-label="Full-credit counts for this task">
+            <thead><tr><td></td><th scope="col">Labels</th><th scope="col">Records</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Beside the actions</th><td></td><td></td></tr>
+              <tr><th scope="row">Published</th><td></td><td class="target"></td></tr>
+            </tbody>
+          </table>
+          <p id="explain"></p>
+          <p class="guide">Letters identify records within this task. A repeated letter means the file hashes match across the entire episode. Partial credit covers any score between zero and full credit.</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="practice-page" aria-labelledby="practice-title" hidden>
+      <div class="head">
+        <div>
+          <h1 tabindex="-1" id="practice-title">Practice</h1>
+          <p class="intro">Keep a task if at least two different recordings earn full credit in the published scores.</p>
+        </div>
+        <div id="progress"></div>
+      </div>
+      <div class="spread record-spread">
+        <section class="panel evidence" aria-labelledby="practice-rows">
+          <div class="rulehead">
+            <h2 id="practice-rows"></h2>
+            <label class="full"><input id="practice-full" type="checkbox"> Full model names</label>
+          </div>
+          <div id="practice-table"></div>
+          <p class="guide">Count each record letter once. Both score columns describe the same selected episode. <span id="practice-ref"></span></p>
+        </section>
+        <section class="panel exercise" id="exercise" aria-labelledby="prompt"></section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Project lead <strong>Musa Emin Ozdem</strong></span>
+    <span>Code and analysis by <strong>Codex</strong></span>
+    <span>Data from <a id="dataset" href="@@DATASET@@/tree/@@REVISION@@" target="_blank" rel="noopener noreferrer">WebArena-Pro · NeurIPS 2026 Generic Agent traces ↗</a> <span class="revision">@@VERSION@@</span></span>
+  </footer>
+  <script type="application/json" id="catalog">@@DATA@@</script>
+  <script>
+@@LOGIC@@
+  </script>
+  <script>
+@@APP@@
+  </script>
+</body>
+</html>

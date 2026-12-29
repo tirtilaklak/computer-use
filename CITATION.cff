@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Please cite the analysis software and cite the WebArena-Pro release separately."
+title: "Which Browser Tasks Have a Successful Example?"
+type: software
+version: "1.0.0"
+date-released: 2026-12-28
+authors:
+  - family-names: Ozdem
+    given-names: Musa Emin
+    affiliation: ScienceToStartup
+    orcid: "https://orcid.org/0009-0002-9130-9101"
+repository-code: "https://github.com/tirtilaklak/computer-use"
+url: "https://github.com/tirtilaklak/computer-use"
+license: MIT
+keywords:
+  - computer use
+  - browser agents
+  - WebArena-Pro
+  - benchmark evaluation
+  - data provenance
+abstract: >-
+  A curator looking for a successful browser run can read the score beside the recorded actions or use the outcome selected by the benchmark authors. WebArena-Pro documents the distinction and the reuse of some runs under two model labels. How much of the test set can a curator cover with one full-credit example per task? The audit compares both scores for all 2,700 model and task combinations in the public GenericAgent release. Grouping records by their episode files left 2,489 distinct inventories. With the score stored beside the actions, 145 of 300 tasks had a full-credit example. With the published score, all 145 remained and nine more qualified. Counting a shared run once could not change that result because each pair of labels agreed. The distinction mattered when the curator needed two examples. By the published scores, 121 tasks had at least two successful labels, but only 114 had at least two distinct records. The audit identifies the affected tasks and traces the corrections behind the scores. It measures what a filter would select. Whether the browser actually satisfied the user requires separate evidence.
+references:
+  - type: data
+    title: "WebArena-Pro NeurIPS 2026 GenericAgent Traces"
+    authors:
+      - name: WebArena-Pro
+    year: 2026
+    version: "4cd87da65623ce92a9bfe5de5f38a2f8b88837d7"
+    url: "https://huggingface.co/datasets/WebArena-Pro/neurips_2026_traces_generic_agent/tree/4cd87da65623ce92a9bfe5de5f38a2f8b88837d7"

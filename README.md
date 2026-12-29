@@ -1,0 +1,75 @@
+# Which Browser Tasks Have a Successful Example?
+
+**Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · ScienceToStartup · 28 December 2026
+
+A researcher needs an example of a browser agent finding the earliest flight from San Francisco to Seattle. The nine summaries next to the recorded actions contain no full-credit result. The published outcomes for the same task give eight model labels full credit. Two of those labels point to the same recording. That leaves seven records to inspect.
+
+Which of the other tasks would a curator miss? The [WebArena-Pro authors](https://arxiv.org/abs/2611.17955v1) explain how to find the selected outcome. Their [release notes](https://huggingface.co/datasets/WebArena-Pro/neurips_2026_traces_generic_agent/blob/4cd87da65623ce92a9bfe5de5f38a2f8b88837d7/README.md) also explain why two model configurations can share a run. This audit measures what those choices mean for a list of examples.
+
+[154 qualifying tasks](data/covered.csv) · [All 300 tasks](data/tasks.csv) · [How the fields work](docs/method.md) · [Reproduce from the source](docs/verification.md) · [Citation](CITATION.cff)
+
+## The answer for this release
+
+**154 of 300 tasks** have a full-credit example under the published scores. The scores beside the actions cover 145. All 145 survive. Tasks **041, 064, 065, 068, 077, 094, 095, 169 and 214** join the list. The criterion is an exact score of one. No reviewer has independently graded the agent's work in this study.
+
+| Successful examples required | Episode score, labels | Episode score, distinct records | Published score, labels | Published score, distinct records |
+|---|---:|---:|---:|---:|
+| At least one | 145 | 145 | 154 | 154 |
+| At least two | 116 | 107 | 121 | 114 |
+| At least five | 45 | 39 | 53 | 45 |
+
+Counting a shared record once preserves at least one passing example. With two required, seven tasks qualify by published label but lack a second successful record. The program [compared every file](data/witness.csv) in both copies for tasks 090, 131, 152, 228, 235, 240 and 257. All 535 pairs of files matched byte for byte.
+
+There is one important exception for someone replacing a recording. On task 084 the Gemma 4 31B run loses full credit. Two other records still qualify, so a list of covered tasks alone would miss the change.
+
+## Try the review
+
+Download [Start.html](explorer/Start.html) and open it locally. Inspect 064, 089 and 090. Change the minimum number of examples and check what happens to the names on the list. The [guide](explorer/README.md) includes the practice exercise and instructions for rebuilding the single file.
+
+To print the qualifying IDs without installing any packages, run this from the repository root.
+
+```sh
+python3 - <<'PY'
+import csv
+with open("data/tasks.csv", newline="") as f:
+    ids = [r["task"].zfill(3) for r in csv.DictReader(f) if int(r["published_unique"]) >= 1]
+print(len(ids), *ids)
+PY
+```
+
+## Reproduce the work
+
+Python 3.9 or newer is sufficient for the main analysis. The following commands work offline on a clean checkout. They check the derived records and recalculate the tables and figure counts. Four tests that require local copies of the source skip when the cache is absent.
+
+```sh
+python3 -IB verify.py
+python3 -IB paper/check_figures.py
+python3 -BO audit/covered.py --check
+python3 -IBO -m unittest discover -s tests -v
+```
+
+For a check against the original files, follow [the retrieval instructions](docs/verification.md). The code checks a specific [public release](https://huggingface.co/datasets/WebArena-Pro/neurips_2026_traces_generic_agent/tree/4cd87da65623ce92a9bfe5de5f38a2f8b88837d7). It requests small parts of the archives, validates each retrieved member and reads scores from JSON. It never loads serialized agent objects. Keep downloads outside this checkout. Only the derived comparisons are included here.
+
+| Where to look | What it establishes |
+|---|---|
+| [Source checks](audit/source.py) and [score histories](audit/derive.py) | Which model and task each file belongs to and how a correction connects to the earlier summary |
+| [Observations](data/observations.csv) and [analysis](audit/analyze.py) | The two grades as categories, the direction of movement, ranks, and group memberships |
+| [All minimums](data/thresholds.csv) and [results](data/results.json) | Who enters, who leaves, which changes survive exclusions, and how ties affect comparisons |
+| [Target checks](audit/targets.py) and [paired-file checks](audit/witness.py) | Whether the evaluation definition agrees within a task and whether the seven decisive pairs contain identical files |
+| [Independent counts](paper/check_figures.py) | Recount the task totals, the destinations of the 42 additions and the correction sequence. |
+
+## What the counts leave open
+
+Episodes can differ in metadata while recording similar actions. A different record does not establish an independent trial. This release is a selected test split. Keep it separate from training data. The exercise cannot establish whether a judge was right, how a model would behave in a fresh execution, or whether anyone relied on a superseded score.
+
+**Replication request.** For one of the nine additions, compare a successful recording against the original request and available evidence. [Open an issue](https://github.com/tirtilaklak/computer-use/issues/new) with the release revision, task ID, model, decision rule and a precise pointer to the evidence. Omit account details, screenshots and answers. Record an unresolved judgment when the source is insufficient.
+
+## A separate benchmark check
+
+The [AndroidWorld calendar study](calendar/README.md) tests whether a task asking for a meeting that repeats forever accepts a series with an end date. It includes a small patch proposal, 44 controlled SQLite cases and a second check of calendar dates. These synthetic cases contribute no observations to the WebArena-Pro analysis.
+
+## Attribution
+
+Musa Emin Ozdem directed the project and chose the main comparison. OpenAI Codex agents retrieved the data and wrote the analysis code and tests. Separate agents checked the results. Codex also built the interactive exercise and wrote its guide. The checks share a model family. They are distinct from independent human peer review.
+
+Cite [the WebArena-Pro study](https://arxiv.org/abs/2611.17955v1) and [its release](https://huggingface.co/datasets/WebArena-Pro/neurips_2026_traces_generic_agent/tree/4cd87da65623ce92a9bfe5de5f38a2f8b88837d7) separately. See the [license](LICENSE) for the original code, writing and compilation of statistics, and the AndroidWorld notice for the proposed patch.
