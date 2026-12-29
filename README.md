@@ -6,7 +6,7 @@ A researcher needs an example of a browser agent finding the earliest flight fro
 
 Which of the other tasks would a curator miss? The [WebArena-Pro authors](https://arxiv.org/abs/2611.17955v1) explain how to find the selected outcome. Their [release notes](https://huggingface.co/datasets/WebArena-Pro/neurips_2026_traces_generic_agent/blob/4cd87da65623ce92a9bfe5de5f38a2f8b88837d7/README.md) also explain why two model configurations can share a run. This audit measures what those choices mean for a list of examples.
 
-[154 qualifying tasks](data/covered.csv) · [All 300 tasks](data/tasks.csv) · [How the fields work](docs/method.md) · [Reproduce from the source](docs/verification.md) · [Citation](CITATION.cff)
+[Report](paper/paper.pdf) · [Permanent record](https://doi.org/10.5281/zenodo.25735850) · [Interactive review](https://sciencetostartup.com/research/computer-use/demo/) · [Hugging Face](https://huggingface.co/datasets/muse26/browser-task-coverage) · [154 qualifying tasks](data/covered.csv) · [All 300 tasks](data/tasks.csv) · [How the fields work](docs/method.md) · [Reproduce from the source](docs/verification.md) · [Citation](CITATION.cff)
 
 ## The answer for this release
 
@@ -56,7 +56,7 @@ For a check against the original files, follow [the retrieval instructions](docs
 | [Observations](data/observations.csv) and [analysis](audit/analyze.py) | The two grades as categories, the direction of movement, ranks, and group memberships |
 | [All minimums](data/thresholds.csv) and [results](data/results.json) | Who enters, who leaves, which changes survive exclusions, and how ties affect comparisons |
 | [Target checks](audit/targets.py) and [paired-file checks](audit/witness.py) | Whether the evaluation definition agrees within a task and whether the seven decisive pairs contain identical files |
-| [Independent counts](paper/check_figures.py) | Recount the task totals, the destinations of the 42 additions and the correction sequence. |
+| [Report source](paper/paper.tex) | Figures and tables. From the paper directory, run `tectonic paper.tex` to rebuild the PDF. |
 
 ## What the counts leave open
 
@@ -66,10 +66,10 @@ Episodes can differ in metadata while recording similar actions. A different rec
 
 ## A separate benchmark check
 
-The [AndroidWorld calendar study](calendar/README.md) tests whether a task asking for a meeting that repeats forever accepts a series with an end date. It includes a small patch proposal, 44 controlled SQLite cases and a second check of calendar dates. These synthetic cases contribute no observations to the WebArena-Pro analysis.
+[AndroidWorld issue 409](https://github.com/google-research/android_world/issues/409) records the result. The [calendar study](calendar/README.md) tests whether a task asking for a meeting that repeats forever accepts a series with an end date. It includes a small patch proposal, 44 controlled SQLite cases and a second check of calendar dates. These synthetic cases contribute no observations to the WebArena-Pro analysis.
 
 ## Attribution
 
-Musa Emin Ozdem directed the project and chose the main comparison. OpenAI Codex agents retrieved the data and wrote the analysis code and tests. Separate agents checked the results. Codex also built the interactive exercise and wrote its guide. The checks share a model family. They are distinct from independent human peer review.
+Musa Emin Ozdem directed the project, chose the main comparison and verified the code, figures and underlying records. OpenAI Codex agents retrieved the data and wrote the analysis code and tests. Separate agents checked the results. Codex also drafted the report and figures, built the interactive exercise and wrote its guide. The checks share a model family. They are distinct from independent human peer review.
 
 Cite [the WebArena-Pro study](https://arxiv.org/abs/2611.17955v1) and [its release](https://huggingface.co/datasets/WebArena-Pro/neurips_2026_traces_generic_agent/tree/4cd87da65623ce92a9bfe5de5f38a2f8b88837d7) separately. See the [license](LICENSE) for the original code, writing and compilation of statistics, and the AndroidWorld notice for the proposed patch.

@@ -1,0 +1,359 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=1.02in,bottom=1in,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,tikz}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.925]{helvet}
+\usepackage{titlesec,caption}
+\definecolor{orange}{HTML}{E85303}
+\definecolor{link}{HTML}{CA4704}
+\definecolor{peach}{HTML}{FFF3E9}
+\definecolor{navy}{HTML}{193A5E}
+\definecolor{blue}{HTML}{3968B7}
+\definecolor{teal}{HTML}{128377}
+\definecolor{ochre}{HTML}{D48827}
+\definecolor{red}{HTML}{C13D51}
+\definecolor{grid}{HTML}{D4DFE8}
+\definecolor{light}{HTML}{EFF4FA}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Which Browser Tasks Have a Successful Example?},
+pdfauthor={Musa Emin Ozdem},pdfsubject={An Audit of Shared Runs and Published Scores in WebArena-Pro},
+pdfkeywords={web agents, computer use, WebArena-Pro, trajectory curation, grading}]{hyperref}
+\input{version.tex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .2pt minus .2pt}
+\setlength{\emergencystretch}{12pt}
+\setlength{\textfloatsep}{11pt}
+\setlength{\intextsep}{10pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\titleformat{\section}{\sffamily\bfseries\color{orange}\fontsize{12}{14}\selectfont}{\thesection}{.9em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{orange}\fontsize{10.8}{12.8}\selectfont}{\thesubsection}{.85em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3.5pt}
+\captionsetup{hypcap=false,labelfont={small,sf,bf},font=small,labelsep=space,skip=6pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\topic}[1]{\textsf{\textbf{#1.}}\enspace}
+\newcommand{\lab}[1]{\textsf{\textbf{#1}}}
+\newcommand{\chartfont}{\sffamily\fontsize{8}{9}\selectfont}
+\newcommand{\chartfontb}{\chartfont\bfseries}
+\newcommand{\tinyb}{\sffamily\fontsize{7}{8}\selectfont\bfseries}
+\newcommand{\src}[2]{\href{https://huggingface.co/datasets/WebArena-Pro/neurips_2026_traces_generic_agent/blob/4cd87da65623ce92a9bfe5de5f38a2f8b88837d7/#1}{#2}}
+\newcommand{\rep}[2]{\href{https://github.com/tirtilaklak/computer-use/blob/v1.0.0/#1}{#2}}
+\newcommand{\id}[1]{\texttt{#1}}
+\newcommand{\ra}[1]{\renewcommand{\arraystretch}{#1}}
+\newcommand{\footlink}[2]{\href{#1}{\textcolor{link}{\textsf{#2}}}}
+\newcommand{\pstart}{\par\clearpage}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\vspace*{-27pt}
+{\sffamily\bfseries\large\textcolor{navy}{Science\textcolor{orange}{To}Startup}\hfill
+\small\textcolor{navy}{Computer Use\enspace\textcolor{orange}{/}\enspace Technical Report 1.0}}\par
+\vspace{.5pt}\hrule height 1.3pt
+\vspace{11pt}
+{\centering\sffamily\bfseries\fontsize{17.4}{20.8}\selectfont
+Which Browser Tasks Have a Successful Example?\\[-.6pt]
+\fontsize{13.5}{18}\selectfont An Audit of Shared Runs and Published Scores in WebArena-Pro\par}
+\vspace{10pt}\hrule height .65pt
+\vspace{8pt}
+{\centering\sffamily\bfseries\fontsize{11.4}{14}\selectfont
+\href{https://orcid.org/0009-0002-9130-9101}{\textcolor{black}{Musa Emin Ozdem}}\\[4pt]
+\fontsize{9.2}{12}\selectfont ScienceToStartup\quad\textperiodcentered\quad 28 December 2026\par}
+\vspace{7pt}
+\noindent\makebox[\linewidth][c]{\begin{tikzpicture}
+\node[fill=peach,rounded corners=6pt,inner xsep=22pt,inner ysep=11pt]{
+\begin{minipage}{\dimexpr\textwidth-42pt\relax}
+{\centering\sffamily\bfseries\large Abstract\par}
+\vspace{6pt}\input{abstract.txt}\par
+\vspace{8pt}{\footnotesize\sffamily\bfseries
+\reportlink\hfill
+\footlink{https://github.com/tirtilaklak/computer-use}{Code}\qquad
+\rep{data/tasks.csv}{Task counts}\qquad
+\footlink{https://sciencetostartup.com/research/computer-use/demo/}{Interactive review}}
+\end{minipage}};
+\end{tikzpicture}}
+\vfill
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\chartfont,inner sep=1pt}]
+\begin{scope}[xshift=8pt,yshift=17pt]
+\node[anchor=west,font=\chartfontb] at (0,149){(a) Tasks with a successful run};
+\foreach \xx in {0,100,200,300}{
+\draw[grid,line width=.35pt] (\xx*.645,18)--(\xx*.645,117);
+\node[below,text=navy] at (\xx*.645,16){\xx};}
+\foreach \yy/\n/\desc/\col in {91/145/Episode score/blue,40/154/Published score/teal}{
+\node[anchor=west] at (0,\yy+20){\desc};
+\fill[light] (0,\yy-5) rectangle (193.5,\yy+6);
+\fill[\col] (0,\yy-5) rectangle (\n*.645,\yy+6);
+\node[anchor=west,font=\chartfontb,text=\col] at (\n*.645+3,\yy){\n};}
+\node at (96,-10){Test tasks};
+\end{scope}
+\begin{scope}[xshift=237pt,yshift=17pt]
+\node[anchor=west,font=\chartfontb] at (0,149){(b) Where the 42 additions went};
+\foreach \xx in {0,10,20,30}{
+\draw[grid,line width=.35pt] (\xx*6.45,18)--(\xx*6.45,117);
+\node[below,text=navy] at (\xx*6.45,16){\xx};}
+\foreach \yy/\n/\desc/\col in {91/27/Nine newly covered tasks/teal,40/15/Tasks already covered/navy}{
+\node[anchor=west] at (0,\yy+20){\desc};
+\fill[\col] (0,\yy-5) rectangle (\n*6.45,\yy+6);
+\node[anchor=west,font=\chartfontb,text=\col] at (\n*6.45+3,\yy){\n};}
+\node at (96,-10){New full-credit records};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{\textbf{A new success need not add a task.} Each panel counts a shared episode once. The published scores add 42 full-credit records and remove one. The removed record belongs to a task with two other successes. The nine newly covered tasks account for 27 additions.}
+\end{minipage}
+
+\pstart
+\section{The search for a flight to Seattle}
+
+A researcher wants one recorded example of a browser agent finding the earliest one-way economy flight from San Francisco to Seattle on June 15, 2026. In WebArena-Pro this is task \id{064}. The researcher has nine folders, one for each model configuration. Inside each is a record of what the agent did. The natural place to look for a score is the summary next to those actions.
+
+One score is zero. The other eight give the agent a third of the available credit. If the researcher wants an example that earned full credit, the search ends here.
+
+The same download has a second summary for each run. It records the outcome the benchmark authors selected for publication. Eight of those summaries give full credit. Seven distinct recordings are available for inspection.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lccr@{}}
+\toprule
+\lab{Task 064} & \lab{Beside actions} & \lab{Published} & \lab{Record}\\
+\midrule
+Qwen 3.5 9B & 0 & 0 & A\\
+Qwen 3.6 27B & $1/3$ & 1 & B\\
+Qwen 3.8 27B & $1/3$ & 1 & C\\
+Gemma 4 26B & $1/3$ & 1 & D\\
+Gemma 4 31B & $1/3$ & 1 & E\\
+Gemini 3.1 Flash Lite & $1/3$ & 1 & F\\
+Gemini 3.1 Pro & $1/3$ & 1 & \textcolor{teal}{\textbf{G}}\\
+Gemini 3.1 Pro Omni & $1/3$ & 1 & \textcolor{teal}{\textbf{G}}\\
+Claude Opus 4.7 & $1/3$ & 1 & H\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{\textbf{Two configurations share record G.} Each letter stands for a different inventory of files in the task's episode directory. The fractions display the stored partial scores rounded to thirds. The full-credit test uses the recorded number without rounding.}
+\end{center}
+
+The \src{README.md}{release notes} explain why both sets of scores exist. The team kept the bytes recorded during execution, even when it reviewed the outcome later. It also reused runs on nonmedia tasks for the two Pro configurations. Both labels belong in a comparison of the configurations. A person looking for a second example of browser behavior has a different reason to count.
+
+\subsection{What a curator can infer}
+The question here is which tasks have an example the benchmark awarded full credit. The eight favorable decisions on \id{064} warrant a look at the recordings. The scores alone cannot tell us whether the agent found the earliest one-way economy flight. A reviewer would need to compare its answer with the available departures for that date.
+
+The audit takes the published outcome as the reference because the benchmark authors designate it as such. The contribution is a list of exactly which tasks a curator would include under each rule, with a way to check the differences. The authors already provide the score, the loader and the warning.
+
+\pstart
+\section{Comparing records in the same release}
+
+The \src{manifest.json}{GenericAgent release} contains one selected trace for each of 300 test tasks under nine configurations. The comparison uses all 2,700 pairs of task ID and model name at revision \id{4cd87da6}. Task IDs have gaps. Task \id{064} appears on line 44 of every model index. Line 64 is task \id{087}. Each comparison uses the model and task ID.
+
+\subsection{What counts as one example?}
+For task $t$ and label $m$, let $a_{tm}$ denote \id{cum\_reward} in the episode summary and $p_{tm}$ the same field in the selected outcome. Let $g_{tm}$ identify the episode by the sorted list of its relative file names, byte counts and SHA-256 values from the inventory. The prefix for the task and model is stripped. The outcome files sit outside the episode and play no part in this grouping.
+
+For either score $s$, count successful labels $L_t$ and distinct records $D_t$ as
+\[
+ L_t(s)=\sum_m \mathbf{1}\{s_{tm}=1\},\qquad
+ D_t(s)=\bigl|\{g_{tm}:s_{tm}=1\}\bigr|.
+\]
+The primary list is $\{t:D_t(p)\geq 1\}$. The baseline uses $a$. A second comparison raises the minimum to two. Each comparison reports the IDs entering and leaving the list. A net change can hide both.
+
+For any fixed score, grouping the passing labels preserves the existence of a pass. Here both scores also agree \emph{within} every shared group, so choosing either copy before filtering produces the same answer. This check matters if a later archive assigns different grades to the same episode.
+
+\subsection{How much evidence was read?}
+The retrieval program checked the publisher's checksum list, nine metadata files and 210,043 inventory entries. It requested both summaries for every row, including pairs the inventory said were identical. For each member, it checked the archive path, declared size and digest before parsing JSON. The 2,700 selected scores and their full-credit flags agreed with the metadata. The program followed all 350 correction receipts for the 349 pairs with different summary bytes.
+
+There were 2,278 singletons and 211 pairs, all shared by Pro and Omni. Using the two digests for the episode summary and final step gave the same groups. The comparison of all episode members uses the inventory except where the program retrieved both copies directly (Section 4). A changed timestamp or argument could distinguish otherwise identical behavior. Calling two records distinct makes no claim of independent trials.
+
+\subsection{Timing and scope}
+This was a retrospective audit. A local analysis plan specified comparisons of passing labels and task coverage after several examples were known. Musa Emin Ozdem chose one-example coverage as the lead question after preliminary counts were available. The other thresholds are exploratory. Nothing was preregistered. The totals describe the selected release, with no sampling model or inference about future runs.
+
+\pstart
+\section{Which tasks gain their first successful example?}
+
+The published scores leave 146 tasks without a full-credit record, 40 with exactly one and 114 with two or more. The corresponding counts beside the actions are 155, 38 and 107. All 145 previously covered tasks remain on the list. Table 2 identifies the nine that join them.
+
+\begin{center}
+\ra{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+\lab{ID}&\lab{What the user wants} &\lab{Labels} &\lab{Records}\\
+\midrule
+\id{041}&Identify a supplier and count purchase order items&3&3\\
+\id{064}&Find the earliest San Francisco to Seattle flight&8&7\\
+\id{065}&Find the latest arrival from Denver to Las Vegas&1&1\\
+\id{068}&Price a Tokyo to Boston trip for two, at most one stop&1&1\\
+\id{077}&Find the fastest JFK to LAX flight with prices in dollars&8&7\\
+\id{094}&Count a firm's job postings and find its best-paid roles&1&1\\
+\id{095}&Apply for the best-paid job similar to a previous one&1&1\\
+\id{169}&Give someone edit access to the longest safari track&5&4\\
+\id{214}&Find who is handling a support ticket&2&2\\
+\midrule
+&\lab{Published successes on these nine tasks}&\textbf{30}&\textbf{27}\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{\textbf{Newly covered tasks.} No label in this table earns full credit in the episode summary. The descriptions abbreviate the original requests. The \rep{data/covered.csv}{list of all 154 qualifying tasks} includes the successful labels grouped by episode.}
+\end{center}
+
+The two large gains in travel look alike in the last two columns. They have different histories. On \id{064} eight partial scores become full scores. On \id{077} every episode score was zero. Eight become full scores. Discarding traces with zero credit before looking up the selected outcomes would eliminate every successful candidate for \id{077}.
+
+\subsection{What happens to the other records?}
+Across the release, 490 distinct records receive full credit beside the actions. One loses that status and 42 gain it, giving $490-1+42=531$. Of the additions, 27 belong to the nine tasks in Table 2. The remaining 15 expand the choice on tasks with an existing success.
+
+Counting labels instead, 540 earn full credit under both scores. Twenty move from zero to full and 25 from partial to full. One moves from full to zero. Thus 541 labels qualify under the episode scores and 585 under the published scores. The set of successful labels changes on 20 tasks, including 11 already covered.
+
+The single loss is Gemma 4 31B on \id{084}. Flash Lite and both Pro labels still earn full credit. The two Pro labels share one episode. A collection built around the Gemma example needs a replacement. A curator still has two choices.
+
+\pstart
+\section{When a second example matters}
+
+Suppose two people will compare recordings of the same task. They want to discuss what the agents did differently. On task \id{090} a search for two successful model names returns Pro and Omni. Open either one and the same 95 files appear. Assigning one name to each person would give them the very same material.
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\chartfont}]
+\foreach \xx/\head in {117/Count labels,325/Count distinct records}{
+\node[font=\chartfontb,text=navy] at (\xx,140){\head};}
+\foreach \xx/\yy/\n/\col in {117/107/116/blue,325/107/107/blue,117/29/121/teal,325/29/114/teal}{
+\fill[\col!8,rounded corners=4pt] (\xx-44,\yy-20) rectangle (\xx+44,\yy+20);
+\node[font=\sffamily\bfseries\Large,text=\col] at (\xx,\yy){\n};}
+\node[align=left,anchor=west] at (0,107){Episode\\score};
+\node[align=left,anchor=west] at (0,29){Published\\score};
+\foreach \yy/\n in {107/9,29/7}{
+\draw[->,navy,thick] (167,\yy)--(275,\yy) node[midway,above=1pt]{\n\ leave};}
+\foreach \xx/\n in {117/5,325/7}{
+\draw[->,teal,thick] (\xx,83)--(\xx,53) node[midway,right=3pt]{\n\ enter};}
+\end{tikzpicture}
+\captionof{figure}{\textbf{Tasks with at least two successes.} Each horizontal step counts shared episodes once. Each vertical step switches the score used. At this threshold, nothing enters on the horizontal steps and nothing leaves on the vertical steps. The arrows compare the same 300 tasks.}
+\end{center}
+
+At the published score, seven of the 121 tasks that qualify by label have just one successful record. Their IDs are \id{090}, \id{131}, \id{152}, \id{228}, \id{235}, \id{240} and \id{257}. For each of these seven, the program read both copies of every episode file, checked the contents against the inventory and compared the two copies byte for byte. All 535 pairs matched, across 191,349,450 bytes of file content in the two copies combined. These seven were chosen for direct inspection because the result turned on a single shared record.
+
+\subsection{Two changes that cancel}
+Consider \id{089}. The two Pro labels earn full credit even beside the actions. They count as one record. Gemma 4 26B earns partial credit there and full credit in the published result. A curator who starts by counting successful labels beside the actions and finishes by counting distinct published successes sees two either way. Only in the second list can the curator point to two different records.
+
+Task \id{123} has the same pattern of counts. This explains why switching scores in the right column adds seven tasks, while only five enter across the diagonal. Of the 116 tasks at top left and the 114 at bottom right, 109 are common. Five enter (\id{041}, \id{064}, \id{077}, \id{169}, \id{214}) and the seven checked above leave. The net loss of two understates the work of revising the list.
+
+\pstart
+\section{Which correction changed the score?}
+
+For a curator who wants a full-credit example, the published index is sufficient. Someone explaining a change has a harder job. Each row carries one selection method, which can conceal more than one decision.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\lab{Full credit}} & \multicolumn{2}{c}{\lab{Crossing}}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+\lab{Selection method} & \lab{Rows} & \lab{Episode} & \lab{Published} & \lab{In} & \lab{Out}\\
+\midrule
+Retained & 2,280 & 472 & 472 & 0 & 0\\
+Regraded offline & 315 & 50 & 94 & 45 & 1\\
+Fresh execution & 104 & 19 & 19 & 0 & 0\\
+Recovery & 1 & 0 & 0 & 0 & 0\\
+\midrule
+\lab{Total} & 2,700 & 541 & 585 & 45 & 1\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{\textbf{Where scores changed.} Counts here use model labels. Each comparison stays within the selected run. For the last two groups the release supplies a replacement, so the table cannot say whether replacing an earlier attempt improved its result.}
+\end{center}
+
+The numerical reward rises on 129 rows and falls on five, across 36 tasks. Fourteen increases occur among 34 retained rows with a judge repair or retry. None reaches full credit. All 46 changes in full-credit status occur in rows marked as regraded offline. It would be easy to credit the offline regrade with every one.
+
+\subsection{Task 073, Gemma 4 26B}
+On October 21 a repair following a judge timeout changed zero to one. On November 6 an offline regrade took the repaired one as its input and returned one. The earlier event sits in \id{correction-2}. The later event sits in \id{correction-1}. Reading them in folder order would put the regrade first.
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\chartfont}]
+\draw[->,navy,line width=.8pt] (37,26)--(399,26);
+\foreach \xx/\n/\labx/\sub/\c in {38/0/Episode/As saved/blue,160/1/21 October/Repair in folder 2/teal,282/1/6 November/Regrade in folder 1/teal,400/1/Published/Selected outcome/navy}{
+\fill[\c] (\xx,26) circle (10pt);
+\node[white,font=\sffamily\bfseries] at (\xx,26){\n};
+\node[font=\chartfontb] at (\xx,48){\labx};
+\node at (\xx,4){\sub};}
+\end{tikzpicture}
+\captionof{figure}{\textbf{Read the input to each decision.} Each correction identifies its parent by the digest of the summary it used. The first output is the second input. Both dates are in 2026, UTC.}
+\end{center}
+
+Following these links leaves 44 additions and one loss at the offline step itself. The repair accounts for the remaining addition. This is the only two-step history among 2,700 rows and was known before the audit. Other labels already cover \id{073}. Following the chain changes attribution here without adding a single task to the published list.
+
+\pstart
+\section{How much depends on the rule?}
+
+The number of examples a curator needs depends on the work. One is enough to show a result. Two allow a comparison. A larger collection might need five. At five, reading only the totals would suggest no reason to revisit a single task. Both lists have 45 tasks. Six would need replacing.
+
+\begin{center}
+\ra{1.21}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}crrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{\lab{Episode}} & \multicolumn{2}{c}{\lab{Published}} & \multicolumn{3}{c}{\lab{Both changes}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
+\lab{Minimum} & Labels & Records & Labels & Records & Enter & Leave & Net \\
+\midrule
+1 & 145 & 145 & 154 & 154 & 9 & 0 & $+9$\\
+2 & 116 & 107 & 121 & 114 & 5 & 7 & $-2$\\
+3 & 96 & 87 & 102 & 91 & 4 & 9 & $-5$\\
+4 & 70 & 58 & 76 & 66 & 6 & 10 & $-4$\\
+5 & 45 & 39 & 53 & 45 & 6 & 6 & $0$\\
+6 & 36 & 30 & 39 & 32 & 2 & 6 & $-4$\\
+7 & 22 & 17 & 24 & 21 & 2 & 3 & $-1$\\
+8 & 9 & 6 & 13 & 7 & 1 & 3 & $-2$\\
+9 & 2 & 1 & 3 & 1 & 0 & 1 & $-1$\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{\textbf{Number of qualifying tasks out of 300.} For each minimum, the last three columns compare episode labels with published records. Read down a single column to vary the minimum alone. The \rep{data/results.json}{results file} includes the differences by task ID.}
+\end{center}
+
+\subsection{What survives exclusions?}
+The gain of nine tasks persists when dropping either Pro configuration. Without Pro, coverage rises from 142 to 151. Without Omni it rises from 143 to 152. Leaving out all 35 rows with a judge repair or retry at any stage gives the original 145 and 154. Removing the 16 tasks flagged for possible prior inspection gives 138 and 143 out of 284. Those remaining tasks do not form a blind test.
+
+Four gains come from travel and four from business operations. Removing travel leaves five gains among 274 tasks. Removing business operations instead leaves five among 237. The regrade covers 35 particular tasks across all nine labels. This concentration limits any claim about how frequently such changes would arise elsewhere.
+
+\subsection{A different question about preference}
+There are $300\binom{9}{2}=10{,}800$ pairs of labels within tasks. Compare two labels first by full credit alone. When the score source changes, 155 tied pairs separate and 63 ordered pairs tie. No strict order reverses. Comparing numerical rewards instead gives 29 strict reversals on five tasks (\id{094}, \id{229}, \id{413}, \id{415}, \id{417}). Counting each episode once leaves 19.
+
+On \id{229} two Gemma scores move from zero to one, passing four labels at one half. That is eight reversals by label. Two of the four labels share an episode. A count of pairwise reversals therefore depends on the same choice of unit as a count of examples.
+
+\pstart
+\section{What to keep with a browser recording}
+
+A collection can lose the meaning of a score in a routine file transfer. Copying the episode directory preserves the actions and screenshots. It also preserves a score that may predate a review. The release already supplies the information needed to avoid that ambiguity.
+
+\subsection{A practical check before exporting}
+\topic{Choose the purpose}For a comparison of configurations, retain every label and mark shared episodes. For a review of example runs, give a recording one place on the list and keep its other labels as references. A claim about two independent attempts would require evidence about how the runs were generated.
+
+\topic{Keep the join}Record the release revision, model, task ID, episode identity and the path and digest of the selected summary. In this release the \src{load_traces.py}{publisher's loader} reads the selected outcome. Joining the index by model and task and checking its success field recovers the same 585 successful labels. Curators do not need the correction receipts to obtain that list.
+
+\topic{Count after deciding which score to use}Group all rows for each task by episode identity. Check for conflicting grades within a group before counting the groups with full credit. Retain separate counts of zero, one and multiple examples. For the two-example rule, check that the reviewer can actually open two different records for each task.
+
+\topic{Open the receipts to explain a change}On \id{073} even the index identifies a different input to the regrade. Reading the two receipts establishes when the change occurred. Neither inspection tells us when rerunning an agent would improve the answer.
+
+\subsection{Where the evidence stops}
+The audit measures a possible filtering decision in one publicly documented test split. It neither observes someone misusing the files nor recommends training on the test set. A published pass can still be a mistake. A recording with no credit can still teach a reviewer something useful. The checks here establish consistency with the release. They cannot validate the user interface, recover omitted runs, or measure the benefit of a training example.
+
+The release treats the 315 offline rows under one evaluation revision. The target evaluation digest agrees across configurations within each of those 35 tasks. Applying the same evaluation does not guarantee it captured the user's intent. A useful next study would ask independent reviewers to inspect the nine gained tasks against the original requests, including the four for which a single record supplies the entire gain.
+
+\subsection{Why report the IDs?}
+A maintainer with a list of 145 recordings could add the nine missing tasks. That alone would leave a possible problem on \id{084}. If its chosen example was the Gemma 4 31B run, it no longer qualifies. A task list tells the maintainer where coverage is thin. Only the list of recordings reveals which example to replace.
+
+\pstart
+\section{Evidence and reproducibility}
+
+\subsection{Prior work}
+Kerboua and colleagues describe how WebArena-Pro evaluates heterogeneous web tasks [1]. The release documents both sources of scores and the use of shared trajectories [2]. A collaborator has already reported the total of 585 successful rows [3]. The contribution here is the task-by-task comparison of coverage when both choices are made explicit.
+
+L\`u and Reddy retain successful trajectories for a training pipeline on other data [4]. That gives an example of a decision that depends on success labels. VeriOps investigates what evidence to retain when grading rules change [5]. AgentProofBench studies verifier mistakes and the effects of feedback [6]. SmartSnap distinguishes evidence of a failure from irrelevant evidence [7]. Pan and Wang examine how grading changes decisions under replay [8]. Those studies motivate a narrow question here. Given two scores already on disk, which examples would the reader pick?
+
+\subsection{Reproduction}
+Run \texttt{python3 -B verify.py} at the root of \href{https://github.com/tirtilaklak/computer-use/tree/v1.0.0}{version 1.0.0}. This checks the derived observations, rebuilds the tables offline and compares them with the release. The \rep{docs/verification.md}{source instructions} take a second route through the pinned archive. They also explain how to repeat the direct comparison of the seven pairs. No archive object needs to be executed.
+
+\topic{Contributions and disclosure}Musa Emin Ozdem set the research direction and chose the lead comparison. OpenAI Codex agents retrieved and compared the records. They wrote and tested the analysis code. They also drafted the report and prepared the figures. Separate agents using the same model family checked the counts from shared source material. This technical report has not had independent human peer review.
+
+\topic{Rights}Original report and figures \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The upstream release remains subject to its own terms. The derived tables omit browser content, task answers and screenshots.
+
+\subsection{References}
+{\small\raggedright
+[1] I. Kerboua et al. \href{https://arxiv.org/abs/2611.17955v1}{WebArena-Pro. A Heterogeneous, Multimodal, Reproducible Benchmark for Web Agents.} arXiv:2611.17955v1, 2026.\par
+[2] WebArena-Pro. \src{README.md}{NeurIPS 2026 GenericAgent traces}, revision \id{4cd87da6}. See the \src{manifest.json}{manifest}, \src{SHA256SUMS}{checksums} and \src{load_traces.py}{loader}.\par
+[3] McGill-NLP. \href{https://github.com/McGill-NLP/webarena-pro/issues/4}{WebArena-Pro issue 4}, discussion of the GenericAgent denominator, November 2026.\par
+[4] X. H. L\`u and S. Reddy. \href{https://arxiv.org/abs/2604.07776v1}{Structured Distillation of Web Agent Capabilities Enables Generalization.} arXiv:2604.07776v1, 2026.\par
+[5] Y. Xiang. \href{https://arxiv.org/abs/2612.29465v1}{VeriOps}, Tables 4 and 6. arXiv:2612.29465v1, 2026.\par
+[6] J. Ning, X. Li, Y. Lu and Y. Kong. \href{https://arxiv.org/abs/2610.34634v1}{AgentProofBench. Benchmarking Reusable Verifiers for Web Agents.} arXiv:2610.34634v1, 2026.\par
+[7] S. Cai et al. \href{https://arxiv.org/abs/2512.22322v2}{SmartSnap. Proactive Evidence Seeking for Self-Verifying Agents}, Section 3.4. arXiv:2512.22322v2.\par
+[8] J. Pan and W. Wang. \href{https://arxiv.org/abs/2612.04580v1}{Re-Grading Prompt-Injection Benchmarks by Replay.} arXiv:2612.04580v1, 2026.\par}
+\end{document}
