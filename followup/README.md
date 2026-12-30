@@ -18,6 +18,8 @@ The [documented loader](https://huggingface.co/datasets/WebArena-Pro/neurips_202
 
 At five examples both choices at opposite corners give 45 tasks, yet six enter and six leave. [All nine cutoffs](../data/thresholds.csv) show how much the answer depends on the minimum.
 
+The [selective duplicate check](selective/README.md) shows why only nine comparisons could change eligibility once the sharing pattern was known. It also tests step counts against file inventories in four additional releases.
+
 ## Reproduce the inventory
 
 Run from the repository root with Python 3.9 or later. No network or external packages are needed.

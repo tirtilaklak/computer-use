@@ -18,6 +18,8 @@ You have four entries and twenty seconds to pick two recordings for a lesson. We
 
 [Follow-up analysis and checks](followup/README.md) · [Companion essay](https://musaeminozdem.com/writing/two-numbers-for-the-same-flight)
 
+The [selective duplicate check](followup/selective/README.md) shows why only nine comparisons could change eligibility once the sharing pattern was known. It also tests step counts against file inventories in four additional releases.
+
 OpenAI Codex agents prepared the follow-up for Musa Emin Ozdem. It has not had independent human review. The linked paper records the original contributions.
 
 [Eight studies of agent evaluation](https://sciencetostartup.com/research/agent-evaluation/)

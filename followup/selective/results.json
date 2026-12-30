@@ -1,0 +1,110 @@
+{
+  "controls": {
+    "all_four": {
+      "eligible": 199,
+      "equal_steps": 179,
+      "equal_steps_both_full": 112,
+      "exactly_two": 33,
+      "label_errors": 0,
+      "matching_trajectories": 0,
+      "pairs": 1800,
+      "shared_inventories": 0,
+      "step_errors_at_two": 4,
+      "step_merge_errors": 7,
+      "tasks": 300
+    },
+    "codex": {
+      "eligible": 169,
+      "equal_steps": 46,
+      "equal_steps_both_full": 26,
+      "exactly_two": 169,
+      "label_errors": 0,
+      "matching_trajectories": 0,
+      "pairs": 300,
+      "shared_inventories": 0,
+      "step_errors_at_two": 26,
+      "step_merge_errors": 26,
+      "tasks": 300
+    },
+    "gemini_cli": {
+      "eligible": 146,
+      "equal_steps": 34,
+      "equal_steps_both_full": 24,
+      "exactly_two": 146,
+      "label_errors": 0,
+      "matching_trajectories": 0,
+      "pairs": 300,
+      "shared_inventories": 0,
+      "step_errors_at_two": 24,
+      "step_merge_errors": 24,
+      "tasks": 300
+    },
+    "releases": {
+      "traces_codex_gpt-6.2_astra_high": {
+        "files": 33936,
+        "successes": 192
+      },
+      "traces_codex_gpt-6.2_sol_high": {
+        "files": 37060,
+        "successes": 183
+      },
+      "traces_gemini_cli_gemini-4-carbon_high": {
+        "files": 37446,
+        "successes": 160
+      },
+      "traces_gemini_cli_gemini-4-neon_high": {
+        "files": 37538,
+        "successes": 185
+      }
+    }
+  },
+  "original": {
+    "counts": {
+      "both_variants_pass": 83,
+      "eligible": 114,
+      "episode_checks": 9,
+      "exactly_two": 19,
+      "fewer_than_two": 179,
+      "full_credit_labels": 585,
+      "pair_checks": 9,
+      "passing_pairs": 1219,
+      "shared_pairs": 211,
+      "tasks": 300,
+      "three_or_more": 102,
+      "within_task_pairs": 10800
+    },
+    "decisions": {
+      "labels": {
+        "fn": 0,
+        "fp": 7,
+        "tn": 179,
+        "tp": 114
+      },
+      "merge_variants": {
+        "fn": 2,
+        "fp": 0,
+        "tn": 186,
+        "tp": 112
+      },
+      "selective_hashes": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 186,
+        "tp": 114
+      },
+      "selective_inventory": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 186,
+        "tp": 114
+      }
+    }
+  },
+  "original_steps": {
+    "equal_steps": 234,
+    "equal_steps_distinct": 23,
+    "equal_steps_distinct_at_boundary": 0,
+    "step_rule_errors": 0,
+    "unequal_steps_shared": 0
+  }
+}
