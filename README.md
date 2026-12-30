@@ -8,6 +8,16 @@ Which of the other tasks would a curator miss? The [WebArena-Pro authors](https:
 
 [Report](paper/paper.pdf) · [Permanent record](https://doi.org/10.5281/zenodo.25735850) · [Interactive review](https://sciencetostartup.com/research/computer-use/demo/) · [Hugging Face](https://huggingface.co/datasets/muse26/browser-task-coverage) · [154 qualifying tasks](data/covered.csv) · [All 300 tasks](data/tasks.csv) · [How the fields work](docs/method.md) · [Reproduce from the source](docs/verification.md) · [Citation](CITATION.cff)
 
+## How many tasks have two distinct successful recordings?
+
+[Follow-up analysis and checks](followup/README.md) · [Companion essay](https://musaeminozdem.com/writing/two-numbers-for-the-same-flight)
+
+OpenAI Codex agents prepared the follow-up for Musa Emin Ozdem. It has not had independent human review. The linked paper records the original contributions.
+
+[Eight studies of agent evaluation](https://sciencetostartup.com/research/agent-evaluation/)
+
+[SWE-CI](https://sciencetostartup.com/research/when-the-pass-count-holds/) · [SREGym](https://sciencetostartup.com/research/sre-incident-diagnosis/) · [RSIBench](https://sciencetostartup.com/research/recursive-self-improvement/) · [Ramsey checkpoints](https://sciencetostartup.com/research/scientific-discovery/) · [WebArena-Pro](https://sciencetostartup.com/research/computer-use/) · [DuplexWorld-Omni](https://sciencetostartup.com/research/multimodal-agents/) · [DivEMT and QE4PE](https://sciencetostartup.com/research/economically-valuable-knowledge-work/) · [MMLU-Pro debate](https://sciencetostartup.com/research/multi-agent-calibration/)
+
 ## The answer for this release
 
 **154 of 300 tasks** have a full-credit example under the published scores. The scores beside the actions cover 145. All 145 survive. Tasks **041, 064, 065, 068, 077, 094, 095, 169 and 214** join the list. The criterion is an exact score of one. No reviewer has independently graded the agent's work in this study.
@@ -72,4 +82,6 @@ Episodes can differ in metadata while recording similar actions. A different rec
 
 Musa Emin Ozdem directed the project, chose the main comparison and verified the code, figures and underlying records. OpenAI Codex agents retrieved the data and wrote the analysis code and tests. Separate agents checked the results. Codex also drafted the report and figures, built the interactive exercise and wrote its guide. The checks share a model family. They are distinct from independent human peer review.
 
-Cite [the WebArena-Pro study](https://arxiv.org/abs/2611.17955v1) and [its release](https://huggingface.co/datasets/WebArena-Pro/neurips_2026_traces_generic_agent/tree/4cd87da65623ce92a9bfe5de5f38a2f8b88837d7) separately. See the [license](LICENSE) for the original code, writing and compilation of statistics, and the AndroidWorld notice for the proposed patch.
+Cite [the WebArena-Pro study](https://arxiv.org/abs/2611.17955v1) and [its release](https://huggingface.co/datasets/WebArena-Pro/neurips_2026_traces_generic_agent/tree/4cd87da65623ce92a9bfe5de5f38a2f8b88837d7) separately. See the [license](NOTICE.md) for the original code, writing and compilation of statistics, and the AndroidWorld notice for the proposed patch.
+
+[Software license](LICENSE) · [Rights and attribution for other materials](NOTICE.md)
