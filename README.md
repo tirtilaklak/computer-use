@@ -8,6 +8,12 @@ Which of the other tasks would a curator miss? The [WebArena-Pro authors](https:
 
 [Report](paper/paper.pdf) · [Permanent record](https://doi.org/10.5281/zenodo.25735850) · [Interactive review](https://sciencetostartup.com/research/computer-use/demo/) · [Hugging Face](https://huggingface.co/datasets/muse26/browser-task-coverage) · [154 qualifying tasks](data/covered.csv) · [All 300 tasks](data/tasks.csv) · [How the fields work](docs/method.md) · [Reproduce from the source](docs/verification.md) · [Citation](CITATION.cff)
 
+## Which two runs would you show a learner?
+
+[Volunteer for the timed pilot](https://sciencetostartup.com/research/tools/computer-use/) · [Read the design and verify the launch page](pilot/README.md)
+
+You have four entries and twenty seconds to pick two recordings for a lesson. We’re testing whether a recording ID helps you spot when two passing entries point to the same example. The [separate review of 236 episodes](followup/README.md#two-reader-review-protocol) asks whether the assistant fulfilled the original request.
+
 ## How many tasks have two distinct successful recordings?
 
 [Follow-up analysis and checks](followup/README.md) · [Companion essay](https://musaeminozdem.com/writing/two-numbers-for-the-same-flight)
