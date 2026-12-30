@@ -33,6 +33,8 @@ The check rebuilds both CSVs in memory from [2,700 observations](../data/observa
 
 ## Two-reader review protocol
 
+The [source evidence check](evidence/README.md) verified recorded requests and final screen files for all 236 episodes. Requiring a final message would preserve only seven complete pairs.
+
 No human verdicts have been collected. The [coordinator sample](sample.csv) includes all 134 numerical score changes on 118 distinct episodes across 36 tasks. Of these, 46 labels on 43 episodes cross full credit. Filter `new_task_pass=1` for the 27 additions. The script pairs each changed episode with one unused stable episode in the same domain, model and original score band. Shared episodes use the alphabetically first model. A digest breaks ties. This purposive sample cannot estimate the release-wide error rate.
 
 ```sh

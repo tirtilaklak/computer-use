@@ -1,0 +1,49 @@
+{
+  "all": {
+    "config_equal": 0,
+    "config_other": 6,
+    "config_prefix": 230,
+    "episodes": 236,
+    "other_tasks": 4,
+    "repeated_call": 45,
+    "step_match": 45,
+    "tasks": 106,
+    "terminal_log": 45,
+    "unrecognized": 0
+  },
+  "changed": {
+    "config_equal": 0,
+    "config_other": 0,
+    "config_prefix": 118,
+    "episodes": 118,
+    "other_tasks": 0,
+    "repeated_call": 36,
+    "step_match": 36,
+    "tasks": 36,
+    "terminal_log": 36,
+    "unrecognized": 0
+  },
+  "pairs_by_step_matches": [
+    80,
+    31,
+    7
+  ],
+  "requests": {
+    "distinct_within_task": 205,
+    "repeated_tasks": 50,
+    "varying_after_port_mask": 0,
+    "varying_tasks": 48
+  },
+  "stable": {
+    "config_equal": 0,
+    "config_other": 6,
+    "config_prefix": 112,
+    "episodes": 118,
+    "other_tasks": 4,
+    "repeated_call": 9,
+    "step_match": 9,
+    "tasks": 78,
+    "terminal_log": 9,
+    "unrecognized": 0
+  }
+}

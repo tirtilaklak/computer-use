@@ -1,0 +1,23 @@
+{
+  "configs/acidwave.raw.json": "cc13e7176fb6bf224204ac1350a59c05255e1818152cb490c4395aa81cb9f6e1",
+  "configs/erp-next.raw.json": "fe746aa4f3b849bb77dcae53426bd180dd4ec89daa0c2ae6c3d724bf7cc2d08f",
+  "configs/firefly.raw.json": "69d2d2d0dac4a5b47f1921f228402baf53a08383ba71ec5f79c1d0d42200e7b0",
+  "configs/flight-search.raw.json": "8511e8a9775249fd007f49b57cf6e09fdec0a371242e95e049ce361bc0bf7091",
+  "configs/immich.raw.json": "aa412abbade110bbec840acd7f969416b2d297283ea8ce85ad42554e42269924",
+  "configs/jobportal.raw.json": "b04f6de686daa4614f59d7acb5addfe59391788cc949557739e338ba0661a13d",
+  "configs/mattermost.raw.json": "49b928c3339e990e869952ec987b3b45aaded1ba9a8302ecdb0738635132d177",
+  "configs/metabase.raw.json": "f4900110ad76ea68be41ad3ef21f6217b5a1222b034cc91b8bda50ffdad22dc5",
+  "configs/minerva-lite.raw.json": "b08c62094a69b4e1ab127681db0e001600dde5e34e7f031a5b35aea97ab1c630",
+  "configs/mydrive.raw.json": "91ae1ae972a7dd4c4dd2f21a93b30408a5e73cc754ee322fbc2bb47fb254b48e",
+  "configs/nextcloud.raw.json": "248cd2665e2d413423b733d3e1cb1a3f537b048092f7dfdeb116edde042dc281",
+  "configs/notion.raw.json": "a78e8c942bb811aab9d3493355f2fa2d75eb1d84f39bd6e19b1345a46082ba7d",
+  "configs/password-manager.raw.json": "b1234686481a25457e8af6189a57994c81186f6b300e8c29673720245c447a8e",
+  "configs/penpot.raw.json": "0479e8e3650455a8d905c8edfdd32d25c51c70c6a7c99afa8ea257ad08a2e978",
+  "configs/peppermint.raw.json": "2fcc77ddab19a913df923695e71039af90f871f5a7a2db1e52d91ae28dd1d1a1",
+  "configs/pipedrive.raw.json": "618025c75eb5b2de15438757ea4315b52ce3f35b94a65bf69133443efcd20dae",
+  "configs/shopsmart.raw.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "configs/thunderbird.raw.json": "3c0bd63969773726812c8c9b1c15122a90bd0cc89006a5b58c7808a248fefb09",
+  "configs/travelmap.raw.json": "8e7edc040b131445ab53ae8a7d720297559f15310c3cf236bf3abfe6c3bf9bfa",
+  "configs/x-lite.raw.json": "94c969393b97c5da73eff060172bfa2e4badbf6e34f7a35ee7339a77a4205d6d",
+  "configs/yt-lite.raw.json": "dea6a50e30ff2b898d4858aa9174435bd16b343f3d0da9de4aba4abe1d3bb9cb"
+}
