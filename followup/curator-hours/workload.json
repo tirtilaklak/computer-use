@@ -1,0 +1,24 @@
+{
+  "tasks_by_distinct_count": {
+    "9": 89,
+    "8": 211
+  },
+  "by_label": {
+    "labels": 2700,
+    "files": 197877,
+    "bytes": 52139578639,
+    "agent_steps": 88695
+  },
+  "once_per_inventory": {
+    "labels": 2489,
+    "files": 181814,
+    "bytes": 48553787385,
+    "agent_steps": 81402
+  },
+  "repeated": {
+    "labels": 211,
+    "files": 16063,
+    "bytes": 3585791254,
+    "agent_steps": 7293
+  }
+}
