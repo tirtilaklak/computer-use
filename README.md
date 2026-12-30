@@ -8,6 +8,8 @@ Which of the other tasks would a curator miss? The [WebArena-Pro authors](https:
 
 [Report](paper/paper.pdf) · [Permanent record](https://doi.org/10.5281/zenodo.25735850) · [Interactive review](https://sciencetostartup.com/research/computer-use/demo/) · [Hugging Face](https://huggingface.co/datasets/muse26/browser-task-coverage) · [154 qualifying tasks](data/covered.csv) · [All 300 tasks](data/tasks.csv) · [How the fields work](docs/method.md) · [Reproduce from the source](docs/verification.md) · [Citation](CITATION.cff)
 
+**[New analysis · Which run should a curator review first?](followup/decision/README.md)** · [Reproduce offline](followup/decision/check.py)
+
 ## Which two examples survive a human review?
 
 In an older archive, 71 of 93 possible pairs of automatically successful runs kept both passes under archived human ratings. On five of 40 eligible tasks, no pair survived. [Check the source, sampling limits and changed counting rule](followup/validation/README.md). This comparison concerns grades. It cannot establish that the two recordings are different.
