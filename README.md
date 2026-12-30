@@ -2,6 +2,10 @@
 
 **Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · ScienceToStartup · 28 December 2026
 
+**[Try the three-case study](https://sciencetostartup.com/research/tools/review-study/browser/)** Do you have two successful recordings? Adults can volunteer once, before reading the solution. Sharing answers is optional. [Study plan](followup/experiment/protocol.md)
+
+**[Test on an outside dataset](followup/external/README.md)** Of 193 AgentRewardBench task IDs with identical goal text across runs, 68 had at least two expert passes. Requiring two automatic passes would have missed 29 of those 68.
+
 A researcher needs an example of a browser agent finding the earliest flight from San Francisco to Seattle. The nine summaries next to the recorded actions contain no full-credit result. The published outcomes for the same task give eight model labels full credit. Two of those labels point to the same recording. That leaves seven records to inspect.
 
 Which of the other tasks would a curator miss? The [WebArena-Pro authors](https://arxiv.org/abs/2611.17955v1) explain how to find the selected outcome. Their [release notes](https://huggingface.co/datasets/WebArena-Pro/neurips_2026_traces_generic_agent/blob/4cd87da65623ce92a9bfe5de5f38a2f8b88837d7/README.md) also explain why two model configurations can share a run. This audit measures what those choices mean for a list of examples.

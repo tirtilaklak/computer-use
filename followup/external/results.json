@@ -1,0 +1,724 @@
+{
+  "test": {
+    "runs": [
+      165,
+      32,
+      130,
+      779
+    ],
+    "singletons": 0,
+    "eligible": 300,
+    "pair": [
+      47,
+      5,
+      40,
+      208
+    ],
+    "switched_fewer_equal_more": [
+      24,
+      12,
+      12
+    ],
+    "checks_saved": "33/2",
+    "policies": {
+      "uniform": {
+        "two": {
+          "checks": "600",
+          "pair": "275/6",
+          "impossible": "154/3",
+          "unresolved": "1217/6"
+        },
+        "full": {
+          "checks": "5009/6",
+          "pair": "87",
+          "impossible": "213",
+          "unresolved": "0"
+        }
+      },
+      "passes_first": {
+        "two": {
+          "checks": "600",
+          "pair": "365/6",
+          "impossible": "283/6",
+          "unresolved": "192"
+        },
+        "full": {
+          "checks": "9857/12",
+          "pair": "87",
+          "impossible": "213",
+          "unresolved": "0"
+        }
+      },
+      "failures_first": {
+        "two": {
+          "checks": "600",
+          "pair": "109/3",
+          "impossible": "182/3",
+          "unresolved": "203"
+        },
+        "full": {
+          "checks": "10009/12",
+          "pair": "87",
+          "impossible": "213",
+          "unresolved": "0"
+        }
+      },
+      "by_task": {
+        "two": {
+          "checks": "600",
+          "pair": "343/6",
+          "impossible": "185/3",
+          "unresolved": "1087/6"
+        },
+        "full": {
+          "checks": "9659/12",
+          "pair": "87",
+          "impossible": "213",
+          "unresolved": "0"
+        }
+      }
+    }
+  },
+  "benchmarks": {
+    "assistantbench": {
+      "runs": [
+        1,
+        3,
+        7,
+        97
+      ],
+      "singletons": 0,
+      "eligible": 27,
+      "pair": [
+        0,
+        1,
+        2,
+        24
+      ],
+      "switched_fewer_equal_more": [
+        1,
+        1,
+        0
+      ],
+      "checks_saved": "1",
+      "policies": {
+        "uniform": {
+          "two": {
+            "checks": "54",
+            "pair": "1/3",
+            "impossible": "0",
+            "unresolved": "80/3"
+          },
+          "full": {
+            "checks": "254/3",
+            "pair": "2",
+            "impossible": "25",
+            "unresolved": "0"
+          }
+        },
+        "passes_first": {
+          "two": {
+            "checks": "54",
+            "pair": "1/3",
+            "impossible": "0",
+            "unresolved": "80/3"
+          },
+          "full": {
+            "checks": "1019/12",
+            "pair": "2",
+            "impossible": "25",
+            "unresolved": "0"
+          }
+        },
+        "failures_first": {
+          "two": {
+            "checks": "54",
+            "pair": "1/3",
+            "impossible": "0",
+            "unresolved": "80/3"
+          },
+          "full": {
+            "checks": "1007/12",
+            "pair": "2",
+            "impossible": "25",
+            "unresolved": "0"
+          }
+        },
+        "by_task": {
+          "two": {
+            "checks": "54",
+            "pair": "1/3",
+            "impossible": "0",
+            "unresolved": "80/3"
+          },
+          "full": {
+            "checks": "1007/12",
+            "pair": "2",
+            "impossible": "25",
+            "unresolved": "0"
+          }
+        }
+      }
+    },
+    "visualwebarena": {
+      "runs": [
+        46,
+        8,
+        33,
+        189
+      ],
+      "singletons": 0,
+      "eligible": 92,
+      "pair": [
+        13,
+        1,
+        9,
+        69
+      ],
+      "switched_fewer_equal_more": [
+        15,
+        3,
+        5
+      ],
+      "checks_saved": "25/2",
+      "policies": {
+        "uniform": {
+          "two": {
+            "checks": "184",
+            "pair": "32/3",
+            "impossible": "50",
+            "unresolved": "94/3"
+          },
+          "full": {
+            "checks": "646/3",
+            "pair": "22",
+            "impossible": "70",
+            "unresolved": "0"
+          }
+        },
+        "passes_first": {
+          "two": {
+            "checks": "184",
+            "pair": "17",
+            "impossible": "275/6",
+            "unresolved": "175/6"
+          },
+          "full": {
+            "checks": "1279/6",
+            "pair": "22",
+            "impossible": "70",
+            "unresolved": "0"
+          }
+        },
+        "failures_first": {
+          "two": {
+            "checks": "184",
+            "pair": "13/2",
+            "impossible": "178/3",
+            "unresolved": "157/6"
+          },
+          "full": {
+            "checks": "1261/6",
+            "pair": "22",
+            "impossible": "70",
+            "unresolved": "0"
+          }
+        },
+        "by_task": {
+          "two": {
+            "checks": "184",
+            "pair": "15",
+            "impossible": "181/3",
+            "unresolved": "50/3"
+          },
+          "full": {
+            "checks": "602/3",
+            "pair": "22",
+            "impossible": "70",
+            "unresolved": "0"
+          }
+        }
+      }
+    },
+    "webarena": {
+      "runs": [
+        64,
+        17,
+        55,
+        174
+      ],
+      "singletons": 0,
+      "eligible": 78,
+      "pair": [
+        20,
+        3,
+        19,
+        36
+      ],
+      "switched_fewer_equal_more": [
+        5,
+        2,
+        6
+      ],
+      "checks_saved": "1",
+      "policies": {
+        "uniform": {
+          "two": {
+            "checks": "156",
+            "pair": "17",
+            "impossible": "4/3",
+            "unresolved": "179/3"
+          },
+          "full": {
+            "checks": "2831/12",
+            "pair": "39",
+            "impossible": "39",
+            "unresolved": "0"
+          }
+        },
+        "passes_first": {
+          "two": {
+            "checks": "156",
+            "pair": "143/6",
+            "impossible": "4/3",
+            "unresolved": "317/6"
+          },
+          "full": {
+            "checks": "1357/6",
+            "pair": "39",
+            "impossible": "39",
+            "unresolved": "0"
+          }
+        },
+        "failures_first": {
+          "two": {
+            "checks": "156",
+            "pair": "79/6",
+            "impossible": "4/3",
+            "unresolved": "127/2"
+          },
+          "full": {
+            "checks": "1445/6",
+            "pair": "39",
+            "impossible": "39",
+            "unresolved": "0"
+          }
+        },
+        "by_task": {
+          "two": {
+            "checks": "156",
+            "pair": "45/2",
+            "impossible": "4/3",
+            "unresolved": "325/6"
+          },
+          "full": {
+            "checks": "1351/6",
+            "pair": "39",
+            "impossible": "39",
+            "unresolved": "0"
+          }
+        }
+      }
+    },
+    "workarena_l1": {
+      "runs": [
+        34,
+        0,
+        3,
+        27
+      ],
+      "singletons": 0,
+      "eligible": 16,
+      "pair": [
+        9,
+        0,
+        0,
+        7
+      ],
+      "switched_fewer_equal_more": [
+        1,
+        0,
+        0
+      ],
+      "checks_saved": "1",
+      "policies": {
+        "uniform": {
+          "two": {
+            "checks": "32",
+            "pair": "49/6",
+            "impossible": "0",
+            "unresolved": "47/6"
+          },
+          "full": {
+            "checks": "511/12",
+            "pair": "9",
+            "impossible": "7",
+            "unresolved": "0"
+          }
+        },
+        "passes_first": {
+          "two": {
+            "checks": "32",
+            "pair": "9",
+            "impossible": "0",
+            "unresolved": "7"
+          },
+          "full": {
+            "checks": "83/2",
+            "pair": "9",
+            "impossible": "7",
+            "unresolved": "0"
+          }
+        },
+        "failures_first": {
+          "two": {
+            "checks": "32",
+            "pair": "8",
+            "impossible": "0",
+            "unresolved": "8"
+          },
+          "full": {
+            "checks": "85/2",
+            "pair": "9",
+            "impossible": "7",
+            "unresolved": "0"
+          }
+        },
+        "by_task": {
+          "two": {
+            "checks": "32",
+            "pair": "9",
+            "impossible": "0",
+            "unresolved": "7"
+          },
+          "full": {
+            "checks": "81/2",
+            "pair": "9",
+            "impossible": "7",
+            "unresolved": "0"
+          }
+        }
+      }
+    },
+    "workarena_l2": {
+      "runs": [
+        20,
+        4,
+        32,
+        292
+      ],
+      "singletons": 0,
+      "eligible": 87,
+      "pair": [
+        5,
+        0,
+        10,
+        72
+      ],
+      "switched_fewer_equal_more": [
+        2,
+        6,
+        1
+      ],
+      "checks_saved": "1",
+      "policies": {
+        "uniform": {
+          "two": {
+            "checks": "174",
+            "pair": "29/3",
+            "impossible": "0",
+            "unresolved": "232/3"
+          },
+          "full": {
+            "checks": "769/3",
+            "pair": "15",
+            "impossible": "72",
+            "unresolved": "0"
+          }
+        },
+        "passes_first": {
+          "two": {
+            "checks": "174",
+            "pair": "32/3",
+            "impossible": "0",
+            "unresolved": "229/3"
+          },
+          "full": {
+            "checks": "767/3",
+            "pair": "15",
+            "impossible": "72",
+            "unresolved": "0"
+          }
+        },
+        "failures_first": {
+          "two": {
+            "checks": "174",
+            "pair": "25/3",
+            "impossible": "0",
+            "unresolved": "236/3"
+          },
+          "full": {
+            "checks": "770/3",
+            "pair": "15",
+            "impossible": "72",
+            "unresolved": "0"
+          }
+        },
+        "by_task": {
+          "two": {
+            "checks": "174",
+            "pair": "31/3",
+            "impossible": "0",
+            "unresolved": "230/3"
+          },
+          "full": {
+            "checks": "764/3",
+            "pair": "15",
+            "impossible": "72",
+            "unresolved": "0"
+          }
+        }
+      }
+    }
+  },
+  "literal": {
+    "runs": [
+      165,
+      32,
+      130,
+      779
+    ],
+    "singletons": 92,
+    "eligible": 300,
+    "pair": [
+      38,
+      7,
+      34,
+      221
+    ],
+    "switched_fewer_equal_more": [
+      29,
+      13,
+      7
+    ],
+    "checks_saved": "24",
+    "policies": {
+      "uniform": {
+        "two": {
+          "checks": "531",
+          "pair": "253/6",
+          "impossible": "259/3",
+          "unresolved": "343/2"
+        },
+        "full": {
+          "checks": "1469/2",
+          "pair": "72",
+          "impossible": "228",
+          "unresolved": "0"
+        }
+      },
+      "passes_first": {
+        "two": {
+          "checks": "541",
+          "pair": "305/6",
+          "impossible": "259/3",
+          "unresolved": "977/6"
+        },
+        "full": {
+          "checks": "2933/4",
+          "pair": "72",
+          "impossible": "228",
+          "unresolved": "0"
+        }
+      },
+      "failures_first": {
+        "two": {
+          "checks": "521",
+          "pair": "221/6",
+          "impossible": "259/3",
+          "unresolved": "1061/6"
+        },
+        "full": {
+          "checks": "8747/12",
+          "pair": "72",
+          "impossible": "228",
+          "unresolved": "0"
+        }
+      },
+      "by_task": {
+        "two": {
+          "checks": "521",
+          "pair": "295/6",
+          "impossible": "259/3",
+          "unresolved": "329/2"
+        },
+        "full": {
+          "checks": "2837/4",
+          "pair": "72",
+          "impossible": "228",
+          "unresolved": "0"
+        }
+      }
+    }
+  },
+  "consistent": {
+    "runs": [
+      164,
+      29,
+      127,
+      777
+    ],
+    "singletons": 0,
+    "eligible": 300,
+    "pair": [
+      46,
+      5,
+      39,
+      210
+    ],
+    "switched_fewer_equal_more": [
+      24,
+      13,
+      11
+    ],
+    "checks_saved": "52/3",
+    "policies": {
+      "uniform": {
+        "two": {
+          "checks": "600",
+          "pair": "139/3",
+          "impossible": "54",
+          "unresolved": "599/3"
+        },
+        "full": {
+          "checks": "2480/3",
+          "pair": "85",
+          "impossible": "215",
+          "unresolved": "0"
+        }
+      },
+      "passes_first": {
+        "two": {
+          "checks": "600",
+          "pair": "187/3",
+          "impossible": "299/6",
+          "unresolved": "1127/6"
+        },
+        "full": {
+          "checks": "814",
+          "pair": "85",
+          "impossible": "215",
+          "unresolved": "0"
+        }
+      },
+      "failures_first": {
+        "two": {
+          "checks": "600",
+          "pair": "109/3",
+          "impossible": "190/3",
+          "unresolved": "601/3"
+        },
+        "full": {
+          "checks": "4949/6",
+          "pair": "85",
+          "impossible": "215",
+          "unresolved": "0"
+        }
+      },
+      "by_task": {
+        "two": {
+          "checks": "600",
+          "pair": "117/2",
+          "impossible": "193/3",
+          "unresolved": "1063/6"
+        },
+        "full": {
+          "checks": "2390/3",
+          "pair": "85",
+          "impossible": "215",
+          "unresolved": "0"
+        }
+      }
+    }
+  },
+  "same_goal": {
+    "runs": [
+      133,
+      22,
+      92,
+      461
+    ],
+    "singletons": 0,
+    "eligible": 193,
+    "pair": [
+      39,
+      4,
+      29,
+      121
+    ],
+    "switched_fewer_equal_more": [
+      14,
+      4,
+      10
+    ],
+    "checks_saved": "8",
+    "policies": {
+      "uniform": {
+        "two": {
+          "checks": "386",
+          "pair": "34",
+          "impossible": "112/3",
+          "unresolved": "365/3"
+        },
+        "full": {
+          "checks": "1604/3",
+          "pair": "68",
+          "impossible": "125",
+          "unresolved": "0"
+        }
+      },
+      "passes_first": {
+        "two": {
+          "checks": "386",
+          "pair": "139/3",
+          "impossible": "35",
+          "unresolved": "335/3"
+        },
+        "full": {
+          "checks": "2087/4",
+          "pair": "68",
+          "impossible": "125",
+          "unresolved": "0"
+        }
+      },
+      "failures_first": {
+        "two": {
+          "checks": "386",
+          "pair": "157/6",
+          "impossible": "42",
+          "unresolved": "749/6"
+        },
+        "full": {
+          "checks": "6455/12",
+          "pair": "68",
+          "impossible": "125",
+          "unresolved": "0"
+        }
+      },
+      "by_task": {
+        "two": {
+          "checks": "386",
+          "pair": "43",
+          "impossible": "42",
+          "unresolved": "108"
+        },
+        "full": {
+          "checks": "2055/4",
+          "pair": "68",
+          "impossible": "125",
+          "unresolved": "0"
+        }
+      }
+    }
+  }
+}
