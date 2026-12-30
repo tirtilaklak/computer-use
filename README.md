@@ -2,6 +2,8 @@
 
 **Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · ScienceToStartup · 28 December 2026
 
+**[Field study for browser curators](https://sciencetostartup.com/research/tools/field-review/curator/)** If you select or review browser-agent recordings, work through eight real WebArena-Pro lists. Each list allows 30 seconds. Adults can take part once if eligible. [Plan](followup/field/plan.md) · [What earlier reviewers checked](followup/field/README.md) · [Independent reproduction](https://sciencetostartup.com/research/tools/field-review/replicate/)
+
 **[Try the three-case study](https://sciencetostartup.com/research/tools/review-study/browser/)** Do you have two successful recordings? Adults can volunteer once, before reading the solution. Sharing answers is optional. [Study plan](followup/experiment/protocol.md)
 
 **[Test on an outside dataset](followup/external/README.md)** Of 193 AgentRewardBench task IDs with identical goal text across runs, 68 had at least two expert passes. Requiring two automatic passes would have missed 29 of those 68.
