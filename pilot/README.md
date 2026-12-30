@@ -6,6 +6,14 @@ A teacher needs two recordings of an assistant doing the same task. The results 
 
 [Join the voluntary Computer Use pilot](https://sciencetostartup.com/research/tools/computer-use/). Please take it once, on your own, before reading the design below. Only adults who select or review examples should participate. There is no payment. No one has to send a file.
 
+## On-site return amendment · 30 December 2026
+
+[Take part on the site](https://sciencetostartup.com/research/tools/participate/browser/) · [Study plan and privacy terms](https://sciencetostartup.com/research/tools/participate/protocol/) · [Withdraw a contribution](https://sciencetostartup.com/research/tools/participate/withdraw/)
+
+CU-inventory-1.1 keeps the 1.0 tasks, list order within each schedule, random assignment, timing and score. Only the consent and return process changed. The new page asks separately before a response is sent. A volunteer may keep a local file and contribute nothing. No email is needed. Keep this cohort separate from any original 1.0 returns. The first 20 eligible voluntary responses through 31 January 2027 UTC are ordered by receipt time and stored key for exact ties. Exclude known repeats, software checks and withdrawals. The random session code allows withdrawal through 7 February UTC. Analysis starts after that window. The response store expires on 1 March UTC. Report group summaries only. These limits also apply to the seven [untimed exercises](https://sciencetostartup.com/research/tools/participate/), each analyzed separately.
+
+The text and hashes below document the original 1.0 launch. The [check for the new page](verify_amendment.py) compares both display packets and the timing and decision code. Run it from the root with `python3 -IBO pilot/verify_amendment.py` after publication. OpenAI Codex prepared the amendment and software checks for Musa Emin Ozdem.
+
 ## What changes on screen
 
 A shortlist contains four entries from one WebArena-Pro task. Each shows whether the entry earned full credit under the published outcome. One display also shows a short identifier. Equal identifiers within a list mean the folders had the same [file inventory](../docs/method.md). Two different inventories may still show very similar behavior.

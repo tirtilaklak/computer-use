@@ -1,0 +1,206 @@
+{
+  "generic_agent": {
+    "base_url": "https://huggingface.co/datasets/WebArena-Pro/neurips_2026_traces_generic_agent/resolve/4cd87da65623ce92a9bfe5de5f38a2f8b88837d7/",
+    "checksums_sha256": "2de2bb7bfb68c3679d22ce4e46ccb6c3e5781640f97e192f6c67946a774bdfc8",
+    "checked": {
+      "file_inventory.jsonl.gz": "c04a939c12ed62a45831a1a51314cef769c3816e86f042693561929b028b25c3",
+      "metadata/claude-opus-4.7.jsonl": "62921dac97fe9583d7c05f6210edb28ddc8ba1052304f6a133e0110adea1487c",
+      "metadata/gemini-3.1-flash-lite-preview.jsonl": "4fecb8651171ecffc52b3920f9209cec8b6fd837789e0037a1e45b8add5266ae",
+      "metadata/gemini-3.1-pro-preview-omni.jsonl": "37fc4126b544aa16de2eae733c10f4cb793ae359a26b57227fd652ecd0637322",
+      "metadata/gemini-3.1-pro-preview.jsonl": "7df07066a1ff0a178501265cf89b88f4fb9cabbc6ffe6446f7c1ce9f8bbeda53",
+      "metadata/gemma-4-26b-a4b-it.jsonl": "834c9da5e10ee4b157929335afb7552a2181c796945957f89b4e49a0bb9a2e49",
+      "metadata/gemma-4-31b-it.jsonl": "5367633c2cf5b38cf898537d964c919b4360c94d4b5cb4077753650c796377e5",
+      "metadata/qwen3.5-9b.jsonl": "5e229c49d1550a7c07f6e7d4329c8a40eab26e64900dec145c05bfd217c7b1d4",
+      "metadata/qwen3.6-27b.jsonl": "d2e76a81c79a109b2f06782f17b44000d51d95aeee930c2508850db557533b20",
+      "metadata/qwen3.8-27b.jsonl": "32ed0a5dd19ee21b2ef83460a51c85d4f46eb04cae429665779c159584465435"
+    },
+    "reference": "inventory",
+    "comparison": {
+      "inventory": {
+        "pairs": 10800,
+        "equal": 211,
+        "equal_when_reference_differs": 0,
+        "different_when_reference_equal": 0,
+        "pass_labels": 585,
+        "covered": 154,
+        "two_labels": 121,
+        "two_distinct": 114,
+        "changed": []
+      },
+      "source_trajectory_summary": {
+        "pairs": 10800,
+        "equal": 211,
+        "equal_when_reference_differs": 0,
+        "different_when_reference_equal": 0,
+        "pass_labels": 585,
+        "covered": 154,
+        "two_labels": 121,
+        "two_distinct": 114,
+        "changed": []
+      },
+      "trajectory_summary_sha256": {
+        "pairs": 10800,
+        "equal": 211,
+        "equal_when_reference_differs": 0,
+        "different_when_reference_equal": 0,
+        "pass_labels": 585,
+        "covered": 154,
+        "two_labels": 121,
+        "two_distinct": 114,
+        "changed": []
+      },
+      "final_step_sha256": {
+        "pairs": 10800,
+        "equal": 211,
+        "equal_when_reference_differs": 0,
+        "different_when_reference_equal": 0,
+        "pass_labels": 585,
+        "covered": 154,
+        "two_labels": 121,
+        "two_distinct": 114,
+        "changed": []
+      },
+      "exp_args_sha256": {
+        "pairs": 10800,
+        "equal": 211,
+        "equal_when_reference_differs": 0,
+        "different_when_reference_equal": 0,
+        "pass_labels": 585,
+        "covered": 154,
+        "two_labels": 121,
+        "two_distinct": 114,
+        "changed": []
+      },
+      "summary_sha256": {
+        "pairs": 10800,
+        "equal": 211,
+        "equal_when_reference_differs": 0,
+        "different_when_reference_equal": 0,
+        "pass_labels": 585,
+        "covered": 154,
+        "two_labels": 121,
+        "two_distinct": 114,
+        "changed": []
+      },
+      "n_steps": {
+        "pairs": 10800,
+        "equal": 3431,
+        "equal_when_reference_differs": 3220,
+        "different_when_reference_equal": 0,
+        "pass_labels": 585,
+        "covered": 154,
+        "two_labels": 121,
+        "two_distinct": 111,
+        "changed": [
+          149,
+          168,
+          249
+        ]
+      }
+    },
+    "full_credit_labels_in_nine_additions": {
+      "41": 3,
+      "64": 8,
+      "65": 1,
+      "68": 1,
+      "77": 8,
+      "94": 1,
+      "95": 1,
+      "169": 5,
+      "214": 2
+    },
+    "full_credit_labels_in_seven_shared": {
+      "90": 2,
+      "131": 2,
+      "152": 2,
+      "228": 2,
+      "235": 2,
+      "240": 2,
+      "257": 2
+    }
+  },
+  "coding_agents": {
+    "base_url": "https://huggingface.co/datasets/WebArena-Pro/neurips_2026_traces_coding_agents/resolve/e0736e66af0577acaf3a117ec1a065e4a98278bf/",
+    "checksums_sha256": "24ce3945a244e8d8c06e940716a44ee0465b922aec1c0f966a1c3c9a757c8d56",
+    "checked": {
+      "metadata/claude-code-opus-5.5.jsonl": "6493c63950aee951c7d3bbb8298b1d3e159a7f2b44c42c12403cbb1b16b2dfb6",
+      "metadata/codex-gpt-6.1-sol.jsonl": "087e3eaaaa6467183105951935887830f9d07726b83bbbc04dd0561cc43da362",
+      "metadata/opencode-gemini-3.1-pro.jsonl": "c18043c21e99abeeb46cae67d144390af1f0afc2c1284d5e49ff8d0e4474131a",
+      "metadata/opencode-kimi-3.1-pro.jsonl": "3376aa05e83273a44a7e5e233a79d55535f293890c6602b3cbbf51bee213fd72",
+      "metadata/opencode-qwen-3.8-max-prime.jsonl": "aa6f8993baebdd34cc22a761eb49c43f3963386e86a7887ea48811cde8839331"
+    },
+    "reference": "native_result_sha256",
+    "comparison": {
+      "native_result_sha256": {
+        "pairs": 3000,
+        "equal": 0,
+        "equal_when_reference_differs": 0,
+        "different_when_reference_equal": 0,
+        "pass_labels": 867,
+        "covered": 227,
+        "two_labels": 203,
+        "two_distinct": 203,
+        "changed": []
+      },
+      "core_result_sha256": {
+        "pairs": 3000,
+        "equal": 13,
+        "equal_when_reference_differs": 13,
+        "different_when_reference_equal": 0,
+        "pass_labels": 867,
+        "covered": 227,
+        "two_labels": 203,
+        "two_distinct": 203,
+        "changed": []
+      },
+      "evaluation_sha256": {
+        "pairs": 3000,
+        "equal": 0,
+        "equal_when_reference_differs": 0,
+        "different_when_reference_equal": 0,
+        "pass_labels": 867,
+        "covered": 227,
+        "two_labels": 203,
+        "two_distinct": 203,
+        "changed": []
+      },
+      "steps": {
+        "pairs": 3000,
+        "equal": 317,
+        "equal_when_reference_differs": 317,
+        "different_when_reference_equal": 0,
+        "pass_labels": 867,
+        "covered": 227,
+        "two_labels": 203,
+        "two_distinct": 198,
+        "changed": [
+          2,
+          136,
+          231,
+          284,
+          285
+        ]
+      }
+    },
+    "full_credit_labels_in_nine_additions": {
+      "41": 3,
+      "64": 5,
+      "65": 0,
+      "68": 2,
+      "77": 5,
+      "94": 3,
+      "95": 1,
+      "169": 5,
+      "214": 5
+    },
+    "full_credit_labels_in_seven_shared": {
+      "90": 5,
+      "131": 5,
+      "152": 0,
+      "228": 0,
+      "235": 4,
+      "240": 0,
+      "257": 3
+    }
+  }
+}
