@@ -16,7 +16,9 @@ For the 68 matching-goal tasks with two successes or more, require an explicit �
 
 A uniform draw picks two successful runs without replacement from each task. We divide the number of qualifying pairs by all possible successful pairs on that task and sum those fractions. Using every recorded rating to choose the pair could recover about four more tasks than a random draw under the first rule. Its cost in curator time is unknown.
 
-**Keep automated failures in the candidate pool.** Requiring two automated passes first would hide 25 of the 60 tasks that retain a pair. Taking the last rating or requiring agreement from every recorded rater left 58 of 66. Accepting any single rater who approved all requirements left 60 of 68. Across the full 300 IDs, including those with different goals, 76 of 87 retained a pair. [All 36 comparisons](pair-results.csv) include a check using literal IDs. Identical text alone cannot guarantee identical starting screens.
+**Keep automated failures in the candidate pool.** Requiring two automated passes first would hide 25 of the 60 tasks that retain a pair. In a further [check of the two filters](automation.csv), the remaining 35 tasks could still draw from every run. If we also discard individual runs that failed automation, just 33 tasks retain two qualifying runs. That difference matters if the training set contains only automated passes.
+
+Taking the last rating or requiring agreement from every recorded rater left 58 of 66. Accepting any single rater who approved all requirements left 60 of 68. Across the full 300 IDs, including those with different goals, 76 of 87 retained a pair. [All 36 comparisons](pair-results.csv) include a check using literal IDs. Identical text alone cannot guarantee identical starting screens.
 
 ## Can three spot checks catch a bad step?
 
@@ -39,12 +41,13 @@ These are two separate archives and two different questions. A step marked bad c
 
 ## Reproduce
 
-From the repository root with Python 3.11, run the first two commands offline. The last command verifies pinned inputs, rebuilds [aggregate counts](counts.json) and checks both tables. It makes over 1,300 public file requests. See [source terms](TERMS.md) before downloading.
+From the repository root with Python 3.11, run the first two commands offline. The third command verifies pinned inputs, rebuilds [aggregate counts](counts.json) and checks both tables. It also rebuilds the additional filter comparison. The online rebuild makes over 1,300 public file requests. The last command checks the filter calculation offline. See [source terms](TERMS.md) before downloading.
 
 ~~~sh
 python3.11 -IBO followup/process-check/check.py
 python3.11 -IBO followup/process-check/test_process.py
 python3.11 -IBO followup/process-check/check.py --online
+python3.11 -IBO followup/process-check/automation.py
 ~~~
 
 [Local plan](PLAN.md) · [AgentRewardBench](https://arxiv.org/abs/2504.08942) · [Source checks](source.py)

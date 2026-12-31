@@ -147,7 +147,10 @@ def main():
     if options.online:
         sys.path.insert(0,str(HERE))
         import source
-        need(derive(source.pairdata(),source.steps())==profile,'Inputs differ')
+        import automation
+        records=source.pairdata()
+        need(derive(records,source.steps())==profile,'Inputs differ')
+        need(automation.pools(records)==(HERE/'automation.csv').read_text(),'Filter results differ')
     for name,text in compute(profile).items():
         need(text.encode()==(HERE/name).read_bytes(),name)
     print('Verified 36 pair comparisons and 20 action comparisons.')
