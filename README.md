@@ -2,6 +2,8 @@
 
 **Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · ScienceToStartup · 28 December 2026
 
+[NIH contributors to the paper](CREDITS.md)
+
 **[Field study for browser curators](https://sciencetostartup.com/research/tools/field-review/curator/)** If you select or review browser-agent recordings, work through eight real WebArena-Pro lists. Each list allows 30 seconds. Adults can take part once if eligible. [Plan](followup/field/plan.md) · [What earlier reviewers checked](followup/field/README.md) · [Independent reproduction](https://sciencetostartup.com/research/tools/field-review/replicate/)
 
 **[Measure accepted examples per curator-hour](followup/curator-hours/)** Two shifts, matched tasks and separate reviewers. Repeated inventories account for 7,293 of 88,695 recorded agent steps. Whether checking for them saves a curator time remains open. [Record your own calculation before comparing counts](followup/replay/).

@@ -1,6 +1,6 @@
 # Which Browser Tasks Have a Successful Example?
 
-[Read the nine-page report](paper.pdf) · [Abstract](abstract.txt) · [BibTeX](citation.bib)
+[Read the twelve-page report](paper.pdf) · [Abstract](abstract.txt) · [BibTeX](citation.bib)
 
 Musa Emin Ozdem · ScienceToStartup · 28 December 2026 · Technical report 1.0 · [ORCID](https://orcid.org/0009-0002-9130-9101)
 
