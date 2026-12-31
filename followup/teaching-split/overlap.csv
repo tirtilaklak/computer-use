@@ -1,0 +1,12 @@
+file,exclude_if_seen,rows,positives,negatives,contrasts,full_families,represented_families
+MS,all,1373,523,850,523,203,425
+M,all,605,287,318,70,8,337
+M,recording,276,74,202,23,8,155
+M,instruction,275,70,205,70,8,158
+M,either,198,40,158,23,8,128
+M,family,117,23,94,23,8,47
+S,all,768,236,532,123,23,378
+S,recording,439,120,319,65,23,231
+S,instruction,438,123,315,123,23,227
+S,either,327,94,233,65,23,174
+S,family,241,65,176,65,23,88

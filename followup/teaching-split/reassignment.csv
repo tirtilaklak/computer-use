@@ -1,0 +1,3 @@
+preserve,allocations,two_rows,three_rows,four_rows,positives,negatives,kept_main,moved_each_way,moved_total
+size,3127,32,43,103,249,356,413,192,384
+size_and_labels,16,8,15,136,287,318,375,230,460
