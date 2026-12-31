@@ -6,6 +6,8 @@
 
 **[Field study for browser curators](https://sciencetostartup.com/research/tools/field-review/curator/)** If you select or review browser-agent recordings, work through eight real WebArena-Pro lists. Each list allows 30 seconds. Adults can take part once if eligible. [Plan](followup/field/plan.md) · [What earlier reviewers checked](followup/field/README.md) · [Independent reproduction](https://sciencetostartup.com/research/tools/field-review/replicate/)
 
+**[Would you teach from two successful runs?](followup/process-check/)** Requiring no reported loops or side effects left a pair on 60 of 68 tasks. In a separate archive, checking three positions missed 21 of 44 successful runs with a step marked bad.
+
 **[Measure accepted examples per curator-hour](followup/curator-hours/)** Two shifts, matched tasks and separate reviewers. Repeated inventories account for 7,293 of 88,695 recorded agent steps. Whether checking for them saves a curator time remains open. [Record your own calculation before comparing counts](followup/replay/).
 
 **[Try the three-case study](https://sciencetostartup.com/research/tools/review-study/browser/)** Do you have two successful recordings? Adults can volunteer once, before reading the solution. Sharing answers is optional. [Study plan](followup/experiment/protocol.md)

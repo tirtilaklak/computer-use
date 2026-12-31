@@ -26,5 +26,9 @@ jobs:
           python3 -B followup/experiment/test_reference.py
       - name: Check the decision analysis
         run: python3 -B followup/decision/check.py
+      - name: Verify process check
+        run: |
+          python3 -BO followup/process-check/check.py
+          python3 -BO followup/process-check/test_process.py
       - name: Test with assertions disabled
         run: python3 -IBO -m unittest discover -s tests -v
