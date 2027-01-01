@@ -6,7 +6,7 @@
 
 **[Field study for browser curators](https://sciencetostartup.com/research/tools/field-review/curator/)** If you select or review browser-agent recordings, work through eight real WebArena-Pro lists. Each list allows 30 seconds. Adults can take part once if eligible. [Plan](followup/field/plan.md) · [What earlier reviewers checked](followup/field/README.md) · [Independent reproduction](https://sciencetostartup.com/research/tools/field-review/replicate/)
 
-**[Can you teach from Simple and test on Main?](followup/teaching-split/)** In AgentHorizon, 329 of 605 Main items use a recording already in Simple. The files group tasks by difficulty. To keep related tasks together and preserve both file sizes and class counts, move at least 230 items each way before teaching.
+**[Can you teach from Simple and test on Main?](followup/teaching-split/)** In AgentHorizon, 329 of 605 Main items share a recording ID with Simple. We checked ID reuse only. The files group tasks by difficulty. To keep related tasks together and preserve both file sizes and class counts, move at least 230 items each way before teaching. If families must stay together, a limit of 200 exchanges each way allows at most 257 positives in the 605-item test.
 
 **[Would you teach from two successful runs?](followup/process-check/)** Requiring no reported loops or side effects left a pair on 60 of 68 tasks. In a separate archive, checking three positions missed 21 of 44 successful runs with a step marked bad.
 

@@ -62,6 +62,94 @@ class Test(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit.families(example)
 
+    def test_profile_import(self):
+        data = (audit.HOME/'families.csv').read_text()
+        for bad in [data + data.splitlines()[1] + '\n', data.replace('positions,', 'groups,'),
+                    data.replace('-MM-,32', '-MM-,31').replace('-SS-,46', '-SS-,47')]:
+            with self.assertRaises(ValueError):
+                audit.read_profile(bad)
+
+    def test_assignment_edits(self):
+        rows = self.records()
+        groups = audit.families(rows)
+        _, counts = audit.optimize(audit.profile(groups))
+        body = audit.allocation(groups, counts)
+        trial = list(csv.reader(io.StringIO(body)))[1:]
+        def pack(data):
+            return audit.text('trajectory_id role', data)
+        audit.verify_assignment(groups, pack(reversed(trial)), body)
+        for bad in (trial[:-1], trial+trial[:1], [['changed',trial[0][1]]]+trial[1:],
+                    [[trial[0][0],'unknown']]+trial[1:]):
+            with self.assertRaises(ValueError):
+                audit.verify_assignment(groups, pack(bad), body)
+        # Swapping like items leaves file sizes, class totals and move counts intact.
+        roles = dict(trial)
+        pools = {}
+        for origin,row in rows:
+            item = row['trajectory_id']
+            pools.setdefault((origin, row['label']), {})[roles[item]] = item
+        both = next(pair for pair in pools.values() if len(pair)==2)
+        first, second = both['test'], both['lesson']
+        roles[first], roles[second] = roles[second], roles[first]
+        with self.assertRaisesRegex(ValueError, 'Family crosses roles'):
+            audit.verify_assignment(groups, pack(roles.items()), body)
+        # Two whole families with identical origin patterns can trade roles without
+        # changing any count. The specified tie break still fixes their identities.
+        roles = dict(trial)
+        pools = {}
+        for g in groups.values():
+            pattern = tuple((pos, x[0]) for pos, x in g.items())
+            items = [item for _, item in g.values()]
+            pools.setdefault(pattern, {})[roles[items[0]]] = items
+        both = next(pair for pair in pools.values() if len(pair)==2)
+        for first,second in zip(both['test'],both['lesson']):
+            roles[first], roles[second] = roles[second], roles[first]
+        with self.assertRaisesRegex(ValueError, 'tie break'):
+            audit.verify_assignment(groups, pack(roles.items()), body)
+
+    def test_independent_frontier(self):
+        # Independent include/exclude recurrence. Track the most retained
+        # Main rows for every relevant (families, positives) combination.
+        groups = audit.families(self.records())
+        # At least 152 families fill 605 rows. A test with >=249 positives
+        # holds at most 178 families. No such test can exceed 301 positives.
+        best = [[-10000]*302 for _ in range(179)]
+        best[0][0] = 0
+        for count,g in enumerate(groups.values(),1):
+            added = sum(pos in (0,3) for pos in g)
+            kept = sum(side == 'M' for side,_ in g.values())
+            for f in range(min(count,178),0,-1):
+                here,prev = best[f],best[f-1]
+                for p in range(added,min(301,2*f)+1):
+                    here[p] = max(here[p],prev[p-added]+kept)
+        for d in range(192,231):
+            possible = [605-2*f for f in range(152,179) if best[f][605-2*f]>=605-d]
+            self.assertEqual(max(possible),d-d%2+57)
+
+    def test_budget_frontier(self):
+        rows = self.records()
+        groups = audit.families(rows)
+        patterns = audit.profile(groups)
+        for budget in [191, 231, 200.5]:
+            with self.assertRaises(ValueError):
+                audit.optimize(patterns, budget)
+        for budget in range(192, 231):
+            with self.subTest(budget=budget):
+                table,places = audit.optimize(patterns, budget)
+                self.assertEqual(table, (audit.HOME/'reassignment.csv').read_text())
+                csvtext = audit.allocation(groups, places)
+                audit.verify_assignment(groups, csvtext, csvtext)
+                chosen = {r['trajectory_id'] for r in csv.DictReader(io.StringIO(csvtext))
+                          if r['role']=='test'}
+                used = budget-budget%2
+                self.assertEqual(len(chosen),605)
+                self.assertEqual(sum(k=='M' and r['trajectory_id'] not in chosen
+                                     for k,r in rows),used)
+                self.assertEqual(sum(r['label']=='positive' and r['trajectory_id'] in chosen
+                                     for k,r in rows),used+57)
+                if budget in [192,230]:
+                    self.assertEqual(places, (32,43,103) if budget==192 else (8,15,136))
+
     def test_allocation(self):
         p = dict(csv.reader((audit.HOME/'families.csv').read_text().splitlines()[1:]))
         rows=fixture([pattern for pattern,count in p.items() for _ in range(int(count))])

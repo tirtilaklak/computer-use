@@ -78,6 +78,24 @@ def profile(groups):
     return patterns
 
 
+def read_profile(body):
+    table = csv.reader(io.StringIO(body), strict=True)
+    require(next(table, None) == ['positions', 'families'], 'Bad profile header')
+    patterns = {}
+    for pattern, freq in table:
+        require(pattern not in patterns, 'Duplicate family pattern')
+        require(len(pattern) == 4 and set(pattern) <= {'-', 'M', 'S'}
+                and '-' not in pattern[1:3] and pattern <= pattern[::-1], 'Bad family pattern')
+        require(freq.isascii() and freq.isdecimal() and int(freq) > 0, 'Bad frequency')
+        patterns[pattern] = int(freq)
+    require(sum(patterns.values()) == 425, 'Wrong family count')
+    require([sum(p.count(side)*n for p,n in patterns.items()) for side in 'MS'] == [605,768],
+            'File sizes differ')
+    require(sum(n for p,n in patterns.items() if p[0] != '-' and p[3] != '-') == 203,
+            'Complete-family count differs')
+    return patterns
+
+
 def count(patterns):
     out = []
     for target,source in (('MS',''),('M','S'),('S','M')):
@@ -101,7 +119,7 @@ def count(patterns):
     return text('file exclude_if_seen rows positives negatives contrasts full_families represented_families',out)
 
 
-def optimize(patterns):
+def optimize(patterns, max_exchanges=230):
     """Size allocations by enumeration, certified independently by upper bounds."""
     weights = [(4-k.count('-'),k.count('M')) for k,n in patterns.items() for _ in range(n)]
     top = {}
@@ -126,6 +144,16 @@ def optimize(patterns):
     for condition,options in [('size',choices),('size_and_labels',fixed)]:
         best,c,b,a = max(options)
         out.append([condition,len(options),a,b,c,b+2*c,2*(a+b+c),best,605-best,2*(605-best)])
+    # Post-plan sensitivity. Keep the test as close as possible to 287 positives
+    # under an exchange cap. The two rows in the published file stay fixed.
+    require(type(max_exchanges) is int and 192 <= max_exchanges <= 230,
+            'Exchange budget must be an integer from 192 through 230 per side')
+    candidates = [(b+2*c, kept, c,b,a) for kept,c,b,a in choices
+                  if 605-kept <= max_exchanges and b+2*c <= 287]
+    positives, kept, c,b,a = max(candidates)
+    used = max_exchanges - max_exchanges%2
+    excess = sum(max(0,m-2) for _,m in weights)
+    require(positives == used + excess and kept == 605-used, 'Budget certificate')
     return text('preserve allocations two_rows three_rows four_rows positives negatives kept_main moved_each_way moved_total',out), (a,b,c)
 
 
@@ -143,37 +171,64 @@ def allocation(groups, places):
             totals[role,p in (0,3)] += 1
             totals[role,origin] += 1
             rows.append([item,role])
+    a,b,c = places
+    positives = b+2*c
+    moved = positives-57
     require([totals['test',True],totals['test',False],totals['test','M'],totals['lesson','S']] ==
-            [287,318,375,538], 'Invalid assignment')
+            [positives,605-positives,605-moved,768-moved], 'Invalid assignment')
     return text('trajectory_id role',sorted(rows))
+
+
+def verify_assignment(groups, body, expected):
+    """Check the saved role file independently of its order or line endings."""
+    table = csv.reader(io.StringIO(body), strict=True)
+    require(next(table, None) == ['trajectory_id', 'role'], 'Bad assignment header')
+    roles = {}
+    for item, role in table:
+        require(item not in roles, 'Duplicate item in assignment')
+        require(role in ('test', 'lesson'), 'Unknown role')
+        roles[item] = role
+    source_ids = {item for g in groups.values() for _, item in g.values()}
+    require(set(roles) == source_ids, 'Missing or unexpected item')
+    for g in groups.values():
+        require(len({roles[item] for _, item in g.values()}) == 1, 'Family crosses roles')
+    canonical = {r['trajectory_id']:r['role'] for r in csv.DictReader(io.StringIO(expected))}
+    require(roles == canonical, 'Assignment differs from the published tie break')
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--online',action='store_true')
-    parser.add_argument('--assign',type=Path,help='New local CSV of anonymous item codes and teaching roles. Requires --online.')
+    parser.add_argument('--max-exchanges',type=int,default=230,
+                        help='Maximum items moved per side, 192 to 230. Default preserves both class counts.')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--verify-assignment',type=Path,help='Check an existing local CSV against the pinned IDs. Requires --online.')
+    mode.add_argument('--assign',type=Path,help='New local CSV of anonymous item codes and teaching roles. Requires --online.')
     args=parser.parse_args()
     for name,digest in PLANS.items():
         require(sha256((HOME/name).read_bytes()).hexdigest()==digest, 'Plan changed')
-    patterns = dict(csv.reader((HOME/'families.csv').read_text().splitlines()[1:]))
-    patterns = {k:int(v) for k,v in patterns.items()}
-    require(sum(patterns.values())==425 and all(len(s)==4 and set(s)<={'-','M','S'} and '-' not in s[1:3]
-        and s==min(s,s[::-1]) and n>0 for s,n in patterns.items()),'Bad profile')
+    patterns = read_profile((HOME/'families.csv').read_text())
     results = count(patterns)
-    optimum,places = optimize(patterns)
+    optimum,places = optimize(patterns, args.max_exchanges)
     for name,body in [('overlap.csv',results),('reassignment.csv',optimum)]:
         require((HOME/name).read_text()==body, name+' differs')
     if args.online:
         groups = families(fetch())
         require(profile(groups)==patterns,'Source profile differs')
         csvtext=allocation(groups,places)
+        verify_assignment(groups, csvtext, csvtext)
+        if args.verify_assignment:
+            verify_assignment(groups, args.verify_assignment.read_text(encoding='utf-8'), csvtext)
+            print('Checked roles for all 1,373 released items in the local assignment.')
         if args.assign:
             with args.assign.open('x',newline='') as dest:
                 dest.write(csvtext)
         print('Verified source files, family identities and teaching split.')
     else:
-        require(not args.assign,'Use --online with --assign')
+        require(not (args.assign or args.verify_assignment),'Use --online for assignment files')
     print('Verified 425 families, overlap counts and both optimality certificates.')
+    positives = places[1]+2*places[2]
+    print(f'Chosen split: {positives-57} exchanges each way, {positives} test positives, {605-positives} test negatives.')
     print('Review hours per available contrast: %.3f' % ((1445+212.5+1020)/523))
 
 
