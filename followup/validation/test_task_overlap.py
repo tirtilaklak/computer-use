@@ -98,6 +98,27 @@ class Crosswalk(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit.verify(bad)
 
+    def test_entire_stratum_swap_preserves_pooled_totals_but_fails(self):
+        bad = json.loads(audit.RESULT.read_bytes())
+        parts = bad["strata"]
+        parts["same_rubrics"], parts["other_rubrics"] = (
+            parts["other_rubrics"], parts["same_rubrics"])
+        # All within-group arithmetic is still correct and both sums are unchanged.
+        self.assertEqual(parts["same_rubrics"]["summary"]["candidate_pairs"]["pairs"], 35)
+        with self.assertRaisesRegex(ValueError, "labeled stratum"):
+            audit.verify(bad)
+
+    def test_shift_alias_counts_between_groups(self):
+        bad = json.loads(audit.RESULT.read_bytes())
+        parts = bad["strata"]
+        for field in ("pairs_with_different_aliases", "retained_with_different_aliases"):
+            parts["same_rubrics"][field] -= 1
+            parts["other_rubrics"][field] += 1
+            self.assertEqual(parts["same_instruction_and_sites"][field],
+                             parts["same_rubrics"][field] + parts["other_rubrics"][field])
+        with self.assertRaisesRegex(ValueError, "labeled stratum"):
+            audit.verify(bad)
+
     @unittest.skipUnless(ONLINE, "add --online for a fresh SQL check")
     def test_independent_sql(self):
         db = sqlite3.connect(":memory:")

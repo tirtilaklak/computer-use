@@ -69,6 +69,8 @@ We added this check after examining the overlap. On a task with *n* automated pa
 
 The [source inventory](task-files.json) pins 21 JSON files per release. We compare the exact decoded `intent` and `sites` fields. For the stricter match, compare each May `eval.rubrics[].text` with the corresponding November `eval.nodes[].eval_config.rubric`. Require a nonempty list. The check stops on a duplicate task key and verifies all 35 available regrade targets against their saved evaluation digests.
 
+Swapping the complete rows for matching and changed rubrics preserves the pooled totals. An earlier offline check accepted that swap. The offline check now verifies a separate SHA-256 digest for each group name and its full record. A second test shifts reviewer counts between groups while keeping their sum fixed. The public source checks confirmed the original numbers. Only the source join can establish which tasks belong in each group.
+
 The first command reconstructs the [counts](task-overlap.json) from aggregate profiles. The second downloads the public definitions and review archive, then repeats the match. The last runs a separate SQL calculation in memory. It also tests the bounds by trying every pairing on tasks with up to eight passes. Omit `--online` from the last command to run the offline tests alone. No raw records are saved.
 
 ~~~sh

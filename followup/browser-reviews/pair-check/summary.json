@@ -1,0 +1,1076 @@
+{
+  "agreement": {
+    "Agent-E": {
+      "available_human_passes": 84,
+      "could_not_execute": 2,
+      "gpt4o": {
+        "agreement": 260,
+        "machine_missing": 1,
+        "machine_passes": 103,
+        "matched": 297
+      },
+      "o4": {
+        "agreement": 256,
+        "machine_missing": 1,
+        "machine_passes": 81,
+        "matched": 297
+      }
+    },
+    "Browser_Use": {
+      "available_human_passes": 90,
+      "could_not_execute": 1,
+      "gpt4o": {
+        "agreement": 248,
+        "machine_missing": 0,
+        "machine_passes": 117,
+        "matched": 299
+      },
+      "o4": {
+        "agreement": 267,
+        "machine_missing": 0,
+        "machine_passes": 78,
+        "matched": 299
+      }
+    },
+    "Claude_Computer_Use_3.5": {
+      "available_human_passes": 87,
+      "could_not_execute": 0,
+      "gpt4o": {
+        "agreement": 265,
+        "machine_missing": 0,
+        "machine_passes": 102,
+        "matched": 300
+      },
+      "o4": {
+        "agreement": 261,
+        "machine_missing": 0,
+        "machine_passes": 72,
+        "matched": 300
+      }
+    },
+    "Claude_Computer_Use_3.7": {
+      "available_human_passes": 169,
+      "could_not_execute": 7,
+      "gpt4o": {
+        "agreement": 234,
+        "machine_missing": 0,
+        "machine_passes": 176,
+        "matched": 293
+      },
+      "o4": {
+        "agreement": 240,
+        "machine_missing": 0,
+        "machine_passes": 142,
+        "matched": 293
+      }
+    },
+    "Operator": {
+      "available_human_passes": 184,
+      "could_not_execute": 10,
+      "gpt4o": {
+        "agreement": 238,
+        "machine_missing": 0,
+        "machine_passes": 212,
+        "matched": 290
+      },
+      "o4": {
+        "agreement": 241,
+        "machine_missing": 0,
+        "machine_passes": 175,
+        "matched": 290
+      }
+    },
+    "SeeAct": {
+      "available_human_passes": 92,
+      "could_not_execute": 0,
+      "gpt4o": {
+        "agreement": 254,
+        "machine_missing": 9,
+        "machine_passes": 119,
+        "matched": 291
+      },
+      "o4": {
+        "agreement": 247,
+        "machine_missing": 9,
+        "machine_passes": 90,
+        "matched": 291
+      }
+    }
+  },
+  "comparisons": {
+    "all": {
+      "first": {
+        "exact": "116/155",
+        "improved_vs_uniform": 8,
+        "percent": 74.8387,
+        "tasks": 116.0,
+        "worse_vs_uniform": 18
+      },
+      "last": {
+        "exact": "26/31",
+        "improved_vs_uniform": 22,
+        "percent": 83.871,
+        "tasks": 130.0,
+        "worse_vs_uniform": 4
+      },
+      "other_fold": {
+        "exact": "25/31",
+        "improved_vs_uniform": 17,
+        "percent": 80.6452,
+        "tasks": 125.0,
+        "worse_vs_uniform": 9
+      },
+      "tasks": 155,
+      "tie_break": {
+        "exact": "3671/4650",
+        "improved_vs_uniform": 7,
+        "percent": 78.9462,
+        "tasks": 122.3667,
+        "worse_vs_uniform": 1
+      },
+      "uniform": {
+        "exact": "599/775",
+        "improved_vs_uniform": 0,
+        "percent": 77.2903,
+        "tasks": 119.8,
+        "worse_vs_uniform": 0
+      },
+      "veto": {
+        "exact": "3491/4650",
+        "improved_vs_uniform": 7,
+        "percent": 75.0753,
+        "tasks": 116.3667,
+        "worse_vs_uniform": 7
+      }
+    },
+    "consensus": {
+      "first": {
+        "exact": "110/139",
+        "improved_vs_uniform": 8,
+        "percent": 79.1367,
+        "tasks": 110.0,
+        "worse_vs_uniform": 18
+      },
+      "last": {
+        "exact": "124/139",
+        "improved_vs_uniform": 22,
+        "percent": 89.2086,
+        "tasks": 124.0,
+        "worse_vs_uniform": 4
+      },
+      "other_fold": {
+        "exact": "119/139",
+        "improved_vs_uniform": 17,
+        "percent": 85.6115,
+        "tasks": 119.0,
+        "worse_vs_uniform": 9
+      },
+      "tasks": 139,
+      "tie_break": {
+        "exact": "3491/4170",
+        "improved_vs_uniform": 7,
+        "percent": 83.717,
+        "tasks": 116.3667,
+        "worse_vs_uniform": 1
+      },
+      "uniform": {
+        "exact": "569/695",
+        "improved_vs_uniform": 0,
+        "percent": 81.8705,
+        "tasks": 113.8,
+        "worse_vs_uniform": 0
+      },
+      "veto": {
+        "exact": "3491/4170",
+        "improved_vs_uniform": 7,
+        "percent": 83.717,
+        "tasks": 116.3667,
+        "worse_vs_uniform": 1
+      }
+    },
+    "fallback": {
+      "first": {
+        "exact": "3/8",
+        "improved_vs_uniform": 0,
+        "percent": 37.5,
+        "tasks": 6.0,
+        "worse_vs_uniform": 0
+      },
+      "last": {
+        "exact": "3/8",
+        "improved_vs_uniform": 0,
+        "percent": 37.5,
+        "tasks": 6.0,
+        "worse_vs_uniform": 0
+      },
+      "other_fold": {
+        "exact": "3/8",
+        "improved_vs_uniform": 0,
+        "percent": 37.5,
+        "tasks": 6.0,
+        "worse_vs_uniform": 0
+      },
+      "tasks": 16,
+      "tie_break": {
+        "exact": "3/8",
+        "improved_vs_uniform": 0,
+        "percent": 37.5,
+        "tasks": 6.0,
+        "worse_vs_uniform": 0
+      },
+      "uniform": {
+        "exact": "3/8",
+        "improved_vs_uniform": 0,
+        "percent": 37.5,
+        "tasks": 6.0,
+        "worse_vs_uniform": 0
+      },
+      "veto": {
+        "exact": "0",
+        "improved_vs_uniform": 0,
+        "percent": 0.0,
+        "tasks": 0.0,
+        "worse_vs_uniform": 6
+      }
+    }
+  },
+  "policies": {
+    "all_available_both": {
+      "agent_cells": 1770,
+      "all_tasks": {
+        "exact": "152/375",
+        "percent": 40.5333
+      },
+      "both_qualify": 137,
+      "disjoint_slots": 230,
+      "equal_pairs": {
+        "exact": "701/820",
+        "percent": 85.4878
+      },
+      "equal_tasks": {
+        "exact": "304/365",
+        "percent": 83.2877
+      },
+      "every_pair": 111,
+      "good_pairs": 701,
+      "human_yes": 172,
+      "lost_qualification": 9,
+      "machine_yes": 146,
+      "max_disjoint": 205,
+      "mean_surviving_tasks": "608/5",
+      "min_disjoint": 188,
+      "newly_qualified": 35,
+      "none_survive": 11,
+      "some_not_all": 24,
+      "some_pair": 135,
+      "tasks": 300,
+      "total_pairs": 820
+    },
+    "all_available_gpt4o": {
+      "agent_cells": 1770,
+      "all_tasks": {
+        "exact": "21/50",
+        "percent": 42.0
+      },
+      "both_qualify": 161,
+      "disjoint_slots": 338,
+      "equal_pairs": {
+        "exact": "453/631",
+        "percent": 71.7908
+      },
+      "equal_tasks": {
+        "exact": "21/34",
+        "percent": 61.7647
+      },
+      "every_pair": 103,
+      "good_pairs": 906,
+      "human_yes": 172,
+      "lost_qualification": 43,
+      "machine_yes": 204,
+      "max_disjoint": 250,
+      "mean_surviving_tasks": "126",
+      "min_disjoint": 214,
+      "newly_qualified": 11,
+      "none_survive": 50,
+      "some_not_all": 51,
+      "some_pair": 154,
+      "tasks": 300,
+      "total_pairs": 1262
+    },
+    "all_available_o4": {
+      "agent_cells": 1770,
+      "all_tasks": {
+        "exact": "3781/9000",
+        "percent": 42.0111
+      },
+      "both_qualify": 146,
+      "disjoint_slots": 259,
+      "equal_pairs": {
+        "exact": "728/895",
+        "percent": 81.3408
+      },
+      "equal_tasks": {
+        "exact": "3781/4950",
+        "percent": 76.3838
+      },
+      "every_pair": 113,
+      "good_pairs": 728,
+      "human_yes": 172,
+      "lost_qualification": 19,
+      "machine_yes": 165,
+      "max_disjoint": 216,
+      "mean_surviving_tasks": "3781/30",
+      "min_disjoint": 196,
+      "newly_qualified": 26,
+      "none_survive": 23,
+      "some_not_all": 29,
+      "some_pair": 142,
+      "tasks": 300,
+      "total_pairs": 895
+    },
+    "all_common_both": {
+      "agent_cells": 1770,
+      "all_tasks": {
+        "exact": "152/375",
+        "percent": 40.5333
+      },
+      "both_qualify": 137,
+      "disjoint_slots": 230,
+      "equal_pairs": {
+        "exact": "701/820",
+        "percent": 85.4878
+      },
+      "equal_tasks": {
+        "exact": "304/365",
+        "percent": 83.2877
+      },
+      "every_pair": 111,
+      "good_pairs": 701,
+      "human_yes": 172,
+      "lost_qualification": 9,
+      "machine_yes": 146,
+      "max_disjoint": 205,
+      "mean_surviving_tasks": "608/5",
+      "min_disjoint": 188,
+      "newly_qualified": 35,
+      "none_survive": 11,
+      "some_not_all": 24,
+      "some_pair": 135,
+      "tasks": 300,
+      "total_pairs": 820
+    },
+    "all_common_gpt4o": {
+      "agent_cells": 1770,
+      "all_tasks": {
+        "exact": "21/50",
+        "percent": 42.0
+      },
+      "both_qualify": 161,
+      "disjoint_slots": 338,
+      "equal_pairs": {
+        "exact": "453/631",
+        "percent": 71.7908
+      },
+      "equal_tasks": {
+        "exact": "21/34",
+        "percent": 61.7647
+      },
+      "every_pair": 103,
+      "good_pairs": 906,
+      "human_yes": 172,
+      "lost_qualification": 43,
+      "machine_yes": 204,
+      "max_disjoint": 250,
+      "mean_surviving_tasks": "126",
+      "min_disjoint": 214,
+      "newly_qualified": 11,
+      "none_survive": 50,
+      "some_not_all": 51,
+      "some_pair": 154,
+      "tasks": 300,
+      "total_pairs": 1262
+    },
+    "all_common_o4": {
+      "agent_cells": 1770,
+      "all_tasks": {
+        "exact": "3781/9000",
+        "percent": 42.0111
+      },
+      "both_qualify": 146,
+      "disjoint_slots": 259,
+      "equal_pairs": {
+        "exact": "728/895",
+        "percent": 81.3408
+      },
+      "equal_tasks": {
+        "exact": "3781/4950",
+        "percent": 76.3838
+      },
+      "every_pair": 113,
+      "good_pairs": 728,
+      "human_yes": 172,
+      "lost_qualification": 19,
+      "machine_yes": 165,
+      "max_disjoint": 216,
+      "mean_surviving_tasks": "3781/30",
+      "min_disjoint": 196,
+      "newly_qualified": 26,
+      "none_survive": 23,
+      "some_not_all": 29,
+      "some_pair": 142,
+      "tasks": 300,
+      "total_pairs": 895
+    },
+    "complete_both": {
+      "agent_cells": 1626,
+      "all_tasks": {
+        "exact": "3491/8130",
+        "percent": 42.9397
+      },
+      "both_qualify": 130,
+      "disjoint_slots": 221,
+      "equal_pairs": {
+        "exact": "685/791",
+        "percent": 86.5992
+      },
+      "equal_tasks": {
+        "exact": "3491/4170",
+        "percent": 83.717
+      },
+      "every_pair": 107,
+      "good_pairs": 685,
+      "human_yes": 162,
+      "lost_qualification": 9,
+      "machine_yes": 139,
+      "max_disjoint": 197,
+      "mean_surviving_tasks": "3491/30",
+      "min_disjoint": 183,
+      "newly_qualified": 32,
+      "none_survive": 11,
+      "some_not_all": 21,
+      "some_pair": 128,
+      "tasks": 271,
+      "total_pairs": 791
+    },
+    "complete_gpt4o": {
+      "agent_cells": 1626,
+      "all_tasks": {
+        "exact": "1769/4065",
+        "percent": 43.5178
+      },
+      "both_qualify": 151,
+      "disjoint_slots": 322,
+      "equal_pairs": {
+        "exact": "883/1216",
+        "percent": 72.6151
+      },
+      "equal_tasks": {
+        "exact": "1769/2865",
+        "percent": 61.7452
+      },
+      "every_pair": 96,
+      "good_pairs": 883,
+      "human_yes": 162,
+      "lost_qualification": 40,
+      "machine_yes": 191,
+      "max_disjoint": 239,
+      "mean_surviving_tasks": "1769/15",
+      "min_disjoint": 206,
+      "newly_qualified": 11,
+      "none_survive": 47,
+      "some_not_all": 48,
+      "some_pair": 144,
+      "tasks": 271,
+      "total_pairs": 1216
+    },
+    "complete_o4": {
+      "agent_cells": 1626,
+      "all_tasks": {
+        "exact": "599/1355",
+        "percent": 44.2066
+      },
+      "both_qualify": 137,
+      "disjoint_slots": 247,
+      "equal_pairs": {
+        "exact": "237/287",
+        "percent": 82.5784
+      },
+      "equal_tasks": {
+        "exact": "599/775",
+        "percent": 77.2903
+      },
+      "every_pair": 108,
+      "good_pairs": 711,
+      "human_yes": 162,
+      "lost_qualification": 18,
+      "machine_yes": 155,
+      "max_disjoint": 207,
+      "mean_surviving_tasks": "599/5",
+      "min_disjoint": 190,
+      "newly_qualified": 25,
+      "none_survive": 21,
+      "some_not_all": 26,
+      "some_pair": 134,
+      "tasks": 271,
+      "total_pairs": 861
+    },
+    "omit_Agent-E_both": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "679/1626",
+        "percent": 41.7589
+      },
+      "both_qualify": 124,
+      "disjoint_slots": 186,
+      "equal_pairs": {
+        "exact": "501/574",
+        "percent": 87.2822
+      },
+      "equal_tasks": {
+        "exact": "679/786",
+        "percent": 86.3868
+      },
+      "every_pair": 107,
+      "good_pairs": 501,
+      "human_yes": 154,
+      "lost_qualification": 7,
+      "machine_yes": 131,
+      "max_disjoint": 169,
+      "mean_surviving_tasks": "679/6",
+      "min_disjoint": 158,
+      "newly_qualified": 30,
+      "none_survive": 9,
+      "some_not_all": 15,
+      "some_pair": 122,
+      "tasks": 271,
+      "total_pairs": 574
+    },
+    "omit_Agent-E_gpt4o": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "1153/2710",
+        "percent": 42.5461
+      },
+      "both_qualify": 142,
+      "disjoint_slots": 274,
+      "equal_pairs": {
+        "exact": "19/26",
+        "percent": 73.0769
+      },
+      "equal_tasks": {
+        "exact": "1153/1810",
+        "percent": 63.7017
+      },
+      "every_pair": 99,
+      "good_pairs": 646,
+      "human_yes": 154,
+      "lost_qualification": 39,
+      "machine_yes": 181,
+      "max_disjoint": 204,
+      "mean_surviving_tasks": "1153/10",
+      "min_disjoint": 177,
+      "newly_qualified": 12,
+      "none_survive": 43,
+      "some_not_all": 39,
+      "some_pair": 138,
+      "tasks": 271,
+      "total_pairs": 884
+    },
+    "omit_Agent-E_o4": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "1167/2710",
+        "percent": 43.0627
+      },
+      "both_qualify": 131,
+      "disjoint_slots": 204,
+      "equal_pairs": {
+        "exact": "131/155",
+        "percent": 84.5161
+      },
+      "equal_tasks": {
+        "exact": "389/480",
+        "percent": 81.0417
+      },
+      "every_pair": 108,
+      "good_pairs": 524,
+      "human_yes": 154,
+      "lost_qualification": 13,
+      "machine_yes": 144,
+      "max_disjoint": 178,
+      "mean_surviving_tasks": "1167/10",
+      "min_disjoint": 164,
+      "newly_qualified": 23,
+      "none_survive": 16,
+      "some_not_all": 20,
+      "some_pair": 128,
+      "tasks": 271,
+      "total_pairs": 620
+    },
+    "omit_Browser_Use_both": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "1149/2710",
+        "percent": 42.3985
+      },
+      "both_qualify": 127,
+      "disjoint_slots": 188,
+      "equal_pairs": {
+        "exact": "477/556",
+        "percent": 85.7914
+      },
+      "equal_tasks": {
+        "exact": "1149/1360",
+        "percent": 84.4853
+      },
+      "every_pair": 108,
+      "good_pairs": 477,
+      "human_yes": 158,
+      "lost_qualification": 9,
+      "machine_yes": 136,
+      "max_disjoint": 167,
+      "mean_surviving_tasks": "1149/10",
+      "min_disjoint": 155,
+      "newly_qualified": 31,
+      "none_survive": 11,
+      "some_not_all": 17,
+      "some_pair": 125,
+      "tasks": 271,
+      "total_pairs": 556
+    },
+    "omit_Browser_Use_gpt4o": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "604/1355",
+        "percent": 44.5756
+      },
+      "both_qualify": 146,
+      "disjoint_slots": 267,
+      "equal_pairs": {
+        "exact": "620/833",
+        "percent": 74.4298
+      },
+      "equal_tasks": {
+        "exact": "604/915",
+        "percent": 66.0109
+      },
+      "every_pair": 106,
+      "good_pairs": 620,
+      "human_yes": 158,
+      "lost_qualification": 37,
+      "machine_yes": 183,
+      "max_disjoint": 202,
+      "mean_surviving_tasks": "604/5",
+      "min_disjoint": 179,
+      "newly_qualified": 12,
+      "none_survive": 42,
+      "some_not_all": 35,
+      "some_pair": 141,
+      "tasks": 271,
+      "total_pairs": 833
+    },
+    "omit_Browser_Use_o4": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "1179/2710",
+        "percent": 43.5055
+      },
+      "both_qualify": 133,
+      "disjoint_slots": 207,
+      "equal_pairs": {
+        "exact": "17/21",
+        "percent": 80.9524
+      },
+      "equal_tasks": {
+        "exact": "1179/1510",
+        "percent": 78.0795
+      },
+      "every_pair": 109,
+      "good_pairs": 493,
+      "human_yes": 158,
+      "lost_qualification": 18,
+      "machine_yes": 151,
+      "max_disjoint": 173,
+      "mean_surviving_tasks": "1179/10",
+      "min_disjoint": 157,
+      "newly_qualified": 25,
+      "none_survive": 20,
+      "some_not_all": 22,
+      "some_pair": 131,
+      "tasks": 271,
+      "total_pairs": 609
+    },
+    "omit_Claude_Computer_Use_3.5_both": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "1139/2710",
+        "percent": 42.0295
+      },
+      "both_qualify": 126,
+      "disjoint_slots": 187,
+      "equal_pairs": {
+        "exact": "501/575",
+        "percent": 87.1304
+      },
+      "equal_tasks": {
+        "exact": "1139/1350",
+        "percent": 84.3704
+      },
+      "every_pair": 107,
+      "good_pairs": 501,
+      "human_yes": 157,
+      "lost_qualification": 9,
+      "machine_yes": 135,
+      "max_disjoint": 169,
+      "mean_surviving_tasks": "1139/10",
+      "min_disjoint": 156,
+      "newly_qualified": 31,
+      "none_survive": 11,
+      "some_not_all": 17,
+      "some_pair": 124,
+      "tasks": 271,
+      "total_pairs": 575
+    },
+    "omit_Claude_Computer_Use_3.5_gpt4o": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "685/1626",
+        "percent": 42.1279
+      },
+      "both_qualify": 144,
+      "disjoint_slots": 273,
+      "equal_pairs": {
+        "exact": "638/887",
+        "percent": 71.9278
+      },
+      "equal_tasks": {
+        "exact": "137/222",
+        "percent": 61.7117
+      },
+      "every_pair": 98,
+      "good_pairs": 638,
+      "human_yes": 157,
+      "lost_qualification": 41,
+      "machine_yes": 185,
+      "max_disjoint": 200,
+      "mean_surviving_tasks": "685/6",
+      "min_disjoint": 173,
+      "newly_qualified": 13,
+      "none_survive": 48,
+      "some_not_all": 39,
+      "some_pair": 137,
+      "tasks": 271,
+      "total_pairs": 887
+    },
+    "omit_Claude_Computer_Use_3.5_o4": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "586/1355",
+        "percent": 43.2472
+      },
+      "both_qualify": 133,
+      "disjoint_slots": 209,
+      "equal_pairs": {
+        "exact": "518/625",
+        "percent": 82.88
+      },
+      "equal_tasks": {
+        "exact": "293/375",
+        "percent": 78.1333
+      },
+      "every_pair": 109,
+      "good_pairs": 518,
+      "human_yes": 157,
+      "lost_qualification": 17,
+      "machine_yes": 150,
+      "max_disjoint": 176,
+      "mean_surviving_tasks": "586/5",
+      "min_disjoint": 161,
+      "newly_qualified": 24,
+      "none_survive": 20,
+      "some_not_all": 21,
+      "some_pair": 130,
+      "tasks": 271,
+      "total_pairs": 625
+    },
+    "omit_Claude_Computer_Use_3.7_both": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "1391/4065",
+        "percent": 34.2189
+      },
+      "both_qualify": 107,
+      "disjoint_slots": 158,
+      "equal_pairs": {
+        "exact": "397/468",
+        "percent": 84.8291
+      },
+      "equal_tasks": {
+        "exact": "1391/1725",
+        "percent": 80.6377
+      },
+      "every_pair": 87,
+      "good_pairs": 397,
+      "human_yes": 136,
+      "lost_qualification": 8,
+      "machine_yes": 115,
+      "max_disjoint": 139,
+      "mean_surviving_tasks": "1391/15",
+      "min_disjoint": 127,
+      "newly_qualified": 29,
+      "none_survive": 13,
+      "some_not_all": 15,
+      "some_pair": 102,
+      "tasks": 271,
+      "total_pairs": 468
+    },
+    "omit_Claude_Computer_Use_3.7_gpt4o": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "311/813",
+        "percent": 38.2534
+      },
+      "both_qualify": 129,
+      "disjoint_slots": 241,
+      "equal_pairs": {
+        "exact": "516/725",
+        "percent": 71.1724
+      },
+      "equal_tasks": {
+        "exact": "311/501",
+        "percent": 62.0758
+      },
+      "every_pair": 90,
+      "good_pairs": 516,
+      "human_yes": 136,
+      "lost_qualification": 38,
+      "machine_yes": 167,
+      "max_disjoint": 176,
+      "mean_surviving_tasks": "311/3",
+      "min_disjoint": 153,
+      "newly_qualified": 7,
+      "none_survive": 43,
+      "some_not_all": 34,
+      "some_pair": 124,
+      "tasks": 271,
+      "total_pairs": 725
+    },
+    "omit_Claude_Computer_Use_3.7_o4": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "2759/8130",
+        "percent": 33.936
+      },
+      "both_qualify": 109,
+      "disjoint_slots": 169,
+      "equal_pairs": {
+        "exact": "407/509",
+        "percent": 79.9607
+      },
+      "equal_tasks": {
+        "exact": "2759/3660",
+        "percent": 75.3825
+      },
+      "every_pair": 84,
+      "good_pairs": 407,
+      "human_yes": 136,
+      "lost_qualification": 13,
+      "machine_yes": 122,
+      "max_disjoint": 141,
+      "mean_surviving_tasks": "2759/30",
+      "min_disjoint": 126,
+      "newly_qualified": 27,
+      "none_survive": 18,
+      "some_not_all": 20,
+      "some_pair": 104,
+      "tasks": 271,
+      "total_pairs": 509
+    },
+    "omit_Operator_both": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "2693/8130",
+        "percent": 33.1242
+      },
+      "both_qualify": 103,
+      "disjoint_slots": 149,
+      "equal_pairs": {
+        "exact": "382/445",
+        "percent": 85.8427
+      },
+      "equal_tasks": {
+        "exact": "2693/3210",
+        "percent": 83.8941
+      },
+      "every_pair": 83,
+      "good_pairs": 382,
+      "human_yes": 133,
+      "lost_qualification": 4,
+      "machine_yes": 107,
+      "max_disjoint": 134,
+      "mean_surviving_tasks": "2693/30",
+      "min_disjoint": 123,
+      "newly_qualified": 30,
+      "none_survive": 8,
+      "some_not_all": 16,
+      "some_pair": 99,
+      "tasks": 271,
+      "total_pairs": 445
+    },
+    "omit_Operator_gpt4o": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "187/542",
+        "percent": 34.5018
+      },
+      "both_qualify": 120,
+      "disjoint_slots": 228,
+      "equal_pairs": {
+        "exact": "505/704",
+        "percent": 71.733
+      },
+      "equal_tasks": {
+        "exact": "11/18",
+        "percent": 61.1111
+      },
+      "every_pair": 79,
+      "good_pairs": 505,
+      "human_yes": 133,
+      "lost_qualification": 33,
+      "machine_yes": 153,
+      "max_disjoint": 167,
+      "mean_surviving_tasks": "187/2",
+      "min_disjoint": 145,
+      "newly_qualified": 13,
+      "none_survive": 40,
+      "some_not_all": 34,
+      "some_pair": 113,
+      "tasks": 271,
+      "total_pairs": 704
+    },
+    "omit_Operator_o4": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "551/1626",
+        "percent": 33.8868
+      },
+      "both_qualify": 108,
+      "disjoint_slots": 160,
+      "equal_pairs": {
+        "exact": "40/49",
+        "percent": 81.6327
+      },
+      "equal_tasks": {
+        "exact": "29/36",
+        "percent": 80.5556
+      },
+      "every_pair": 83,
+      "good_pairs": 400,
+      "human_yes": 133,
+      "lost_qualification": 6,
+      "machine_yes": 114,
+      "max_disjoint": 138,
+      "mean_surviving_tasks": "551/6",
+      "min_disjoint": 126,
+      "newly_qualified": 25,
+      "none_survive": 11,
+      "some_not_all": 20,
+      "some_pair": 103,
+      "tasks": 271,
+      "total_pairs": 490
+    },
+    "omit_SeeAct_both": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "1706/4065",
+        "percent": 41.968
+      },
+      "both_qualify": 125,
+      "disjoint_slots": 186,
+      "equal_pairs": {
+        "exact": "241/273",
+        "percent": 88.2784
+      },
+      "equal_tasks": {
+        "exact": "853/1005",
+        "percent": 84.8756
+      },
+      "every_pair": 107,
+      "good_pairs": 482,
+      "human_yes": 158,
+      "lost_qualification": 9,
+      "machine_yes": 134,
+      "max_disjoint": 166,
+      "mean_surviving_tasks": "1706/15",
+      "min_disjoint": 158,
+      "newly_qualified": 33,
+      "none_survive": 12,
+      "some_not_all": 15,
+      "some_pair": 122,
+      "tasks": 271,
+      "total_pairs": 546
+    },
+    "omit_SeeAct_gpt4o": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "709/1626",
+        "percent": 43.6039
+      },
+      "both_qualify": 144,
+      "disjoint_slots": 267,
+      "equal_pairs": {
+        "exact": "607/831",
+        "percent": 73.0445
+      },
+      "equal_tasks": {
+        "exact": "709/1086",
+        "percent": 65.2855
+      },
+      "every_pair": 101,
+      "good_pairs": 607,
+      "human_yes": 158,
+      "lost_qualification": 37,
+      "machine_yes": 181,
+      "max_disjoint": 203,
+      "mean_surviving_tasks": "709/6",
+      "min_disjoint": 180,
+      "newly_qualified": 14,
+      "none_survive": 42,
+      "some_not_all": 38,
+      "some_pair": 139,
+      "tasks": 271,
+      "total_pairs": 831
+    },
+    "omit_SeeAct_o4": {
+      "agent_cells": 1355,
+      "all_tasks": {
+        "exact": "586/1355",
+        "percent": 43.2472
+      },
+      "both_qualify": 130,
+      "disjoint_slots": 201,
+      "equal_pairs": {
+        "exact": "502/591",
+        "percent": 84.9408
+      },
+      "equal_tasks": {
+        "exact": "586/735",
+        "percent": 79.7279
+      },
+      "every_pair": 108,
+      "good_pairs": 502,
+      "human_yes": 158,
+      "lost_qualification": 17,
+      "machine_yes": 147,
+      "max_disjoint": 174,
+      "mean_surviving_tasks": "586/5",
+      "min_disjoint": 161,
+      "newly_qualified": 28,
+      "none_survive": 19,
+      "some_not_all": 20,
+      "some_pair": 128,
+      "tasks": 271,
+      "total_pairs": 591
+    }
+  }
+}

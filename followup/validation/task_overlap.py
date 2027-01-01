@@ -20,6 +20,21 @@ BASE = {
 GROUPS = ("same_rubrics", "other_rubrics", "unmatched")
 RESULT = HERE / "task-overlap.json"
 
+# Fix the label as well as the profile. Pooled counts alone survive a whole-group
+# swap. These are local integrity checks. Only the online join tests membership.
+LABELED_PINS = {
+    "other_rubrics": "54b719df967dee701c131e1413a80422594aa475d4d60364ff01ee19f7924793",
+    "same_instruction_and_sites": "967110e495fe4b36342e0b39d0d2a41d71a0e66a076cf5a1c2174814b4ff6ff2",
+    "same_rubrics": "03084047c4821d55e3c9e91129d6746bc349841aaabf14b1a091aa7c8a828ca9",
+    "unmatched": "67a00bf9861a2f3b9ea389a4f246d295d6ac8ea5b33939046747f74a274de364"
+}
+
+
+def verify_label(name, part):
+    payload = json.dumps([name, part], sort_keys=True, separators=(",", ":"), allow_nan=False)
+    check.require(hashlib.sha256(payload.encode()).hexdigest() == LABELED_PINS.get(name),
+                  "labeled stratum differs from pinned release")
+
 
 def extract(item, release):
     task, intent, sites = item["task_id"], item["intent"], item["sites"]
@@ -166,6 +181,8 @@ def verify(result):
     check.require(pooled(GROUPS[:2]) == matched["profiles"], "overlap totals")
     for field in ("review_rows", "pairs_with_different_aliases", "retained_with_different_aliases"):
         check.require(sum(strata[g][field] for g in GROUPS[:2]) == matched[field], "subset mismatch")
+    for name, part in strata.items():
+        verify_label(name, part)
 
 
 def main():

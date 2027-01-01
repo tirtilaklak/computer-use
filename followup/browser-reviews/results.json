@@ -1,0 +1,816 @@
+{
+  "after_rejection": {
+    "high": {
+      "panels": {
+        "agree": 2,
+        "disagree": 4,
+        "split": 2
+      },
+      "records": {
+        "agree": 6,
+        "disagree": 11
+      }
+    },
+    "low": {
+      "panels": {
+        "disagree": 1,
+        "split": 5
+      },
+      "records": {
+        "agree": 5,
+        "disagree": 7
+      }
+    }
+  },
+  "agreements": {
+    "binary": {
+      "agree": 75,
+      "disagree_all_sizes": 29
+    },
+    "exactly_two": 103,
+    "outcome": {
+      "agree": 82,
+      "disagree_all_sizes": 22
+    },
+    "score": {
+      "agree": 71,
+      "disagree_all_sizes": 33
+    }
+  },
+  "counts": {
+    "annotations": 215,
+    "informed_absent": 10,
+    "runs": 106
+  },
+  "frequencies": {
+    "uv_pass": {
+      "binary": [
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          2,
+          10
+        ]
+      ],
+      "outcome": [
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          11
+        ]
+      ],
+      "score": [
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          5
+        ],
+        [
+          2,
+          2,
+          8
+        ]
+      ]
+    },
+    "uv_pass_high": {
+      "binary": [
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          2,
+          9
+        ]
+      ],
+      "outcome": [
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          10
+        ]
+      ],
+      "score": [
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          4
+        ],
+        [
+          2,
+          2,
+          8
+        ]
+      ]
+    },
+    "uv_pass_perfect": {
+      "binary": [
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          7
+        ]
+      ],
+      "outcome": [
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          7
+        ]
+      ],
+      "score": [
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          2,
+          6
+        ]
+      ]
+    },
+    "uv_reject_high": {
+      "binary": [
+        [
+          2,
+          0,
+          9
+        ],
+        [
+          2,
+          1,
+          9
+        ],
+        [
+          2,
+          2,
+          7
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          3,
+          1
+        ]
+      ],
+      "outcome": [
+        [
+          2,
+          0,
+          9
+        ],
+        [
+          2,
+          1,
+          7
+        ],
+        [
+          2,
+          2,
+          9
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          3,
+          1
+        ]
+      ],
+      "score": [
+        [
+          2,
+          0,
+          9
+        ],
+        [
+          2,
+          1,
+          8
+        ],
+        [
+          2,
+          2,
+          8
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          3,
+          1
+        ]
+      ]
+    },
+    "uv_reject_low": {
+      "binary": [
+        [
+          2,
+          0,
+          43
+        ],
+        [
+          2,
+          1,
+          14
+        ],
+        [
+          2,
+          2,
+          6
+        ],
+        [
+          3,
+          1,
+          1
+        ]
+      ],
+      "outcome": [
+        [
+          2,
+          0,
+          43
+        ],
+        [
+          2,
+          1,
+          12
+        ],
+        [
+          2,
+          2,
+          8
+        ],
+        [
+          3,
+          1,
+          1
+        ]
+      ],
+      "score": [
+        [
+          2,
+          0,
+          44
+        ],
+        [
+          2,
+          1,
+          13
+        ],
+        [
+          2,
+          2,
+          6
+        ],
+        [
+          3,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "high_reviews": 56,
+  "policy": {
+    "sampling_binary": {
+      "match_reviews": {
+        "at_least_target": "15090760/589559541",
+        "expected": "1151/264",
+        "mean": 4.359848,
+        "tail": 0.02559667
+      },
+      "runs_only": {
+        "at_least_target": "340772255/17490266383",
+        "expected": "54/13",
+        "mean": 4.153846,
+        "tail": 0.01948354
+      }
+    },
+    "sampling_score": {
+      "match_reviews": {
+        "at_least_target": "1823555/179106696",
+        "expected": "613/132",
+        "mean": 4.643939,
+        "tail": 0.01018139
+      },
+      "runs_only": {
+        "at_least_target": "135485295/17490266383",
+        "expected": "405/91",
+        "mean": 4.450549,
+        "tail": 0.00774633
+      }
+    },
+    "uv_pass": {
+      "binary": {
+        "all_pass": 10,
+        "extra_checks_if_first_passes": "23/2",
+        "mean_withdrawn": "3/2",
+        "mean_work_if_first_passes": "53/2",
+        "one_mean": "23/2",
+        "one_range": [
+          10,
+          13
+        ],
+        "reference_wilson_95": [
+          0.41714,
+          0.84824
+        ],
+        "tasks": 15,
+        "two_mean": "10",
+        "two_range": [
+          10,
+          10
+        ]
+      },
+      "outcome": {
+        "all_pass": 11,
+        "extra_checks_if_first_passes": "12",
+        "mean_withdrawn": "1",
+        "mean_work_if_first_passes": "27",
+        "one_mean": "12",
+        "one_range": [
+          11,
+          13
+        ],
+        "reference_wilson_95": [
+          0.4805,
+          0.89103
+        ],
+        "tasks": 15,
+        "two_mean": "11",
+        "two_range": [
+          11,
+          11
+        ]
+      },
+      "score": {
+        "all_pass": 8,
+        "extra_checks_if_first_passes": "21/2",
+        "mean_withdrawn": "5/2",
+        "mean_work_if_first_passes": "51/2",
+        "one_mean": "21/2",
+        "one_range": [
+          8,
+          13
+        ],
+        "reference_wilson_95": [
+          0.30117,
+          0.7519
+        ],
+        "tasks": 15,
+        "two_mean": "8",
+        "two_range": [
+          8,
+          8
+        ]
+      }
+    },
+    "uv_pass_high": {
+      "binary": {
+        "all_pass": 9,
+        "extra_checks_if_first_passes": "21/2",
+        "mean_withdrawn": "3/2",
+        "mean_work_if_first_passes": "49/2",
+        "one_mean": "21/2",
+        "one_range": [
+          9,
+          12
+        ],
+        "tasks": 14,
+        "two_mean": "9",
+        "two_range": [
+          9,
+          9
+        ]
+      },
+      "outcome": {
+        "all_pass": 10,
+        "extra_checks_if_first_passes": "11",
+        "mean_withdrawn": "1",
+        "mean_work_if_first_passes": "25",
+        "one_mean": "11",
+        "one_range": [
+          10,
+          12
+        ],
+        "tasks": 14,
+        "two_mean": "10",
+        "two_range": [
+          10,
+          10
+        ]
+      },
+      "score": {
+        "all_pass": 8,
+        "extra_checks_if_first_passes": "10",
+        "mean_withdrawn": "2",
+        "mean_work_if_first_passes": "24",
+        "one_mean": "10",
+        "one_range": [
+          8,
+          12
+        ],
+        "tasks": 14,
+        "two_mean": "8",
+        "two_range": [
+          8,
+          8
+        ]
+      }
+    },
+    "uv_pass_perfect": {
+      "binary": {
+        "all_pass": 7,
+        "extra_checks_if_first_passes": "8",
+        "mean_withdrawn": "1",
+        "mean_work_if_first_passes": "18",
+        "one_mean": "8",
+        "one_range": [
+          7,
+          9
+        ],
+        "tasks": 10,
+        "two_mean": "7",
+        "two_range": [
+          7,
+          7
+        ]
+      },
+      "outcome": {
+        "all_pass": 7,
+        "extra_checks_if_first_passes": "8",
+        "mean_withdrawn": "1",
+        "mean_work_if_first_passes": "18",
+        "one_mean": "8",
+        "one_range": [
+          7,
+          9
+        ],
+        "tasks": 10,
+        "two_mean": "7",
+        "two_range": [
+          7,
+          7
+        ]
+      },
+      "score": {
+        "all_pass": 6,
+        "extra_checks_if_first_passes": "15/2",
+        "mean_withdrawn": "3/2",
+        "mean_work_if_first_passes": "35/2",
+        "one_mean": "15/2",
+        "one_range": [
+          6,
+          9
+        ],
+        "tasks": 10,
+        "two_mean": "6",
+        "two_range": [
+          6,
+          6
+        ]
+      }
+    },
+    "uv_reject_high": {
+      "binary": {
+        "all_pass": 8,
+        "extra_checks_if_first_passes": "25/2",
+        "mean_withdrawn": "9/2",
+        "mean_work_if_first_passes": "79/2",
+        "one_mean": "25/2",
+        "one_range": [
+          8,
+          17
+        ],
+        "reference_wilson_95": [
+          0.15853,
+          0.48481
+        ],
+        "tasks": 27,
+        "two_mean": "8",
+        "two_range": [
+          8,
+          8
+        ]
+      },
+      "outcome": {
+        "all_pass": 10,
+        "extra_checks_if_first_passes": "27/2",
+        "mean_withdrawn": "7/2",
+        "mean_work_if_first_passes": "81/2",
+        "one_mean": "27/2",
+        "one_range": [
+          10,
+          17
+        ],
+        "reference_wilson_95": [
+          0.21533,
+          0.55771
+        ],
+        "tasks": 27,
+        "two_mean": "10",
+        "two_range": [
+          10,
+          10
+        ]
+      },
+      "score": {
+        "all_pass": 9,
+        "extra_checks_if_first_passes": "13",
+        "mean_withdrawn": "4",
+        "mean_work_if_first_passes": "40",
+        "one_mean": "13",
+        "one_range": [
+          9,
+          17
+        ],
+        "reference_wilson_95": [
+          0.18643,
+          0.52175
+        ],
+        "tasks": 27,
+        "two_mean": "9",
+        "two_range": [
+          9,
+          9
+        ]
+      }
+    },
+    "uv_reject_low": {
+      "binary": {
+        "all_pass": 6,
+        "extra_checks_if_first_passes": "40/3",
+        "mean_withdrawn": "22/3",
+        "mean_work_if_first_passes": "232/3",
+        "one_mean": "40/3",
+        "one_range": [
+          6,
+          21
+        ],
+        "reference_wilson_95": [
+          0.04368,
+          0.18983
+        ],
+        "tasks": 64,
+        "two_mean": "6",
+        "two_range": [
+          6,
+          6
+        ]
+      },
+      "outcome": {
+        "all_pass": 8,
+        "extra_checks_if_first_passes": "43/3",
+        "mean_withdrawn": "19/3",
+        "mean_work_if_first_passes": "235/3",
+        "one_mean": "43/3",
+        "one_range": [
+          8,
+          21
+        ],
+        "reference_wilson_95": [
+          0.06472,
+          0.22775
+        ],
+        "tasks": 64,
+        "two_mean": "8",
+        "two_range": [
+          8,
+          8
+        ]
+      },
+      "score": {
+        "all_pass": 6,
+        "extra_checks_if_first_passes": "77/6",
+        "mean_withdrawn": "41/6",
+        "mean_work_if_first_passes": "461/6",
+        "one_mean": "77/6",
+        "one_range": [
+          6,
+          20
+        ],
+        "reference_wilson_95": [
+          0.04368,
+          0.18983
+        ],
+        "tasks": 64,
+        "two_mean": "6",
+        "two_range": [
+          6,
+          6
+        ]
+      }
+    }
+  },
+  "sensitivity": {
+    "exactly_two_readers": {
+      "high_binary": 7,
+      "high_outcome": 9,
+      "high_runs": 25,
+      "high_score": 8,
+      "low_binary": 6,
+      "low_outcome": 8,
+      "low_runs": 63,
+      "low_score": 6,
+      "pass_binary": 10,
+      "pass_outcome": 11,
+      "pass_outcome_minus_binary": 1,
+      "pass_runs": 15,
+      "pass_score": 8
+    },
+    "reviewer_codes": 6,
+    "site_count": 70,
+    "without_one_reviewer": {
+      "high_binary": [
+        3,
+        7
+      ],
+      "high_outcome": [
+        5,
+        7
+      ],
+      "high_runs": [
+        16,
+        20
+      ],
+      "high_score": [
+        5,
+        7
+      ],
+      "low_binary": [
+        2,
+        6
+      ],
+      "low_outcome": [
+        3,
+        7
+      ],
+      "low_runs": [
+        40,
+        44
+      ],
+      "low_score": [
+        2,
+        6
+      ],
+      "pass_binary": [
+        6,
+        8
+      ],
+      "pass_outcome": [
+        7,
+        8
+      ],
+      "pass_outcome_minus_binary": [
+        0,
+        1
+      ],
+      "pass_runs": [
+        9,
+        12
+      ],
+      "pass_score": [
+        5,
+        6
+      ]
+    },
+    "without_one_site": {
+      "high_binary": [
+        6,
+        8
+      ],
+      "high_outcome": [
+        8,
+        10
+      ],
+      "high_runs": [
+        25,
+        27
+      ],
+      "high_score": [
+        7,
+        9
+      ],
+      "low_binary": [
+        5,
+        6
+      ],
+      "low_outcome": [
+        7,
+        8
+      ],
+      "low_runs": [
+        61,
+        64
+      ],
+      "low_score": [
+        5,
+        6
+      ],
+      "pass_binary": [
+        9,
+        10
+      ],
+      "pass_outcome": [
+        10,
+        11
+      ],
+      "pass_outcome_minus_binary": [
+        0,
+        1
+      ],
+      "pass_runs": [
+        13,
+        15
+      ],
+      "pass_score": [
+        7,
+        8
+      ]
+    }
+  }
+}
