@@ -4,7 +4,13 @@
 
 [NIH contributors to the paper](CREDITS.md)
 
-**[Field study for browser curators](https://sciencetostartup.com/research/tools/field-review/curator/)** If you select or review browser-agent recordings, work through eight real WebArena-Pro lists. Each list allows 30 seconds. Adults can take part once if eligible. [Plan](followup/field/plan.md) · [What earlier reviewers checked](followup/field/README.md) · [Independent reproduction](https://sciencetostartup.com/research/tools/field-review/replicate/)
+**[Field study for browser curators](https://sciencetostartup.com/research/tools/field-review/curator/)** If you’ve selected or reviewed browser-agent recordings for a dataset, evaluation or class, try eight real WebArena-Pro lists. You have 30 seconds per list. Check [eligibility](followup/field/plan.md#eligibility-and-independence) before opening the source files or trying the other exercises. Anyone who has seen the key or taken a related pilot is ineligible.
+
+Independent adults can choose one field study and take part once, without help. The study is unpaid. You can see your summary without sharing your answers. Entries close at 00:00 UTC on 1 February 2027. If you share, save your private code to [withdraw](https://sciencetostartup.com/research/tools/field-review/withdraw/) before 00:00 UTC on 8 February 2027.
+
+**For independent labs** · [Compare two full hours of curation](https://sciencetostartup.com/research/tools/field-review/replicate/#curator-lab) with eight curators, or [reproduce the archived counts](followup/replay/) before reading our results. The short volunteer study measures choices under a time limit. The full-hour comparison counts the teaching examples that independent judges accept per hour. [What earlier reviewers checked](followup/field/README.md) · [Independent reproduction](https://sciencetostartup.com/research/tools/field-review/replicate/)
+
+**[How far do earlier human reviews carry over?](followup/validation/)** The instructions and sites matched on 107 tasks across two releases. The ordered rubric text matched on 26 of those tasks. On seven of those tasks, every one of the 11 possible pairs retained both passes under the archived human grades. The earlier reviews cover earlier recordings.
 
 **[Can you teach from Simple and test on Main?](followup/teaching-split/)** In AgentHorizon, 329 of 605 Main items share a recording ID with Simple. We checked ID reuse only. The files group tasks by difficulty. To keep related tasks together and preserve both file sizes and class counts, move at least 230 items each way before teaching. If families must stay together, a limit of 200 exchanges each way allows at most 257 positives in the 605-item test.
 
@@ -26,7 +32,9 @@ Which of the other tasks would a curator miss? The [WebArena-Pro authors](https:
 
 ## Which two examples survive a human review?
 
-In an older archive, 71 of 93 possible pairs of automatically successful runs kept both passes under archived human ratings. On five of 40 eligible tasks, no pair survived. [Check the source, sampling limits and changed counting rule](followup/validation/README.md). This comparison concerns grades. It cannot establish that the two recordings are different.
+Of 169 tasks with archived human grades, [107 match the later instructions and site lists](followup/validation/README.md#which-instructions-recur-in-the-later-release). Only 26 also match the wording and order of every rubric. The grades apply to the older runs.
+
+Across that archive, 71 of 93 possible pairs of automatically successful runs kept both passes under archived human ratings. On five of 40 eligible tasks, no pair survived. [Check the source, sampling limits and changed counting rule](followup/validation/README.md). This comparison concerns grades. It cannot establish that the two recordings are different.
 
 ## Which two runs would you show a learner?
 

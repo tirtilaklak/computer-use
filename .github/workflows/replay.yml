@@ -29,6 +29,8 @@ jobs:
       - name: Verify teaching split
         run: |
           python3 -BO followup/teaching-split/check.py
+          python3 -IBO followup/validation/task_overlap.py
+          python3 -IBO followup/validation/test_task_overlap.py
           python3 -BO followup/teaching-split/test_split.py
       - name: Verify process check
         run: |

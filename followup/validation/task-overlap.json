@@ -1,0 +1,665 @@
+{
+  "all_disjoint_pairs": {
+    "automated_passes": 103,
+    "maximum_retained": 39,
+    "minimum_retained": 33,
+    "pairs": 45,
+    "retained_passes": 89,
+    "tasks": 40
+  },
+  "matched_regrade_targets": 35,
+  "matching_eval_objects": 0,
+  "may_tasks": 300,
+  "november_test_tasks": 300,
+  "reviewed_may_tasks": 169,
+  "strata": {
+    "other_rubrics": {
+      "pairs_with_different_aliases": 28,
+      "profiles": [
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 1,
+          "tasks": 29
+        },
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 2,
+          "tasks": 9
+        },
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 3,
+          "tasks": 2
+        },
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 4,
+          "tasks": 2
+        },
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 5,
+          "tasks": 1
+        },
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 1,
+          "neither": 0,
+          "tasks": 2
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 13
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 1,
+          "tasks": 7
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 2,
+          "tasks": 1
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 3,
+          "tasks": 1
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 1,
+          "neither": 2,
+          "tasks": 1
+        },
+        {
+          "both": 1,
+          "computed_only": 1,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 1
+        },
+        {
+          "both": 2,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 6
+        },
+        {
+          "both": 2,
+          "computed_only": 1,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 2
+        },
+        {
+          "both": 3,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 1
+        },
+        {
+          "both": 3,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 2,
+          "tasks": 1
+        },
+        {
+          "both": 4,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 1
+        },
+        {
+          "both": 4,
+          "computed_only": 1,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 1
+        }
+      ],
+      "retained_with_different_aliases": 20,
+      "review_rows": 146,
+      "summary": {
+        "candidate_pairs": {
+          "all_pairs": 9,
+          "both_pass": 26,
+          "human_rejection": 9,
+          "no_pairs": 1,
+          "pairs": 35,
+          "repeated": 0,
+          "some_pairs": 3,
+          "task_then_pair": "154/195",
+          "tasks": 13
+        },
+        "disjoint_pairs": {
+          "automated_passes": 35,
+          "maximum_retained": 14,
+          "minimum_retained": 11,
+          "pairs": 15,
+          "retained_passes": 31,
+          "tasks": 13
+        },
+        "pair_eligibility": {
+          "both": 12,
+          "computed_only": 1,
+          "human_only": 1,
+          "neither": 23,
+          "tasks": 37
+        },
+        "runs": {
+          "both": 54,
+          "computed_only": 4,
+          "human_only": 3,
+          "neither": 82,
+          "runs": 143
+        },
+        "tasks": 81
+      }
+    },
+    "same_instruction_and_sites": {
+      "pairs_with_different_aliases": 37,
+      "profiles": [
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 1,
+          "tasks": 36
+        },
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 2,
+          "tasks": 10
+        },
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 3,
+          "tasks": 2
+        },
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 4,
+          "tasks": 2
+        },
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 5,
+          "tasks": 1
+        },
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 1,
+          "neither": 0,
+          "tasks": 3
+        },
+        {
+          "both": 0,
+          "computed_only": 1,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 1
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 18
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 1,
+          "tasks": 9
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 2,
+          "tasks": 2
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 3,
+          "tasks": 1
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 1,
+          "neither": 0,
+          "tasks": 1
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 1,
+          "neither": 2,
+          "tasks": 1
+        },
+        {
+          "both": 1,
+          "computed_only": 1,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 1
+        },
+        {
+          "both": 2,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 10
+        },
+        {
+          "both": 2,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 1,
+          "tasks": 1
+        },
+        {
+          "both": 2,
+          "computed_only": 1,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 2
+        },
+        {
+          "both": 3,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 3
+        },
+        {
+          "both": 3,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 2,
+          "tasks": 1
+        },
+        {
+          "both": 4,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 1
+        },
+        {
+          "both": 4,
+          "computed_only": 1,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 1
+        }
+      ],
+      "retained_with_different_aliases": 29,
+      "review_rows": 188,
+      "summary": {
+        "candidate_pairs": {
+          "all_pairs": 16,
+          "both_pass": 37,
+          "human_rejection": 9,
+          "no_pairs": 1,
+          "pairs": 46,
+          "repeated": 0,
+          "some_pairs": 3,
+          "task_then_pair": "259/300",
+          "tasks": 20
+        },
+        "disjoint_pairs": {
+          "automated_passes": 51,
+          "maximum_retained": 21,
+          "minimum_retained": 18,
+          "pairs": 22,
+          "retained_passes": 47,
+          "tasks": 20
+        },
+        "pair_eligibility": {
+          "both": 19,
+          "computed_only": 1,
+          "human_only": 2,
+          "neither": 27,
+          "tasks": 49
+        },
+        "runs": {
+          "both": 79,
+          "computed_only": 5,
+          "human_only": 5,
+          "neither": 96,
+          "runs": 185
+        },
+        "tasks": 107
+      }
+    },
+    "same_rubrics": {
+      "pairs_with_different_aliases": 9,
+      "profiles": [
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 1,
+          "tasks": 7
+        },
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 2,
+          "tasks": 1
+        },
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 1,
+          "neither": 0,
+          "tasks": 1
+        },
+        {
+          "both": 0,
+          "computed_only": 1,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 1
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 5
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 1,
+          "tasks": 2
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 2,
+          "tasks": 1
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 1,
+          "neither": 0,
+          "tasks": 1
+        },
+        {
+          "both": 2,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 4
+        },
+        {
+          "both": 2,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 1,
+          "tasks": 1
+        },
+        {
+          "both": 3,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 2
+        }
+      ],
+      "retained_with_different_aliases": 9,
+      "review_rows": 42,
+      "summary": {
+        "candidate_pairs": {
+          "all_pairs": 7,
+          "both_pass": 11,
+          "human_rejection": 0,
+          "no_pairs": 0,
+          "pairs": 11,
+          "repeated": 0,
+          "some_pairs": 0,
+          "task_then_pair": "1",
+          "tasks": 7
+        },
+        "disjoint_pairs": {
+          "automated_passes": 16,
+          "maximum_retained": 7,
+          "minimum_retained": 7,
+          "pairs": 7,
+          "retained_passes": 16,
+          "tasks": 7
+        },
+        "pair_eligibility": {
+          "both": 7,
+          "computed_only": 0,
+          "human_only": 1,
+          "neither": 4,
+          "tasks": 12
+        },
+        "runs": {
+          "both": 25,
+          "computed_only": 1,
+          "human_only": 2,
+          "neither": 14,
+          "runs": 42
+        },
+        "tasks": 26
+      }
+    },
+    "unmatched": {
+      "pairs_with_different_aliases": 38,
+      "profiles": [
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 1,
+          "tasks": 14
+        },
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 3,
+          "tasks": 2
+        },
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 1,
+          "neither": 0,
+          "tasks": 1
+        },
+        {
+          "both": 0,
+          "computed_only": 0,
+          "human_only": 1,
+          "neither": 1,
+          "tasks": 2
+        },
+        {
+          "both": 0,
+          "computed_only": 1,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 6
+        },
+        {
+          "both": 0,
+          "computed_only": 2,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 2
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 14
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 1,
+          "tasks": 1
+        },
+        {
+          "both": 1,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 2,
+          "tasks": 2
+        },
+        {
+          "both": 1,
+          "computed_only": 1,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 1
+        },
+        {
+          "both": 1,
+          "computed_only": 1,
+          "human_only": 0,
+          "neither": 2,
+          "tasks": 1
+        },
+        {
+          "both": 2,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 7
+        },
+        {
+          "both": 2,
+          "computed_only": 1,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 2
+        },
+        {
+          "both": 2,
+          "computed_only": 1,
+          "human_only": 0,
+          "neither": 1,
+          "tasks": 1
+        },
+        {
+          "both": 3,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 2
+        },
+        {
+          "both": 3,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 3,
+          "tasks": 1
+        },
+        {
+          "both": 3,
+          "computed_only": 1,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 1
+        },
+        {
+          "both": 4,
+          "computed_only": 0,
+          "human_only": 0,
+          "neither": 0,
+          "tasks": 2
+        }
+      ],
+      "retained_with_different_aliases": 27,
+      "review_rows": 112,
+      "summary": {
+        "candidate_pairs": {
+          "all_pairs": 12,
+          "both_pass": 34,
+          "human_rejection": 13,
+          "no_pairs": 4,
+          "pairs": 47,
+          "repeated": 0,
+          "some_pairs": 4,
+          "task_then_pair": "27/40",
+          "tasks": 20
+        },
+        "disjoint_pairs": {
+          "automated_passes": 52,
+          "maximum_retained": 18,
+          "minimum_retained": 15,
+          "pairs": 23,
+          "retained_passes": 42,
+          "tasks": 20
+        },
+        "pair_eligibility": {
+          "both": 16,
+          "computed_only": 4,
+          "human_only": 0,
+          "neither": 7,
+          "tasks": 27
+        },
+        "runs": {
+          "both": 59,
+          "computed_only": 16,
+          "human_only": 3,
+          "neither": 33,
+          "runs": 111
+        },
+        "tasks": 62
+      }
+    }
+  }
+}
