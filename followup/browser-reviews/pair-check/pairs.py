@@ -40,7 +40,9 @@ def qpair(p):
 
 
 def calc(hist):
-    rows, seen = Counter(), set()
+    counts = ("both_qualify some_pair every_pair none_survive some_not_all "
+              "total_pairs good_pairs disjoint_slots min_disjoint max_disjoint")
+    rows, seen = Counter(dict.fromkeys(counts.split(), 0)), set()
     one = F(0)
     for size, a, h, k, n in hist:
         need(
