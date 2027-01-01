@@ -2,6 +2,8 @@
 
 Musa Emin Ozdem · ScienceToStartup · 1 January 2027
 
+**[Can another archive supply two examples per task?](osreward/)** OSReward contains 166 web recordings, 98 with a human pass. Each has a different task ID.
+
 A teacher needs two successful demonstrations of the same browser task. A second automated judge can help choose between candidates or rule them out altogether. Which approach leaves the teacher with more pairs that human reviewers approved?
 
 In the [Online-Mind2Web archive](https://github.com/OSU-NLP-Group/Online-Mind2Web/tree/1a8db93168d5d7870402b7f453160e1c557153c8/data/evaluation_results/online_mind2web_evaluation_results), requiring both judges to approve each candidate raised the share of selected pairs with two human passes from **77.3% to 83.7%**. It also ruled out 16 tasks. **Six of those tasks still had a pair that people marked successful.** Using the second judgment to rank candidates kept those six.
@@ -74,3 +76,17 @@ python3.11 -IBO test_pairs.py
 Each row of [the grouped counts](frequencies.json) under `histograms` contains the number of available entries, machine passes, human passes, passes in common and tasks with those counts. For *a* automated passes including *k* also approved by people, a uniform pair has probability *k(k−1)/(a(a−1))* of retaining both human passes. The `tallies` rows record consensus availability, selection probabilities under the six rules in [the code](pairs.py), then the number of tasks. No task text or reviewer records are redistributed.
 
 [Tianci Xue and colleagues](https://openreview.net/forum?id=6jZi4HSs6o) released the Online-Mind2Web dataset under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), drawing on [Mind2Web by Xiang Deng and colleagues](https://proceedings.neurips.cc/paper_files/paper/2023/file/5950bf290a1570ea401bf98882128160-Paper-Datasets_and_Benchmarks.pdf). The grouped counts, selection rules and comparisons here are new analyses of those labels. OpenAI Codex prepared the calculations, software and text for Musa Emin Ozdem. These are archived human judgments from the original benchmark. No new participants supplied ratings.
+
+## How much longer could ranking take?
+
+Suppose a curator spends an hour working through the 271 tasks under the veto. Ranking could take about **three minutes and six seconds longer** before it loses its advantage in expected pairs with two human passes per hour. Nobody timed those tasks. This is a threshold for a future measurement.
+
+On the 139 tasks both policies serve, the two rules make the same selection under uniform tie-breaking. The [fallback counts](order.json) cover 16 additional tasks. Ten have no pair with two human passes. Five have a single pair that passes. One has three possible pairs and all three pass. Those 16 tasks contribute exactly six successes. On the shared tasks the two policies have the same expected yield. Their realized difference can vary unless they break each shared tie the same way.
+
+The [complete-task histograms](frequencies.json) give an expected 3,491/30 successful pairs for the veto and 3,671/30 for ranking. Divide the extra six by 3,491/30 to get **5.156%**. At equal total time ranking wins. If the extra work takes more than 5.156% of the veto time, the veto wins on this rate. Measure total time for both policies, including fruitless searches. The calculation divides expected counts by fixed total times for the workload. It does not average rates over random completion times. It does not test teaching quality or behavioral diversity.
+
+Run `python3.11 -IBO decision_check.py` in this folder for the [offline calculation](decision_check.py). This exploratory check uses existing records. OpenAI Codex prepared it for Musa Emin Ozdem with input from GPT-6.2 Sol and GPT-6.1 Terra.
+
+### Calculator correction
+
+If every eligible task survives both judges, there is no fallback group. The calculation now returns zero tasks and an undefined conditional rate for an empty group. With no qualifying pairs the all-task yield is zero. A missing input remains an error. We tested these cases on constructed records. The published counts are unchanged.

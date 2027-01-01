@@ -72,7 +72,10 @@ def calc(hist):
         rows["min_disjoint"] += max(0, a // 2 - (a - k)) * n
         rows["max_disjoint"] += (k // 2) * n
         one += F(n * comb(k, 2), comb(a, 2))
-    need(rows["machine_yes"] and rows["tasks"], "No candidate pairs")
+    need(rows["tasks"], "No input tasks")
+    if not rows["machine_yes"]:
+        return dict(rows, mean_surviving_tasks="0", equal_tasks=None,
+                    all_tasks=qpair(F(0)), equal_pairs=None)
     return dict(
         rows,
         mean_surviving_tasks=str(one),
@@ -141,7 +144,9 @@ def compare(tallies):
             "Invalid choices",
         )
         size = sum(n for _, n in subset)
-        need(size > 0, "Empty coverage group")
+        if not size:
+            out[tag] = {"tasks": 0, "rate": None}
+            continue
         wins = {"tasks": size}
         for i, mode in enumerate(("uniform", "tie_break", "veto", "other_fold", "first", "last")):
             avg = sum(steps[i] * n for steps, n in subset) / size

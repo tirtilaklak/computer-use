@@ -14,6 +14,11 @@ jobs:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
           persist-credentials: false
+      - name: Verify the separate archive check
+        run: |
+          python3 -IBO followup/browser-reviews/pair-check/osreward/test_archive.py
+      - name: Verify the decision comparison
+        run: python3 -IBO followup/browser-reviews/pair-check/decision_check.py
       - name: Recompute the tables
         run: python3 -IB verify.py
       - name: Check the task list and figures

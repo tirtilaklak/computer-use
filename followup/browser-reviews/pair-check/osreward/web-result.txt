@@ -1,0 +1,43 @@
+{
+  "Web": {
+    "traces": 166,
+    "tasks": 166,
+    "two_runs": 0,
+    "two_agents": 0,
+    "successes": 98,
+    "one_success": 98,
+    "two_successes": 0,
+    "two_successful_agents": 0
+  },
+  "Mobile": {
+    "traces": 256,
+    "tasks": 111,
+    "two_runs": 86,
+    "two_agents": 86,
+    "successes": 78,
+    "one_success": 50,
+    "two_successes": 18,
+    "two_successful_agents": 18
+  },
+  "Ubuntu": {
+    "traces": 585,
+    "tasks": 367,
+    "two_runs": 138,
+    "two_agents": 138,
+    "successes": 260,
+    "one_success": 216,
+    "two_successes": 35,
+    "two_successful_agents": 34
+  },
+  "Windows": {
+    "traces": 12,
+    "tasks": 12,
+    "two_runs": 0,
+    "two_agents": 0,
+    "successes": 4,
+    "one_success": 4,
+    "two_successes": 0,
+    "two_successful_agents": 0
+  }
+}
+SHA-256 of ordered selected columns 0d2d84681132873b9ca3b3b56a5268167ff5b85ac23c740edee9487dce768fad

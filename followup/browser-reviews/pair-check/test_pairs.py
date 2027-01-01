@@ -113,7 +113,7 @@ class Tests(unittest.TestCase):
                 )
 
     def test_impossible_overlaps(self):
-        for rec in [[4, 3, 3, 1, 2], [4, 2, 3, 3, 1], [5, 2, 2, 0, True], [5, 1, 0, 0, 1]]:
+        for rec in [[4, 3, 3, 1, 2], [4, 2, 3, 3, 1], [5, 2, 2, 0, True], [5, 1, 0, 0, 0]]:
             with self.assertRaises(ValueError):
                 calc([rec])
 
@@ -143,6 +143,20 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(complete(aligned(f))), 299)
         f["human_label.json"][1][NAMES[1] + "_human_label"] = "2"
         self.assertEqual(len(complete(aligned(f))), 298)
+
+    def test_empty_fallback_or_no_qualifying_pair(self):
+        from pairs import compute
+        out = compute(aligned(fabricated()))["comparisons"]
+        self.assertEqual(out["fallback"], {"tasks": 0, "rate": None})
+        self.assertEqual(out["all"]["veto"]["tasks"], 300)
+        self.assertEqual(out["consensus"]["tie_break"]["percent"], 100)
+        r = calc([[5, 1, 0, 0, 1]])
+        self.assertIsNone(r["equal_tasks"])
+        self.assertIsNone(r["equal_pairs"])
+        self.assertEqual(r["all_tasks"]["percent"], 0)
+        self.assertEqual(compare([])["all"], {"tasks": 0, "rate": None})
+        with self.assertRaises(ValueError):
+            calc([])
 
     def test_grouped(self):
         self.assertEqual(R["policies"], {k: calc(h) for k, h in D["histograms"].items()})
